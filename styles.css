@@ -6341,3 +6341,31 @@ body[data-theme="default"] {
   .slim-view #gameGrid .game .game-art .heart { top: 10px !important; }
   .slim-view #gameGrid .game .game-art .compare-pin { top: 58px !important; }
 }
+
+
+/* Apply the same ON/OFF indicator styling to both toolbar switches. */
+.paging-toggle .paging-toggle-state,
+.paging-toggle .slim-view-toggle-state {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 32px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#fff,#e9e9ef);
+  color: #00a66f;
+  box-shadow: 0 1px 4px #0003,inset 0 1px 1px #fff;
+  font: 700 14px/1 Arial,sans-serif;
+  text-transform: uppercase;
+  transition: left .2s,right .2s,background .2s,color .2s;
+}
+.paging-toggle:not(.is-enabled) .paging-toggle-state,
+.paging-toggle:not(.is-enabled) .slim-view-toggle-state {
+  right: auto;
+  left: 3px;
+  color: #596078;
+}
