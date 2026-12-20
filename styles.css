@@ -5972,3 +5972,38 @@ body[data-theme="default"] {
     margin-bottom: 8px !important;
   }
 }
+
+
+/* The lobby has no fixed top header; display the retained controls beside the game filters. */
+.game-menu-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.game-menu-tools .language-picker-wrap,
+.game-menu-tools .theme-picker-wrap {
+  flex: 0 0 auto;
+}
+@media (max-width: 700px) {
+  .game-menu-tools {
+    margin-left: 4px;
+    gap: 7px;
+  }
+  .game-menu-tools .language-picker-trigger,
+  .game-menu-tools .theme-picker-trigger {
+    min-height: 38px;
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 420px) {
+  .game-menu-tools .language-picker-trigger {
+    max-width: 74px;
+    overflow: hidden;
+  }
+  .game-menu-tools .language-picker-trigger #languagePickerCurrent {
+    display: none;
+  }
+}
