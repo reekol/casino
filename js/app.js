@@ -333,6 +333,9 @@
             for (const pageIndex of [...loaded].sort((a, b) => a - b)) {
                 if (pageIndex < gamePageFiles.length) await ensureGamePageLoaded(pageIndex + 1);
             }
+            if (pagingEnabled) {
+                for (let page = 1; page <= gamePageFiles.length; page++) await ensureGamePageLoaded(page);
+            }
             cards.filter(card => card.dataset.catalogLoaded === 'true' && Number(card.dataset.pageIndex) >= gamePageFiles.length).forEach(card => {
                 const old = gameData.find(game => game.id === card.dataset.gameId);
                 if (old) comparisonSelection.delete(old.name);
