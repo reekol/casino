@@ -18,7 +18,7 @@
     "markerColor": "#35b7ff",
     "id": "UcAq9eli",
     "launch_url": "/g:UcAq9eli",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/SpaceEntropy_3x3/ui/build/assets/thumbnail.avif",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/StarwayToHeaven/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -40,7 +40,7 @@
     "markerColor": "#35b7ff",
     "id": "TUcaPOYQ",
     "launch_url": "/g:TUcaPOYQ",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/NeutrinoGlow_3x3/ui/build/assets/thumbnail.avif",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/Samurai/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -82,7 +82,7 @@
     "markerColor": "#ff5277",
     "id": "CASV21ww",
     "launch_url": "/g:CASV21ww",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/ProbablyGnome_3x4/ui/build/assets/thumbnail.avif",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/DonkeyKing/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -103,7 +103,7 @@
     "markerColor": "#ff5277",
     "id": "6FPzJcGk",
     "launch_url": "/g:6FPzJcGk",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/Zoopolis_4x5/ui/build/assets/thumbnail.avif",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ChristmasWorkshop/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -125,7 +125,7 @@
     "markerColor": "#ff5277",
     "id": "Px8oWHZd",
     "launch_url": "/g:Px8oWHZd",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/DragonsLuck_3x3/ui/build/assets/thumbnail.avif",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/PoliceChase/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -168,7 +168,7 @@
     "markerColor": "#42d99a",
     "id": "xYfIHHna",
     "launch_url": "/g:xYfIHHna",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/ParticleAccelerator_3x4/ui/build/assets/thumbnail.avif",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/SpaceEntropy_3x3/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -189,7 +189,7 @@
     "markerColor": "#42d99a",
     "id": "Ck8NFLXK",
     "launch_url": "/g:Ck8NFLXK",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/EnchantedForest_3x4/ui/build/assets/thumbnail.avif",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ForestFairy/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]

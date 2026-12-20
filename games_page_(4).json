@@ -17,7 +17,7 @@
     "markerColor": "#b68aff",
     "id": "WpX1HIXj",
     "launch_url": "/g:WpX1HIXj",
-    "thumbnail_url": "/thumbnails/WpX1HIXj.webp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/SpaceEntropy_3x3/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -38,7 +38,7 @@
     "markerColor": "#b68aff",
     "id": "7xNjLrS8",
     "launch_url": "/g:7xNjLrS8",
-    "thumbnail_url": "/thumbnails/7xNjLrS8.webp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/DeepFortune/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -59,7 +59,7 @@
     "markerColor": "#b68aff",
     "id": "Cau95dOb",
     "launch_url": "/g:Cau95dOb",
-    "thumbnail_url": "/thumbnails/Cau95dOb.webp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/DrunkBeaver/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -80,7 +80,7 @@
     "markerColor": "#ffc45e",
     "id": "STq6Yp2I",
     "launch_url": "/g:STq6Yp2I",
-    "thumbnail_url": "/thumbnails/STq6Yp2I.webp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/RunawayBride/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -101,7 +101,7 @@
     "markerColor": "#ffc45e",
     "id": "0mbzjjQI",
     "launch_url": "/g:0mbzjjQI",
-    "thumbnail_url": "/thumbnails/0mbzjjQI.webp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/18Plus/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]
