@@ -1,176 +1,69 @@
 [
   {
-    "name": "Enchanted Orchard",
+    "name": "SummerVibes",
     "stars": "★★★★★",
     "tags": [
       "popular"
     ],
-    "descr": "5 reels · Fantasy",
+    "descr": "20 paylines · Ocean",
     "badge": "",
-    "symbol": "🍎",
+    "symbol": "🧜",
     "colors": {
-      "--c1": "#315b2a",
-      "--c2": "#111d17",
-      "--glow": "#a6e56b66"
+      "--c1": "#164e65",
+      "--c2": "#10182b",
+      "--glow": "#5be5e366"
     },
-    "markerColorName": "Amber",
-    "markerColor": "#ffc45e",
-    "id": "0mbzjjQI",
-    "launch_url": "/g:0mbzjjQI",
-    "thumbnail_url": "/thumbnails/0mbzjjQI.webp",
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "WHXVq1IF",
+    "launch_url": "/g:WHXVq1IF",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/SummerVibes/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Crystal Cavern",
-    "stars": "★★★★★",
+    "name": "BusinessDeals",
+    "stars": "★★★★☆",
     "tags": [
       "new"
     ],
-    "descr": "25 paylines · Gems",
+    "descr": "Bonus rounds · Gothic",
     "badge": "NEW",
-    "symbol": "🔮",
+    "symbol": "🧛",
     "colors": {
-      "--c1": "#3e276b",
-      "--c2": "#101022",
-      "--glow": "#b08cff66"
+      "--c1": "#50214f",
+      "--c2": "#160d22",
+      "--glow": "#df78ff66"
     },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "ObN8y0iO",
-    "launch_url": "/g:ObN8y0iO",
-    "thumbnail_url": "/thumbnails/ObN8y0iO.webp",
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "5j6lPPBN",
+    "launch_url": "/g:5j6lPPBN",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/BusinessDeals/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Cosmic Carnival",
+    "name": "ForestFairy",
     "stars": "★★★★★",
     "tags": [
-      "new"
+      "popular"
     ],
-    "descr": "Bonus rounds · Cosmic",
-    "badge": "NEW",
-    "symbol": "🎡",
+    "descr": "5 reels · Mythology",
+    "badge": "HOT",
+    "symbol": "🗿",
     "colors": {
-      "--c1": "#49316e",
-      "--c2": "#15102a",
-      "--glow": "#f28dff66"
+      "--c1": "#4c3517",
+      "--c2": "#17101a",
+      "--glow": "#e4b34c66"
     },
     "markerColorName": "Emerald",
     "markerColor": "#42d99a",
-    "id": "TdFNOwAN",
-    "launch_url": "/g:TdFNOwAN",
-    "thumbnail_url": "/thumbnails/TdFNOwAN.webp",
+    "id": "Ck8NFLXK",
+    "launch_url": "/g:Ck8NFLXK",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ForestFairy/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Crown of Riches",
-    "stars": "★★★★★",
-    "tags": [
-      "new",
-      "jackpot"
-    ],
-    "descr": "Progressive · Royal",
-    "badge": "JACKPOT",
-    "symbol": "👑",
-    "colors": {
-      "--c1": "#154b3e",
-      "--c2": "#0c1d25",
-      "--glow": "#5df3bd55"
-    },
-    "markerColorName": "Emerald",
-    "markerColor": "#42d99a",
-    "id": "YQcSkkpc",
-    "launch_url": "/g:YQcSkkpc",
-    "thumbnail_url": "/thumbnails/YQcSkkpc.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Viking Vault",
-    "stars": "★★★★★",
-    "tags": [
-      "jackpot"
-    ],
-    "descr": "5 reels · Adventure",
-    "badge": "JACKPOT",
-    "symbol": "🪓",
-    "colors": {
-      "--c1": "#34454b",
-      "--c2": "#10151c",
-      "--glow": "#8fd7d766"
-    },
-    "markerColorName": "Amber",
-    "markerColor": "#ffc45e",
-    "id": "KMalItOZ",
-    "launch_url": "/g:KMalItOZ",
-    "thumbnail_url": "/thumbnails/KMalItOZ.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Phoenix Rising",
-    "stars": "★★★★★",
-    "tags": [
-      "popular",
-      "jackpot"
-    ],
-    "descr": "5 reels · Adventure",
-    "badge": "",
-    "symbol": "🔥",
-    "colors": {
-      "--c1": "#5b1f19",
-      "--c2": "#1e0d14",
-      "--glow": "#ff9a3c55"
-    },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "Px8oWHZd",
-    "launch_url": "/g:Px8oWHZd",
-    "thumbnail_url": "/thumbnails/Px8oWHZd.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Arctic Aurora",
-    "stars": "★★★★★",
-    "tags": [
-      "new"
-    ],
-    "descr": "20 paylines · Ice",
-    "badge": "NEW",
-    "symbol": "❄️",
-    "colors": {
-      "--c1": "#1d5368",
-      "--c2": "#10172b",
-      "--glow": "#6ee8ff66"
-    },
-    "markerColorName": "Turquoise",
-    "markerColor": "#42e5d0",
-    "id": "4pbzW3vt",
-    "launch_url": "/g:4pbzW3vt",
-    "thumbnail_url": "/thumbnails/4pbzW3vt.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Golden Pharaoh",
-    "stars": "★★★★★",
-    "tags": [
-      "jackpot"
-    ],
-    "descr": "Ways to win · Egypt",
-    "badge": "MEGA WIN",
-    "symbol": "𓂀",
-    "colors": {
-      "--c1": "#79531b",
-      "--c2": "#24110b",
-      "--glow": "#f9d35d66"
-    },
-    "markerColorName": "Turquoise",
-    "markerColor": "#42e5d0",
-    "id": "LX8XMPKp",
-    "launch_url": "/g:LX8XMPKp",
-    "thumbnail_url": "/thumbnails/LX8XMPKp.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Jungle Jewel",
+    "name": "MonkeyBusiness",
     "stars": "★★★★☆",
     "tags": [
       "popular"
@@ -187,7 +80,112 @@
     "markerColor": "#42e5d0",
     "id": "Nec0VBbZ",
     "launch_url": "/g:Nec0VBbZ",
-    "thumbnail_url": "/thumbnails/Nec0VBbZ.webp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/MonkeyBusiness/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "RunawayBride",
+    "stars": "★★★★☆",
+    "tags": [
+      "new"
+    ],
+    "descr": "Ways to win · Ocean",
+    "badge": "NEW",
+    "symbol": "🐬",
+    "colors": {
+      "--c1": "#155879",
+      "--c2": "#0b1528",
+      "--glow": "#57c9ff66"
+    },
+    "markerColorName": "Amber",
+    "markerColor": "#ffc45e",
+    "id": "STq6Yp2I",
+    "launch_url": "/g:STq6Yp2I",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/RunawayBride/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "ZodiacSigns",
+    "stars": "★★★★★",
+    "tags": [
+      "jackpot"
+    ],
+    "descr": "Progressive · Royal",
+    "badge": "JACKPOT",
+    "symbol": "🟢",
+    "colors": {
+      "--c1": "#155143",
+      "--c2": "#0b1c20",
+      "--glow": "#62e2b166"
+    },
+    "markerColorName": "Emerald",
+    "markerColor": "#42d99a",
+    "id": "WSFs1Cvr",
+    "launch_url": "/g:WSFs1Cvr",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ZodiacSigns/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "ChristmasWorkshop",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "Zoopolis",
+    "badge": "NEW",
+    "symbol": "🌙",
+    "colors": {
+      "--c1": "#1f2d62",
+      "--c2": "#100f25",
+      "--glow": "#7a8bff66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "6FPzJcGk",
+    "launch_url": "/g:6FPzJcGk",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ChristmasWorkshop/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "FrogLake",
+    "stars": "★★★★☆",
+    "tags": [
+      "popular"
+    ],
+    "descr": "5 reels · Western",
+    "badge": "HOT",
+    "symbol": "🤠",
+    "colors": {
+      "--c1": "#6b3b1a",
+      "--c2": "#21130e",
+      "--glow": "#f6a24b66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "IPVCkL93",
+    "launch_url": "/g:IPVCkL93",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/FrogLake/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "MusicOfThe60s",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "Bonus rounds · Cosmic",
+    "badge": "NEW",
+    "symbol": "🌠",
+    "colors": {
+      "--c1": "#25256d",
+      "--c2": "#110d2a",
+      "--glow": "#8a83ff66"
+    },
+    "markerColorName": "Amber",
+    "markerColor": "#ffc45e",
+    "id": "OYE9HvD4",
+    "launch_url": "/g:OYE9HvD4",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/MusicOfThe60s/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]
