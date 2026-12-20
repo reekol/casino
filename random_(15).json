@@ -1,133 +1,175 @@
 [
   {
-    "name": "Neon Nights",
+    "name": "BloodMoon",
     "stars": "★★★★★",
     "tags": [
       "new"
     ],
-    "descr": "20 paylines · Neon",
+    "descr": "20 paylines · Ice",
     "badge": "NEW",
-    "symbol": "🌃",
+    "symbol": "❄️",
     "colors": {
-      "--c1": "#183c68",
-      "--c2": "#160e30",
-      "--glow": "#56d5ff66"
+      "--c1": "#1d5368",
+      "--c2": "#10172b",
+      "--glow": "#6ee8ff66"
+    },
+    "markerColorName": "Turquoise",
+    "markerColor": "#42e5d0",
+    "id": "4pbzW3vt",
+    "launch_url": "/g:4pbzW3vt",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/BloodMoon/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "DrunkBeaver",
+    "stars": "★★★★★",
+    "tags": [
+      "popular"
+    ],
+    "descr": "25 paylines · Circus",
+    "badge": "HOT",
+    "symbol": "🎪",
+    "colors": {
+      "--c1": "#792a38",
+      "--c2": "#211024",
+      "--glow": "#ffb04d66"
     },
     "markerColorName": "Amethyst",
     "markerColor": "#b68aff",
-    "id": "plinpSnw",
-    "launch_url": "/g:plinpSnw",
-    "thumbnail_url": "/thumbnails/plinpSnw.webp",
+    "id": "Cau95dOb",
+    "launch_url": "/g:Cau95dOb",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/DrunkBeaver/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Pearl of the Deep",
-    "stars": "★★★★★",
-    "tags": [
-      "new",
-      "popular"
-    ],
-    "descr": "20 paylines · Ocean",
-    "badge": "NEW",
-    "symbol": "🌊",
-    "colors": {
-      "--c1": "#16495a",
-      "--c2": "#10152c",
-      "--glow": "#5df3e555"
-    },
-    "markerColorName": "Sapphire",
-    "markerColor": "#35b7ff",
-    "id": "TUcaPOYQ",
-    "launch_url": "/g:TUcaPOYQ",
-    "thumbnail_url": "/thumbnails/TUcaPOYQ.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Moonlight Fortune",
-    "stars": "★★★★★",
-    "tags": [
-      "new"
-    ],
-    "descr": "25 paylines · Mystery",
-    "badge": "NEW",
-    "symbol": "🌙",
-    "colors": {
-      "--c1": "#1f2d62",
-      "--c2": "#100f25",
-      "--glow": "#7a8bff66"
-    },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "6FPzJcGk",
-    "launch_url": "/g:6FPzJcGk",
-    "thumbnail_url": "/thumbnails/6FPzJcGk.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Enchanted Orchard",
-    "stars": "★★★★★",
-    "tags": [
-      "popular"
-    ],
-    "descr": "5 reels · Fantasy",
-    "badge": "",
-    "symbol": "🍎",
-    "colors": {
-      "--c1": "#315b2a",
-      "--c2": "#111d17",
-      "--glow": "#a6e56b66"
-    },
-    "markerColorName": "Amber",
-    "markerColor": "#ffc45e",
-    "id": "0mbzjjQI",
-    "launch_url": "/g:0mbzjjQI",
-    "thumbnail_url": "/thumbnails/0mbzjjQI.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Safari Spin",
-    "stars": "★★★★☆",
-    "tags": [
-      "popular"
-    ],
-    "descr": "25 paylines · Wilds",
-    "badge": "",
-    "symbol": "🦁",
-    "colors": {
-      "--c1": "#6b491b",
-      "--c2": "#1d1710",
-      "--glow": "#f8bd4e66"
-    },
-    "markerColorName": "Amethyst",
-    "markerColor": "#b68aff",
-    "id": "YutueZC6",
-    "launch_url": "/g:YutueZC6",
-    "thumbnail_url": "/thumbnails/YutueZC6.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Thunder Gods",
+    "name": "KpopStars",
     "stars": "★★★★★",
     "tags": [
       "jackpot"
     ],
-    "descr": "Progressive · Gods",
-    "badge": "JACKPOT",
-    "symbol": "⚡",
+    "descr": "Ways to win · Egypt",
+    "badge": "MEGA WIN",
+    "symbol": "𓂀",
     "colors": {
-      "--c1": "#4b3c79",
-      "--c2": "#160d28",
-      "--glow": "#c3a2ff66"
+      "--c1": "#79531b",
+      "--c2": "#24110b",
+      "--glow": "#f9d35d66"
     },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "ISxDQSI9",
-    "launch_url": "/g:ISxDQSI9",
-    "thumbnail_url": "/thumbnails/ISxDQSI9.webp",
+    "markerColorName": "Turquoise",
+    "markerColor": "#42e5d0",
+    "id": "LX8XMPKp",
+    "launch_url": "/g:LX8XMPKp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/KpopStars/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Ocean Odyssey",
+    "name": "PoliceChase",
+    "stars": "★★★★★",
+    "tags": [
+      "popular",
+      "jackpot"
+    ],
+    "descr": "5 reels · Adventure",
+    "badge": "",
+    "symbol": "🔥",
+    "colors": {
+      "--c1": "#5b1f19",
+      "--c2": "#1e0d14",
+      "--glow": "#ff9a3c55"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "Px8oWHZd",
+    "launch_url": "/g:Px8oWHZd",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/PoliceChase/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "SummerVibes",
+    "stars": "★★★★★",
+    "tags": [
+      "popular"
+    ],
+    "descr": "20 paylines · Ocean",
+    "badge": "",
+    "symbol": "🧜",
+    "colors": {
+      "--c1": "#164e65",
+      "--c2": "#10182b",
+      "--glow": "#5be5e366"
+    },
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "WHXVq1IF",
+    "launch_url": "/g:WHXVq1IF",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/SummerVibes/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "BusinessDeals",
+    "stars": "★★★★☆",
+    "tags": [
+      "new"
+    ],
+    "descr": "Bonus rounds · Gothic",
+    "badge": "NEW",
+    "symbol": "🧛",
+    "colors": {
+      "--c1": "#50214f",
+      "--c2": "#160d22",
+      "--glow": "#df78ff66"
+    },
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "5j6lPPBN",
+    "launch_url": "/g:5j6lPPBN",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/BusinessDeals/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "ForestFairy",
+    "stars": "★★★★★",
+    "tags": [
+      "popular"
+    ],
+    "descr": "5 reels · Mythology",
+    "badge": "HOT",
+    "symbol": "🗿",
+    "colors": {
+      "--c1": "#4c3517",
+      "--c2": "#17101a",
+      "--glow": "#e4b34c66"
+    },
+    "markerColorName": "Emerald",
+    "markerColor": "#42d99a",
+    "id": "Ck8NFLXK",
+    "launch_url": "/g:Ck8NFLXK",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ForestFairy/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "MonkeyBusiness",
+    "stars": "★★★★☆",
+    "tags": [
+      "popular"
+    ],
+    "descr": "5 reels · Jungle",
+    "badge": "",
+    "symbol": "🦜",
+    "colors": {
+      "--c1": "#15513f",
+      "--c2": "#0b1e1c",
+      "--glow": "#55e3a466"
+    },
+    "markerColorName": "Turquoise",
+    "markerColor": "#42e5d0",
+    "id": "Nec0VBbZ",
+    "launch_url": "/g:Nec0VBbZ",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/MonkeyBusiness/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "RunawayBride",
     "stars": "★★★★☆",
     "tags": [
       "new"
@@ -144,49 +186,7 @@
     "markerColor": "#ffc45e",
     "id": "STq6Yp2I",
     "launch_url": "/g:STq6Yp2I",
-    "thumbnail_url": "/thumbnails/STq6Yp2I.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Cosmic Carnival",
-    "stars": "★★★★★",
-    "tags": [
-      "new"
-    ],
-    "descr": "Bonus rounds · Cosmic",
-    "badge": "NEW",
-    "symbol": "🎡",
-    "colors": {
-      "--c1": "#49316e",
-      "--c2": "#15102a",
-      "--glow": "#f28dff66"
-    },
-    "markerColorName": "Emerald",
-    "markerColor": "#42d99a",
-    "id": "TdFNOwAN",
-    "launch_url": "/g:TdFNOwAN",
-    "thumbnail_url": "/thumbnails/TdFNOwAN.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Honey Harvest",
-    "stars": "★★★★☆",
-    "tags": [
-      "popular"
-    ],
-    "descr": "20 paylines · Sweet",
-    "badge": "",
-    "symbol": "🍯",
-    "colors": {
-      "--c1": "#75501b",
-      "--c2": "#24140d",
-      "--glow": "#ffd66b66"
-    },
-    "markerColorName": "Amethyst",
-    "markerColor": "#b68aff",
-    "id": "WpX1HIXj",
-    "launch_url": "/g:WpX1HIXj",
-    "thumbnail_url": "/thumbnails/WpX1HIXj.webp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/RunawayBride/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]
