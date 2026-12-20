@@ -9,7 +9,7 @@
         document.querySelectorAll('.game .compare-pin').forEach(button => { button.title = tr(button.getAttribute('aria-pressed') === 'true' ? 'remove_from_comparison' : 'add_to_comparison', button.getAttribute('aria-pressed') === 'true' ? 'Remove from comparison' : 'Add to comparison'); });
     });
     // Load game JSON pages on demand; each page contains up to nine games.
-    let gameData = [], winTypes, usersData;
+    let gameData = [], winTypes;
     const gameGrid = document.getElementById('gameGrid');
     const gamePageFiles = ['./games_page_(1).json', './games_page_(2).json', './games_page_(3).json', './games_page_(4).json'];
     const randomConfigFiles = Array.from({ length: 20 }, (_, i) => `./random_(${i + 1}).json`);
@@ -45,27 +45,9 @@
         return page;
     }
     try {
-        const [firstPage, winResponse, usersResponse] = await Promise.all([loadGamePage(0), fetch('./win_types.json', { cache: 'no-store' }), fetch('./users.json', { cache: 'no-store' })]);
+        const [firstPage, winResponse] = await Promise.all([loadGamePage(0), fetch('./win_types.json', { cache: 'no-store' })]);
         if (!winResponse.ok)
             throw new Error(`win_types.json request failed (${winResponse.status})`);
-        if (!usersResponse.ok)
-            throw new Error(`users.json request failed (${usersResponse.status})`);
-        usersData = await usersResponse.json();
-        if (!usersData || !Array.isArray(usersData.users))
-            throw new Error('users.json must contain a users array');
-        for (const [index, user] of usersData.users.entries()) {
-            if (!user || typeof user.id !== 'string' || typeof user.username !== 'string' || !Array.isArray(user.wallets) || !Array.isArray(user.transactions))
-                throw new Error(`Invalid user entry at index ${index}`);
-            const walletIds = new Set(user.wallets.map(wallet => wallet.id));
-            for (const wallet of user.wallets) {
-                if (!wallet || typeof wallet.id !== 'string' || typeof wallet.currency !== 'string' || !Number.isFinite(wallet.balance))
-                    throw new Error(`Invalid wallet for user ${user.id}`);
-            }
-            for (const transaction of user.transactions) {
-                if (!transaction || typeof transaction.id !== 'string' || !walletIds.has(transaction.walletId) || !Number.isFinite(transaction.amount))
-                    throw new Error(`Invalid transaction for user ${user.id}`);
-            }
-        }
         winTypes = await winResponse.json();
         if (!winTypes || !Array.isArray(winTypes.lineTypes) || !Array.isArray(winTypes.colorPrizes) || !winTypes.rules)
             throw new Error('win_types.json has an invalid structure');
@@ -85,7 +67,7 @@
     }
     catch (error) {
         console.error('Unable to load Royal Reels game catalog pages:', error);
-        gameGrid.innerHTML = '<div class="catalog-load-error" role="alert" style="grid-column:1/-1;padding:24px;border:1px solid #ff527766;border-radius:14px;background:#24121d;color:#ffd9e2"><strong>Unable to load game JSON pages</strong><p style="margin:8px 0 0;line-height:1.6">Run this folder through a local web server and make sure the game page JSON files, <code>random_(N).json</code> files, <code>win_types.json</code>, <code>statistics.json</code> and <code>users.json</code> are beside <code>index.html</code>.</p></div>';
+        gameGrid.innerHTML = '<div class="catalog-load-error" role="alert" style="grid-column:1/-1;padding:24px;border:1px solid #ff527766;border-radius:14px;background:#24121d;color:#ffd9e2"><strong>Unable to load game JSON pages</strong><p style="margin:8px 0 0;line-height:1.6">Run this folder through a local web server and make sure the game page JSON files, <code>random_(N).json</code> files, <code>win_types.json</code> are beside <code>index.html</code>.</p></div>';
         return;
     }
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -1010,7 +992,6 @@
         });
     }
     cards.forEach(bindGameCard);
-    document.getElementById('signIn').addEventListener('click', () => toast(`Demo data loaded: ${usersData.users.length} sample users and ${usersData.users.reduce((sum, user) => sum + user.transactions.length, 0)} sample transactions in users.json. Sign-in is not enabled in this static build.`));
     async function openGameFromPath() {
         const match = location.pathname.match(/^\/g:([A-Za-z0-9]{8})\/?$/);
         if (!match)
