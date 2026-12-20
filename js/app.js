@@ -21,7 +21,7 @@
         const catalogIndexResponse = await fetch('./games_index.json', { cache: 'no-store' });
         if (catalogIndexResponse.ok) {
             const catalogIndex = await catalogIndexResponse.json();
-            if (Array.isArray(catalogIndex.pages) && catalogIndex.pages.every(file => typeof file === 'string' && /^games_page_\\(\\d+\\)\\.json$/.test(file)) && catalogIndex.pages.length) gamePageFiles = catalogIndex.pages.map(file => './' + file);
+            if (Array.isArray(catalogIndex.pages) && catalogIndex.pages.every(file => typeof file === 'string' && /^games_page_\(\d+\)\.json$/.test(file)) && catalogIndex.pages.length) gamePageFiles = catalogIndex.pages.map(file => './' + file);
         }
     } catch (error) { console.warn('Using built-in game page list:', error); }
     const randomConfigFiles = Array.from({ length: 20 }, (_, i) => `./random_(${i + 1}).json`);
