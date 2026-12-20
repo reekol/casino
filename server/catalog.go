@@ -246,11 +246,16 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 	integrationData, _ := json.MarshalIndent(activeIntegrations, "", "  ")
 	if err := atomicReplace(s.root, "integrations.json", append(integrationData, '\n')); err != nil { return err }
 
+	pageNames := make([]string, 0, (len(games)+8)/9)
 	for i := 0; i*9 < len(games); i++ {
+		pageNames = append(pageNames, fmt.Sprintf("games_page_(%d).json", i+1))
 		end := (i+1)*9; if end > len(games) { end = len(games) }
 		data, _ := json.MarshalIndent(games[i*9:end], "", "  ")
 		if err := atomicReplace(s.root, fmt.Sprintf("games_page_(%d).json", i+1), append(data, '\n')); err != nil { return err }
 	}
+	indexData, _ := json.MarshalIndent(map[string]any{"pages": pageNames}, "", "  ")
+	if err := atomicReplace(s.root, "games_index.json", append(indexData, '\n')); err != nil { return err }
+
 	for i := (len(games)+8)/9 + 1; ; i++ {
 		path := filepath.Join(s.root, fmt.Sprintf("games_page_(%d).json", i))
 		if _, err := os.Stat(path); os.IsNotExist(err) { break } else if err != nil { return err }
