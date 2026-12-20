@@ -68,7 +68,6 @@
                     throw new Error(`Invalid transaction for user ${user.id}`);
             }
         }
-        renderTransactions();
         statistics = await statsResponse.json();
         if (!statistics || !Array.isArray(statistics.metrics) || !Array.isArray(statistics.leaderboard) || !Array.isArray(statistics.activity))
             throw new Error('statistics.json has an invalid structure');
@@ -322,7 +321,6 @@
         spinHistory.unshift({ id: Date.now() + Math.random(), gameName, symbols: [...symbols], time: new Date() });
         if (spinHistory.length > 50)
             spinHistory.length = 50;
-        renderSpinHistory();
         renderCompetitionStats();
     }
     function renderCompetitionStats() {
@@ -342,46 +340,6 @@
         top.title = name;
         meta.textContent = plays + ' demo ' + (plays === 1 ? 'spin' : 'spins') + ' · session leader';
     }
-    function renderSpinHistory() {
-        const list = document.getElementById('historyList');
-        document.getElementById('historyCount').textContent = spinHistory.length > 99 ? '99+' : spinHistory.length;
-        document.getElementById('historyTotal').textContent = spinHistory.length + ' ' + (spinHistory.length === 1 ? 'spin' : 'spins');
-        if (!spinHistory.length) {
-            list.innerHTML = '<div class="history-empty"><span>🎰</span><strong>No spins yet</strong><p>Launch a demo and press <b>Spin demo</b> to see activity here.</p></div>';
-            return;
-        }
-        list.innerHTML = spinHistory.map(item => { const time = item.time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); return `<article class="history-entry"><div class="history-entry-top"><span class="history-entry-game">${escapeHistoryText(item.gameName)}</span><time>${time}</time></div><div class="history-result">${item.symbols.map(symbol => `<span>${escapeHistoryText(symbol)}</span>`).join('')}</div><div class="history-entry-bottom"><span class="history-demo-dot"></span> Demo spin <span class="history-demo-label">No credits</span></div></article>`; }).join('');
-    }
-    function renderTransactions() {
-        const list = document.getElementById('transactionList');
-        const user = (usersData?.users || []).find(item => item.status === 'active') || (usersData?.users || [])[0];
-        const transactions = user ? (user.transactions || []).slice().sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)) : [];
-        document.getElementById('transactionCount').textContent = transactions.length > 99 ? '99+' : String(transactions.length);
-        document.getElementById('transactionTotal').textContent = transactions.length + ' ' + (transactions.length === 1 ? 'transaction' : 'transactions');
-        document.getElementById('transactionUserLabel').textContent = user ? `${user.displayName || user.username} · demo account` : 'No sample account';
-        if (!transactions.length) {
-            list.innerHTML = '<div class="history-empty"><span>↔</span><strong>No transactions</strong><p>No sample transactions are available in users.json.</p></div>';
-            return;
-        }
-        const wallets = new Map((user.wallets || []).map(wallet => [wallet.id, wallet]));
-        list.innerHTML = transactions.map(tx => { const wallet = wallets.get(tx.walletId); const amount = Number(tx.amount) || 0; const status = String(tx.status || 'unknown').toLowerCase(); const date = tx.createdAt ? new Date(tx.createdAt) : null; const time = date && !Number.isNaN(date.getTime()) ? date.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Date unknown'; const amountText = (amount > 0 ? '+' : '') + amount.toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' ' + escapeHistoryText(tx.currency || (wallet && wallet.currency) || ''); return `<article class="transaction-entry"><div class="transaction-entry-top"><span class="transaction-title">${escapeHistoryText(tx.description || tx.type || 'Transaction')}</span><time class="transaction-time">${escapeHistoryText(time)}</time></div><div class="transaction-meta"><span class="transaction-status ${['completed', 'pending', 'rejected'].includes(status) ? status : ''}">${escapeHistoryText(status)}</span><span>${escapeHistoryText(String(tx.type || 'transaction').replace(/[_-]+/g, ' '))}</span></div><div class="transaction-amount ${amount >= 0 ? 'positive' : 'negative'}">${amountText}</div><div class="transaction-wallet">${escapeHistoryText(wallet ? wallet.name + ' · ' + wallet.id : tx.walletId || 'Unknown wallet')}</div></article>`; }).join('');
-    }
-    function setupHistoryTabs() {
-        const tabs = [['spinHistoryTab', 'spinHistoryView'], ['transactionsTab', 'transactionsView']];
-        for (const [tabId, viewId] of tabs) {
-            document.getElementById(tabId).addEventListener('click', () => {
-                for (const [otherTab, otherView] of tabs) {
-                    const active = otherTab === tabId;
-                    document.getElementById(otherTab).classList.toggle('active', active);
-                    document.getElementById(otherTab).setAttribute('aria-selected', String(active));
-                    document.getElementById(otherView).hidden = !active;
-                }
-                if (viewId === 'transactionsView')
-                    renderTransactions();
-            });
-        }
-    }
-    function escapeHistoryText(value) { return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
     let activeFilter = 'all';
     let cards = [...document.querySelectorAll('.game')];
     async function ensureGamePageLoaded(pageNumber) {
