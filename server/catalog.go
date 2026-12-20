@@ -225,7 +225,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		games = append(games, game)
 	}
 	registryData, _ := json.MarshalIndent(registry, "", "  ")
-	if err := atomicReplace(s.root, "game_registry.json", append(registryData, '\n')); err != nil { return err }
+	if err := writeCatalogFile(filepath.Dir(registryPath), filepath.Base(registryPath), append(registryData, '\n')); err != nil { return err }
 
 	integrationsPath := filepath.Join(s.root, "integrations.json")
 	integrations := map[string]gameIntegrationModes{}
@@ -248,17 +248,17 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		activeIntegrations[game.ID] = modes
 	}
 	integrationData, _ := json.MarshalIndent(activeIntegrations, "", "  ")
-	if err := atomicReplace(s.root, "integrations.json", append(integrationData, '\n')); err != nil { return err }
+	if err := writeCatalogFile(s.root, "integrations.json", append(integrationData, '\n')); err != nil { return err }
 
 	pageNames := make([]string, 0, (len(games)+8)/9)
 	for i := 0; i*9 < len(games); i++ {
 		pageNames = append(pageNames, fmt.Sprintf("games_page_(%d).json", i+1))
 		end := (i+1)*9; if end > len(games) { end = len(games) }
 		data, _ := json.MarshalIndent(games[i*9:end], "", "  ")
-		if err := atomicReplace(s.root, fmt.Sprintf("games_page_(%d).json", i+1), append(data, '\n')); err != nil { return err }
+		if err := writeCatalogFile(s.root, fmt.Sprintf("games_page_(%d).json", i+1), append(data, '\n')); err != nil { return err }
 	}
 	indexData, _ := json.MarshalIndent(map[string]any{"pages": pageNames}, "", "  ")
-	if err := atomicReplace(s.root, "games_index.json", append(indexData, '\n')); err != nil { return err }
+	if err := writeCatalogFile(s.root, "games_index.json", append(indexData, '\n')); err != nil { return err }
 
 	for i := (len(games)+8)/9 + 1; ; i++ {
 		path := filepath.Join(s.root, fmt.Sprintf("games_page_(%d).json", i))
@@ -281,7 +281,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 			}
 		}
 		data, _ := json.MarshalIndent(selection, "", "  ")
-		if err := atomicReplace(s.root, fmt.Sprintf("random_(%d).json", layout+1), append(data, '\n')); err != nil { return err }
+		if err := writeCatalogFile(s.root, fmt.Sprintf("random_(%d).json", layout+1), append(data, '\n')); err != nil { return err }
 	}
 	return nil
 }
@@ -296,4 +296,16 @@ func newCatalogID(used map[string]bool) (string, error) {
 		if !used[candidate] { return candidate, nil }
 	}
 	return "", fmt.Errorf("could not allocate a unique casino game ID")
+}
+
+func writeCatalogFile(dir, name string, data []byte) error {
+	path := filepath.Join(dir, name)
+	if current, err := os.ReadFile(path); err == nil {
+		if string(current) == string(data) {
+			return nil
+		}
+	} else if !os.IsNotExist(err) {
+		return err
+	}
+	return atomicReplace(dir, name, data)
 }
