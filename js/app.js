@@ -526,6 +526,34 @@
     // so the card cannot move out from under the cursor or interfere with its buttons.
     const pageSize = 9;
     let currentPage = 1;
+    let pagingEnabled = true;
+    const pagingToggle = document.getElementById('pagingToggle');
+    function updatePagingToggle() {
+        if (!pagingToggle) return;
+        pagingToggle.setAttribute('aria-checked', String(pagingEnabled));
+        pagingToggle.classList.toggle('is-enabled', pagingEnabled);
+        pagingToggle.querySelector('.paging-toggle-state').textContent = pagingEnabled ? 'On' : 'Off';
+        pagingToggle.title = `Paging ${pagingEnabled ? 'on' : 'off'}`;
+    }
+    async function setPagingEnabled(enabled) {
+        if (pagingEnabled === enabled) return;
+        if (!enabled) {
+            try {
+                for (let page = 1; page <= gamePageFiles.length; page++) await ensureGamePageLoaded(page);
+            } catch (error) {
+                console.error('Unable to load all catalog pages:', error);
+                toast('Unable to load all games; paging remains enabled');
+                return;
+            }
+        }
+        pagingEnabled = enabled;
+        randomMode = false;
+        currentPage = 1;
+        restoreGameGridOrder();
+        updatePagingToggle();
+        renderPagination();
+    }
+    pagingToggle?.addEventListener('click', () => { void setPagingEnabled(!pagingEnabled); });
     function visibleFilteredCards() {
         return cards.filter(card => {
             if (!randomMode && card.dataset.catalogLoaded !== 'true')
@@ -917,8 +945,11 @@
             return;
 
         const filtered = visibleFilteredCards();
-        const totalPages = activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(filtered.length / pageSize));
+        const totalPages = pagingEnabled ? (activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(filtered.length / pageSize))) : 1;
         numbers.replaceChildren();
+        const navigation = document.querySelector('.workspace-page-navigation');
+        if (navigation) navigation.hidden = !pagingEnabled;
+        if (!pagingEnabled) { previous.disabled = true; next.disabled = true; random.classList.toggle('active', randomMode); return; }
         for (let page = 1; page <= totalPages; page++) {
             const button = document.createElement('button');
             button.type = 'button';
@@ -954,7 +985,7 @@
         const grid = document.getElementById('gameGrid');
         const shouldSpin = lastRenderedPage !== null && lastRenderedPage !== currentPage;
         cards.forEach(card => card.style.display = 'none');
-        const shown = randomMode ? randomCardIds.filter(card => filtered.includes(card)) : (activeFilter === 'all' ? filtered.filter(card => Number(card.dataset.pageIndex) === currentPage - 1) : filtered.filter((card, i) => i >= (currentPage - 1) * pageSize && i < currentPage * pageSize));
+        const shown = randomMode ? randomCardIds.filter(card => filtered.includes(card)) : (!pagingEnabled ? filtered : (activeFilter === 'all' ? filtered.filter(card => Number(card.dataset.pageIndex) === currentPage - 1) : filtered.filter((card, i) => i >= (currentPage - 1) * pageSize && i < currentPage * pageSize)));
         shown.forEach(card => card.style.display = '');
         updateWorkspaceSidebar(shown);
         if (shouldSpin) {
@@ -968,7 +999,7 @@
         lastRenderedPage = currentPage;
         const nums = document.getElementById('pageNumbers');
         nums.innerHTML = '';
-        for (let page = 1; page <= totalPages; page++) {
+        for (let page = 1; pagingEnabled && page <= totalPages; page++) {
             const b = document.createElement('button');
             b.className = 'page-btn' + (!randomMode && page === currentPage ? ' active' : '');
             b.textContent = page;
@@ -988,7 +1019,7 @@
         document.getElementById('randomGames').classList.toggle('active', randomMode);
         document.getElementById('prevPage').disabled = randomMode || currentPage <= 1 || filtered.length === 0;
         document.getElementById('nextPage').disabled = randomMode || currentPage >= totalPages || filtered.length === 0;
-        document.getElementById('pagination').style.display = (totalPages > 1 || filtered.length > 0) ? 'flex' : 'none';
+        document.getElementById('pagination').style.display = pagingEnabled && (totalPages > 1 || filtered.length > 0) ? 'flex' : 'none';
         scheduleColorMatchCheck();
     }
     document.getElementById('prevPage').addEventListener('click', () => {
@@ -1534,6 +1565,7 @@
     let jackpot = 2485390;
     setInterval(() => { jackpot += Math.floor(Math.random() * 8) + 1; const jackpotValue = document.getElementById('jackpotValue'); if (jackpotValue) jackpotValue.textContent = 'GC ' + jackpot.toLocaleString('en-US'); }, 2400);
     initWorkspaceSidebarToggle();
+    updatePagingToggle();
     renderHomepageCustomLinks();
 
     // Mobile navigation reuses the existing lobby controls so filtering and
