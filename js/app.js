@@ -8,6 +8,26 @@
         document.querySelectorAll('.game .heart').forEach(button => { button.setAttribute('aria-label', tr(button.getAttribute('aria-pressed') === 'true' ? 'remove_from_favorites' : 'add_to_favorites', button.getAttribute('aria-pressed') === 'true' ? 'Remove from favorites' : 'Add to favorites')); });
         document.querySelectorAll('.game .compare-pin').forEach(button => { button.title = tr(button.getAttribute('aria-pressed') === 'true' ? 'remove_from_comparison' : 'add_to_comparison', button.getAttribute('aria-pressed') === 'true' ? 'Remove from comparison' : 'Add to comparison'); });
     });
+    const mobileToolsButton = document.getElementById('mobileToolsMenuButton');
+    const mobileToolsMenu = document.getElementById('mobileGameMenuTools');
+    mobileToolsButton?.addEventListener('click', () => {
+        const open = mobileToolsButton.getAttribute('aria-expanded') !== 'true';
+        mobileToolsButton.setAttribute('aria-expanded', String(open));
+        mobileToolsButton.setAttribute('aria-label', open ? 'Close settings menu' : 'Open settings menu');
+        document.getElementById('filters')?.classList.toggle('mobile-tools-open', open);
+    });
+    document.addEventListener('pointerdown', event => {
+        if (!event.target.closest('#filters')) {
+            mobileToolsButton?.setAttribute('aria-expanded', 'false');
+            document.getElementById('filters')?.classList.remove('mobile-tools-open');
+        }
+    });
+    mobileToolsMenu?.addEventListener('click', event => {
+        if (event.target.closest('button:not(.language-picker-trigger):not(.theme-picker-trigger):not(.language-picker-option):not(.theme-picker-option)')) {
+            mobileToolsButton?.setAttribute('aria-expanded', 'false');
+            document.getElementById('filters')?.classList.remove('mobile-tools-open');
+        }
+    });
     // Load game JSON pages on demand; each page contains up to nine games.
     let gameData = [], winTypes;
     const gameGrid = document.getElementById('gameGrid');
