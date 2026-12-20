@@ -31,8 +31,8 @@
         if (!response.ok)
             throw new Error(`${file} request failed (${response.status})`);
         const config = await response.json();
-        if (!Array.isArray(config) || config.length !== 9)
-            throw new Error(`${file} must be an array of exactly nine game objects`);
+        if (!Array.isArray(config) || config.length > 9)
+            throw new Error(`${file} must contain no more than nine game objects`);
         const ids = new Set();
         for (const game of config) {
             if (!game || typeof game.id !== 'string' || !/^[-A-Za-z0-9]{8}$/.test(game.id) || typeof game.name !== 'string' || !Array.isArray(game.tags) || !game.colors || typeof game.colors !== 'object' || typeof game.markerColor !== 'string' || typeof game.markerColorName !== 'string' || ids.has(game.id))
@@ -568,6 +568,7 @@
         try {
             const layout = await loadRandomConfig(Math.floor(Math.random() * randomConfigFiles.length));
             randomGames = await resolveRandomLayout(layout);
+            if (randomGames.length !== 9) { toast('At least nine active games are required for Random'); return; }
         }
         catch (error) {
             console.error('Unable to load random game layout:', error);
