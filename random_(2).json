@@ -1,66 +1,23 @@
 [
   {
-    "name": "DrunkBeaver",
+    "name": "BulgarianLion",
     "stars": "★★★★★",
     "tags": [
-      "popular"
+      "new"
     ],
-    "descr": "25 paylines · Circus",
-    "badge": "HOT",
-    "symbol": "🎪",
+    "descr": "20 paylines · Ice",
+    "badge": "NEW",
+    "symbol": "❄️",
     "colors": {
-      "--c1": "#792a38",
-      "--c2": "#211024",
-      "--glow": "#ffb04d66"
-    },
-    "markerColorName": "Amethyst",
-    "markerColor": "#b68aff",
-    "id": "Cau95dOb",
-    "launch_url": "/g:Cau95dOb",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/DrunkBeaver/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "KpopStars",
-    "stars": "★★★★★",
-    "tags": [
-      "jackpot"
-    ],
-    "descr": "Ways to win · Egypt",
-    "badge": "MEGA WIN",
-    "symbol": "𓂀",
-    "colors": {
-      "--c1": "#79531b",
-      "--c2": "#24110b",
-      "--glow": "#f9d35d66"
+      "--c1": "#1d5368",
+      "--c2": "#10172b",
+      "--glow": "#6ee8ff66"
     },
     "markerColorName": "Turquoise",
     "markerColor": "#42e5d0",
-    "id": "LX8XMPKp",
-    "launch_url": "/g:LX8XMPKp",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/KpopStars/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "PoliceChase",
-    "stars": "★★★★★",
-    "tags": [
-      "popular",
-      "jackpot"
-    ],
-    "descr": "5 reels · Adventure",
-    "badge": "",
-    "symbol": "🔥",
-    "colors": {
-      "--c1": "#5b1f19",
-      "--c2": "#1e0d14",
-      "--glow": "#ff9a3c55"
-    },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "Px8oWHZd",
-    "launch_url": "/g:Px8oWHZd",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/PoliceChase/ui/build/assets/thumbnail.avif",
+    "id": "LvsN4Jkg",
+    "launch_url": "/g:LvsN4Jkg",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/BulgarianLion/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -85,87 +42,66 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "BusinessDeals",
+    "name": "FundamentalParticlesOfLuck",
     "stars": "★★★★☆",
     "tags": [
-      "new"
+      "popular"
     ],
-    "descr": "Bonus rounds · Gothic",
-    "badge": "NEW",
-    "symbol": "🧛",
+    "descr": "5 reels · Western",
+    "badge": "HOT",
+    "symbol": "🤠",
     "colors": {
-      "--c1": "#50214f",
-      "--c2": "#160d22",
-      "--glow": "#df78ff66"
+      "--c1": "#6b3b1a",
+      "--c2": "#21130e",
+      "--glow": "#f6a24b66"
     },
-    "markerColorName": "Sapphire",
-    "markerColor": "#35b7ff",
-    "id": "5j6lPPBN",
-    "launch_url": "/g:5j6lPPBN",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/BusinessDeals/ui/build/assets/thumbnail.avif",
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "MLbZ8wKA",
+    "launch_url": "/g:MLbZ8wKA",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/FundamentalParticlesOfLuck/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "ForestFairy",
+    "name": "JurasicLuck",
+    "stars": "★★★★★",
+    "tags": [
+      "jackpot"
+    ],
+    "descr": "5 reels · Adventure",
+    "badge": "JACKPOT",
+    "symbol": "🪓",
+    "colors": {
+      "--c1": "#34454b",
+      "--c2": "#10151c",
+      "--glow": "#8fd7d766"
+    },
+    "markerColorName": "Amber",
+    "markerColor": "#ffc45e",
+    "id": "lRuskjPT",
+    "launch_url": "/g:lRuskjPT",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/JurasicLuck/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "TeaTime",
     "stars": "★★★★★",
     "tags": [
       "popular"
     ],
-    "descr": "5 reels · Mythology",
-    "badge": "HOT",
-    "symbol": "🗿",
-    "colors": {
-      "--c1": "#4c3517",
-      "--c2": "#17101a",
-      "--glow": "#e4b34c66"
-    },
-    "markerColorName": "Emerald",
-    "markerColor": "#42d99a",
-    "id": "Ck8NFLXK",
-    "launch_url": "/g:Ck8NFLXK",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/ForestFairy/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "MonkeyBusiness",
-    "stars": "★★★★☆",
-    "tags": [
-      "popular"
-    ],
-    "descr": "5 reels · Jungle",
+    "descr": "20 paylines · Ocean",
     "badge": "",
-    "symbol": "🦜",
+    "symbol": "🧜",
     "colors": {
-      "--c1": "#15513f",
-      "--c2": "#0b1e1c",
-      "--glow": "#55e3a466"
+      "--c1": "#164e65",
+      "--c2": "#10182b",
+      "--glow": "#5be5e366"
     },
-    "markerColorName": "Turquoise",
-    "markerColor": "#42e5d0",
-    "id": "Nec0VBbZ",
-    "launch_url": "/g:Nec0VBbZ",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/MonkeyBusiness/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "RunawayBride",
-    "stars": "★★★★☆",
-    "tags": [
-      "new"
-    ],
-    "descr": "Ways to win · Ocean",
-    "badge": "NEW",
-    "symbol": "🐬",
-    "colors": {
-      "--c1": "#155879",
-      "--c2": "#0b1528",
-      "--glow": "#57c9ff66"
-    },
-    "markerColorName": "Amber",
-    "markerColor": "#ffc45e",
-    "id": "STq6Yp2I",
-    "launch_url": "/g:STq6Yp2I",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/RunawayBride/ui/build/assets/thumbnail.avif",
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "nR8FWoWD",
+    "launch_url": "/g:nR8FWoWD",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/TeaTime/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -187,6 +123,69 @@
     "id": "WSFs1Cvr",
     "launch_url": "/g:WSFs1Cvr",
     "thumbnail_url": "https://games.dev.seqr.link/fe/ZodiacSigns/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "Default",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "5 reels · Action",
+    "badge": "NEW",
+    "symbol": "🥷",
+    "colors": {
+      "--c1": "#30334c",
+      "--c2": "#0d101b",
+      "--glow": "#8b9cff66"
+    },
+    "markerColorName": "Amethyst",
+    "markerColor": "#b68aff",
+    "id": "TgEaObA7",
+    "launch_url": "/g:TgEaObA7",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/Default/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "MusicOfThe90s",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "Bonus rounds · Cosmic",
+    "badge": "NEW",
+    "symbol": "🌠",
+    "colors": {
+      "--c1": "#25256d",
+      "--c2": "#110d2a",
+      "--glow": "#8a83ff66"
+    },
+    "markerColorName": "Amber",
+    "markerColor": "#ffc45e",
+    "id": "D2TlXZKu",
+    "launch_url": "/g:D2TlXZKu",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/MusicOfThe90s/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "Pirates",
+    "stars": "★★★★☆",
+    "tags": [
+      "popular"
+    ],
+    "descr": "3 reels · Retro",
+    "badge": "",
+    "symbol": "🍒",
+    "colors": {
+      "--c1": "#70263b",
+      "--c2": "#200c18",
+      "--glow": "#ff6a8d66"
+    },
+    "markerColorName": "Emerald",
+    "markerColor": "#42d99a",
+    "id": "uVq8JbGz",
+    "launch_url": "/g:uVq8JbGz",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/Pirates/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]
