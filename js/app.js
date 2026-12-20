@@ -16,7 +16,7 @@
     let windowCounter = 0, zCounter = 10;
     const openWindows = new Map();
     let autoArrangeEnabled = false;
-    const gamePageFiles = ['./games_page_(1).json', './games_page_(2).json', './games_page_(3).json', './games_page_(4).json'];
+    const gamePageFiles = ['./games_page_(1).json', './games_page_(2).json', './games_page_(3).json', './games_page_(4).json', './games_page_(5).json', './games_page_(6).json'];
     const randomConfigFiles = Array.from({ length: 20 }, (_, i) => `./random_(${i + 1}).json`);
     async function loadRandomConfig(index) {
         const file = randomConfigFiles[index];
