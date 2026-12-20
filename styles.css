@@ -6494,3 +6494,62 @@ body[data-theme="default"] {
   .slim-view #gameGrid .game .game-art .heart { top: 7px !important; }
   .slim-view #gameGrid .game .game-art .compare-pin { top: 43px !important; }
 }
+
+
+/* Slim-view Play Demo: circular glass button with a cool blue glow. */
+.slim-view #gameGrid .play {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  margin: 0 5px 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid #8bdcff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%,#202c52 0%,#100e24 62%,#080817 100%);
+  color: transparent;
+  font-size: 0;
+  writing-mode: horizontal-tb;
+  transform: none;
+  box-shadow: 0 0 7px #38aaffaa,0 0 18px #168cff88,0 0 32px #0877ff55,inset 0 0 10px #63c8ff22;
+  transition: box-shadow .2s ease,border-color .2s ease,transform .2s ease;
+}
+.slim-view #gameGrid .play::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 13px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid #eaf8ff;
+  filter: drop-shadow(0 0 4px #75caff);
+}
+.slim-view #gameGrid .play:hover {
+  border-color: #c4efff;
+  background: radial-gradient(circle at 35% 28%,#293c70 0%,#11132c 62%,#080817 100%);
+  color: transparent;
+  box-shadow: 0 0 10px #55bdff,0 0 25px #168cffcc,0 0 42px #0877ff88,inset 0 0 12px #63c8ff33;
+  transform: scale(1.06);
+}
+@media(max-width:700px) {
+  .slim-view #gameGrid .play {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+    margin-right: 3px;
+  }
+  .slim-view #gameGrid .play::before {
+    left: 17px;
+    top: 11px;
+    border-top-width: 9px;
+    border-bottom-width: 9px;
+    border-left-width: 13px;
+  }
+}
