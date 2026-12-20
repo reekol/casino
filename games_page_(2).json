@@ -21,6 +21,27 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
+    "name": "DragonAndTheLady",
+    "stars": "★★★★☆",
+    "tags": [
+      "popular"
+    ],
+    "descr": "3 reels · Classic",
+    "badge": "",
+    "symbol": "🍀",
+    "colors": {
+      "--c1": "#674116",
+      "--c2": "#21120c",
+      "--glow": "#ffdd6a66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "aV0fOhsz",
+    "launch_url": "/g:aV0fOhsz",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/DragonAndTheLady/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
     "name": "DrunkBeaver",
     "stars": "★★★★★",
     "tags": [
@@ -39,6 +60,27 @@
     "id": "Cau95dOb",
     "launch_url": "/g:Cau95dOb",
     "thumbnail_url": "https://games.dev.seqr.link/fe/DrunkBeaver/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "ElementalEvolution",
+    "stars": "★★★★★",
+    "tags": [
+      "popular"
+    ],
+    "descr": "25 paylines · Circus",
+    "badge": "HOT",
+    "symbol": "🎪",
+    "colors": {
+      "--c1": "#792a38",
+      "--c2": "#211024",
+      "--glow": "#ffb04d66"
+    },
+    "markerColorName": "Amethyst",
+    "markerColor": "#b68aff",
+    "id": "7KZeXuVG",
+    "launch_url": "/g:7KZeXuVG",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ElementalEvolution/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -63,6 +105,27 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
+    "name": "FortuneTeller",
+    "stars": "★★★★★",
+    "tags": [
+      "popular"
+    ],
+    "descr": "5 reels · Mythology",
+    "badge": "HOT",
+    "symbol": "🗿",
+    "colors": {
+      "--c1": "#4c3517",
+      "--c2": "#17101a",
+      "--glow": "#e4b34c66"
+    },
+    "markerColorName": "Emerald",
+    "markerColor": "#42d99a",
+    "id": "m0Njup9v",
+    "launch_url": "/g:m0Njup9v",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/FortuneTeller/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
     "name": "FrogLake",
     "stars": "★★★★☆",
     "tags": [
@@ -81,6 +144,27 @@
     "id": "IPVCkL93",
     "launch_url": "/g:IPVCkL93",
     "thumbnail_url": "https://games.dev.seqr.link/fe/FrogLake/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "FundamentalParticlesOfLuck",
+    "stars": "★★★★☆",
+    "tags": [
+      "popular"
+    ],
+    "descr": "5 reels · Western",
+    "badge": "HOT",
+    "symbol": "🤠",
+    "colors": {
+      "--c1": "#6b3b1a",
+      "--c2": "#21130e",
+      "--glow": "#f6a24b66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "MLbZ8wKA",
+    "launch_url": "/g:MLbZ8wKA",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/FundamentalParticlesOfLuck/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -105,6 +189,27 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
+    "name": "IndianGods",
+    "stars": "★★★★★",
+    "tags": [
+      "jackpot"
+    ],
+    "descr": "Progressive · Gods",
+    "badge": "JACKPOT",
+    "symbol": "⚡",
+    "colors": {
+      "--c1": "#4b3c79",
+      "--c2": "#160d28",
+      "--glow": "#c3a2ff66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "shYJn5JC",
+    "launch_url": "/g:shYJn5JC",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/IndianGods/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
     "name": "ItalianBull",
     "stars": "★★★★★",
     "tags": [
@@ -123,6 +228,27 @@
     "id": "KMalItOZ",
     "launch_url": "/g:KMalItOZ",
     "thumbnail_url": "https://games.dev.seqr.link/fe/ItalianBull/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "JurasicLuck",
+    "stars": "★★★★★",
+    "tags": [
+      "jackpot"
+    ],
+    "descr": "5 reels · Adventure",
+    "badge": "JACKPOT",
+    "symbol": "🪓",
+    "colors": {
+      "--c1": "#34454b",
+      "--c2": "#10151c",
+      "--glow": "#8fd7d766"
+    },
+    "markerColorName": "Amber",
+    "markerColor": "#ffc45e",
+    "id": "lRuskjPT",
+    "launch_url": "/g:lRuskjPT",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/JurasicLuck/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]
