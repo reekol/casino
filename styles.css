@@ -6740,3 +6740,45 @@ body[data-theme="default"] {
     left: auto;
   }
 }
+
+
+/* Navigation filters are part of the same mobile burger panel as settings. */
+.mobile-menu-navigation {
+  display: contents;
+}
+@media(max-width:700px) {
+  #filters > .filter,
+  #filters > .favorites-open-all {
+    display: none !important;
+  }
+  #filters #mobileGameMenuTools {
+    gap: 12px;
+  }
+  #mobileGameMenuTools .mobile-menu-navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    width: 100%;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--theme-line,#ffffff24);
+  }
+  #mobileGameMenuTools .mobile-menu-navigation .filter,
+  #mobileGameMenuTools .mobile-menu-navigation .favorites-open-all {
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  #mobileGameMenuTools .mobile-menu-navigation .filter.active {
+    border-color: #9b8cff;
+    background: linear-gradient(110deg,#40316d,#514184);
+    color: #fff;
+    box-shadow: 0 0 12px #9b78ff33;
+  }
+}
