@@ -1,6 +1,6 @@
 [
   {
-    "name": "Jackpot",
+    "name": "Jackpot_3x3",
     "stars": "★★★★★",
     "tags": [
       "new"
@@ -21,7 +21,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "ProbabilityCluster",
+    "name": "ProbabilityCluster_3x4",
     "stars": "★★★★★",
     "tags": [
       "jackpot"
@@ -42,7 +42,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "TransparentFuture",
+    "name": "TransparentFuture_1x3",
     "stars": "★★★★☆",
     "tags": [
       "popular"
@@ -63,7 +63,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Starfall Riches",
+    "name": "MusicOfThe60s",
     "stars": "★★★★★",
     "tags": [
       "new"
@@ -84,7 +84,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Viking Vault",
+    "name": "ItalianBull",
     "stars": "★★★★★",
     "tags": [
       "jackpot"
@@ -105,7 +105,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Candy Comet",
+    "name": "AnimeCrazy",
     "stars": "★★★★☆",
     "tags": [
       "popular"
@@ -126,7 +126,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Golden Pharaoh",
+    "name": "KpopStars",
     "stars": "★★★★★",
     "tags": [
       "jackpot"
@@ -147,7 +147,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Arctic Aurora",
+    "name": "BloodMoon",
     "stars": "★★★★★",
     "tags": [
       "new"
@@ -168,7 +168,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Jungle Jewel",
+    "name": "MonkeyBusiness",
     "stars": "★★★★☆",
     "tags": [
       "popular"
