@@ -6553,3 +6553,14 @@ body[data-theme="default"] {
     border-left-width: 13px;
   }
 }
+
+
+/* Give the circular Slim View play control more breathing room from the card edge. */
+.slim-view #gameGrid .play {
+  margin-right: 14px;
+}
+@media(max-width:700px) {
+  .slim-view #gameGrid .play {
+    margin-right: 10px;
+  }
+}
