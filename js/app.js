@@ -21,7 +21,7 @@
         const catalogIndexResponse = await fetch('./games_index.json', { cache: 'no-store' });
         if (catalogIndexResponse.ok) {
             const catalogIndex = await catalogIndexResponse.json();
-            if (Array.isArray(catalogIndex.pages) && catalogIndex.pages.every(file => typeof file === 'string' && /^games_page_\(\d+\)\.json$/.test(file)) && catalogIndex.pages.length) gamePageFiles = catalogIndex.pages.map(file => './' + file);
+            if (Array.isArray(catalogIndex.pages) && catalogIndex.pages.every(file => typeof file === 'string' && /^games_page_\(\d+\)\.json$/.test(file))) gamePageFiles = catalogIndex.pages.map(file => './' + file);
         }
     } catch (error) { console.warn('Using built-in game page list:', error); }
     const randomConfigFiles = Array.from({ length: 20 }, (_, i) => `./random_(${i + 1}).json`);
@@ -57,7 +57,7 @@
         return page;
     }
     try {
-        const [firstPage, winResponse] = await Promise.all([loadGamePage(0), fetch('./win_types.json', { cache: 'no-store' })]);
+        const [firstPage, winResponse] = await Promise.all([gamePageFiles.length ? loadGamePage(0) : Promise.resolve([]), fetch('./win_types.json', { cache: 'no-store' })]);
         if (!winResponse.ok)
             throw new Error(`win_types.json request failed (${winResponse.status})`);
         winTypes = await winResponse.json();
@@ -66,8 +66,6 @@
         if (!winTypes.colorPrizes.length || !winTypes.lineTypes.length)
             throw new Error('win_types.json must define at least one color prize and line type');
         gameData = firstPage;
-        if (!gameData.length)
-            throw new Error('The first game page does not contain any games');
         const seenNames = new Set();
         for (const [index, game] of gameData.entries()) {
             if (!game || typeof game.name !== 'string' || !game.name.trim() || !Array.isArray(game.tags) || !game.colors || typeof game.colors !== 'object')
