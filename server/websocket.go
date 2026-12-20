@@ -15,13 +15,18 @@ type catalogEvent struct {
     Version string `json:"version"`
 }
 
+type catalogClient struct {
+    conn *websocket.Conn
+    writeMu sync.Mutex
+}
+
 type catalogHub struct {
     mu sync.Mutex
-    clients map[*websocket.Conn]struct{}
+    clients map[*catalogClient]struct{}
 }
 
 func newCatalogHub() *catalogHub {
-    return &catalogHub{clients: make(map[*websocket.Conn]struct{})}
+    return &catalogHub{clients: make(map[*catalogClient]struct{})}
 }
 
 var catalogUpgrader = websocket.Upgrader{
@@ -44,6 +49,7 @@ func (s *server) catalogWebSocket(w http.ResponseWriter, r *http.Request) {
     conn, err := catalogUpgrader.Upgrade(w, r, nil)
     if err != nil { return }
 
+    client := &catalogClient{conn: conn}
     // Keep the version snapshot and initial message ordered against concurrent broadcasts.
     s.mu.Lock()
     s.catalogHub.mu.Lock()
@@ -53,7 +59,7 @@ func (s *server) catalogWebSocket(w http.ResponseWriter, r *http.Request) {
         _ = conn.Close()
         return
     }
-    s.catalogHub.clients[conn] = struct{}{}
+    s.catalogHub.clients[client] = struct{}{}
     s.catalogHub.mu.Unlock()
     s.mu.Unlock()
 
@@ -68,8 +74,11 @@ func (s *server) catalogWebSocket(w http.ResponseWriter, r *http.Request) {
             select {
             case <-done: return
             case <-ticker.C:
+                client.writeMu.Lock()
                 _ = conn.SetWriteDeadline(time.Now().Add(10 * time.Second))
-                if err := conn.WriteMessage(websocket.PingMessage, nil); err != nil { return }
+                err := conn.WriteMessage(websocket.PingMessage, nil)
+                client.writeMu.Unlock()
+                if err != nil { return }
             }
         }
     }()
@@ -77,14 +86,14 @@ func (s *server) catalogWebSocket(w http.ResponseWriter, r *http.Request) {
         if _, _, err := conn.ReadMessage(); err != nil { break }
     }
     close(done)
-    s.catalogHub.remove(conn)
+    s.catalogHub.remove(client)
 }
 
-func (h *catalogHub) remove(conn *websocket.Conn) {
+func (h *catalogHub) remove(client *catalogClient) {
     h.mu.Lock()
-    delete(h.clients, conn)
+    delete(h.clients, client)
     h.mu.Unlock()
-    _ = conn.Close()
+    _ = client.conn.Close()
 }
 
 func (h *catalogHub) broadcast(event catalogEvent) {
@@ -92,11 +101,14 @@ func (h *catalogHub) broadcast(event catalogEvent) {
     if err != nil { return }
     h.mu.Lock()
     defer h.mu.Unlock()
-    for conn := range h.clients {
-        _ = conn.SetWriteDeadline(time.Now().Add(5 * time.Second))
-        if err := conn.WriteMessage(websocket.TextMessage, payload); err != nil {
-            delete(h.clients, conn)
-            _ = conn.Close()
+    for client := range h.clients {
+        client.writeMu.Lock()
+        _ = client.conn.SetWriteDeadline(time.Now().Add(5 * time.Second))
+        err := client.conn.WriteMessage(websocket.TextMessage, payload)
+        client.writeMu.Unlock()
+        if err != nil {
+            delete(h.clients, client)
+            _ = client.conn.Close()
         }
     }
 }
