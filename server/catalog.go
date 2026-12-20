@@ -1,0 +1,288 @@
+package main
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/json"
+	"fmt"
+	"io"
+	"log"
+	"net"
+	"net/http"
+	"net/url"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+	"time"
+)
+
+const catalogLabelPrefix = "casino.instance.catalog."
+
+var catalogNamePattern = regexp.MustCompile(`^[A-Za-z0-9_-]{1,80}$`)
+var catalogIDAlphabet = []byte("ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789")
+
+type dockerContainerSummary struct {
+	ID    string `json:"Id"`
+	State string `json:"State"`
+}
+
+type dockerContainerInspect struct {
+	Config struct {
+		Labels map[string]string `json:"Labels"`
+	} `json:"Config"`
+}
+
+type discoveredGame struct {
+	Name        string
+	Description string
+	Icon        string
+	Href        string
+	DemoURL     string
+	Running     bool
+}
+
+type catalogRegistry map[string]string
+
+type catalogGame struct {
+	Name              string            `json:"name"`
+	Stars             string            `json:"stars"`
+	Tags              []string          `json:"tags"`
+	Description       string            `json:"descr"`
+	Badge             string            `json:"badge"`
+	Symbol            string            `json:"symbol"`
+	Colors            map[string]string `json:"colors"`
+	MarkerColorName   string            `json:"markerColorName"`
+	MarkerColor       string            `json:"markerColor"`
+	ID                string            `json:"id"`
+	LaunchURL         string            `json:"launch_url"`
+	ThumbnailURL      string            `json:"thumbnail_url"`
+	DefaultThumbnail  string            `json:"default_thumbnail_url"`
+}
+
+func (s *server) startCatalogDiscovery() {
+	host := strings.TrimSpace(os.Getenv("RR_DOCKER_HOST"))
+	if host == "" {
+		log.Printf("Docker catalog discovery disabled: RR_DOCKER_HOST is not configured")
+		return
+	}
+	client, baseURL, err := dockerAPIClient(host)
+	if err != nil {
+		log.Printf("Docker catalog discovery disabled: %v", err)
+		return
+	}
+	go func() {
+		for {
+			ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+			err := s.reconcileDockerCatalog(ctx, client, baseURL)
+			cancel()
+			if err != nil {
+				log.Printf("Docker catalog reconciliation failed: %v", err)
+			}
+			time.Sleep(15 * time.Second)
+		}
+	}()
+}
+
+func dockerAPIClient(host string) (*http.Client, string, error) {
+	if strings.HasPrefix(host, "unix://") {
+		socket := strings.TrimPrefix(host, "unix://")
+		if socket == "" {
+			return nil, "", fmt.Errorf("RR_DOCKER_HOST has an empty Unix socket path")
+		}
+		transport := &http.Transport{DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
+			return (&net.Dialer{Timeout: 5 * time.Second}).DialContext(ctx, "unix", socket)
+		}}
+		return &http.Client{Transport: transport, Timeout: 12 * time.Second}, "http://docker", nil
+	}
+	u, err := url.Parse(host)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil {
+		return nil, "", fmt.Errorf("RR_DOCKER_HOST must be unix:///path or an http(s) Docker socket-proxy URL")
+	}
+	return &http.Client{Timeout: 12 * time.Second}, strings.TrimRight(host, "/"), nil
+}
+
+func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client, baseURL string) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+"/containers/json?all=1", nil)
+	if err != nil { return err }
+	resp, err := client.Do(req)
+	if err != nil { return err }
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK { return fmt.Errorf("Docker list returned HTTP %d", resp.StatusCode) }
+	var containers []dockerContainerSummary
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 8<<20)).Decode(&containers); err != nil { return fmt.Errorf("decode Docker container list: %w", err) }
+
+	discovered := make(map[string]discoveredGame)
+	for _, container := range containers {
+		if container.ID == "" { continue }
+		inspectReq, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+"/containers/"+url.PathEscape(container.ID)+"/json", nil)
+		if err != nil { return err }
+		inspectResp, err := client.Do(inspectReq)
+		if err != nil { return err }
+		if inspectResp.StatusCode != http.StatusOK { inspectResp.Body.Close(); continue }
+		var inspected dockerContainerInspect
+		decodeErr := json.NewDecoder(io.LimitReader(inspectResp.Body, 2<<20)).Decode(&inspected)
+		inspectResp.Body.Close()
+		if decodeErr != nil { continue }
+		labels := inspected.Config.Labels
+		if labels[catalogLabelPrefix+"group"] != "Games" { continue }
+		name := strings.TrimSpace(labels[catalogLabelPrefix+"name"])
+		if !catalogNamePattern.MatchString(name) { log.Printf("ignoring game container with invalid catalog name %q", name); continue }
+		game := discoveredGame{
+			Name: name,
+			Description: strings.TrimSpace(labels[catalogLabelPrefix+"description"]),
+			Icon: strings.TrimSpace(labels[catalogLabelPrefix+"icon"]),
+			Href: strings.TrimSpace(labels[catalogLabelPrefix+"href"]),
+			DemoURL: strings.TrimSpace(labels[catalogLabelPrefix+"integUrlDemo"]),
+			Running: strings.EqualFold(container.State, "running"),
+		}
+		if err := validateCatalogGame(game); err != nil { log.Printf("ignoring catalog labels for %s: %v", name, err); continue }
+		if previous, ok := discovered[name]; !ok || game.Running { discovered[name] = game } else { _ = previous }
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.writeDiscoveredCatalog(discovered)
+}
+
+func validateCatalogGame(g discoveredGame) error {
+	check := func(raw, suffix string) error {
+		u, err := url.Parse(raw)
+		if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
+			return fmt.Errorf("label URL must be an absolute HTTPS URL")
+		}
+		if !strings.HasSuffix(u.Path, suffix) || !strings.Contains(u.Path, "/fe/"+g.Name+"/") {
+			return fmt.Errorf("label URL has an unexpected path")
+		}
+		return nil
+	}
+	if err := check(g.Icon, "/ui/build/assets/thumbnail.avif"); err != nil { return fmt.Errorf("icon: %w", err) }
+	if err := check(g.Href, "/demoInteg"); err != nil { return fmt.Errorf("href: %w", err) }
+	if err := check(g.DemoURL, "/demoPlayApi"); err != nil { return fmt.Errorf("integUrlDemo: %w", err) }
+	return nil
+}
+
+func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) error {
+	registryPath := filepath.Join(s.root, "game_registry.json")
+	registry := catalogRegistry{}
+	if data, err := os.ReadFile(registryPath); err == nil {
+		if err := json.Unmarshal(data, &registry); err != nil { return fmt.Errorf("parse game_registry.json: %w", err) }
+	} else if !os.IsNotExist(err) { return err }
+
+	existing := make(map[string]catalogGame)
+	for i := 1; ; i++ {
+		path := filepath.Join(s.root, fmt.Sprintf("games_page_(%d).json", i))
+		data, err := os.ReadFile(path)
+		if os.IsNotExist(err) { break }
+		if err != nil { return err }
+		var page []catalogGame
+		if err := json.Unmarshal(data, &page); err != nil { return fmt.Errorf("parse %s: %w", filepath.Base(path), err) }
+		for _, game := range page {
+			existing[game.Name] = game
+			if game.Name != "" && game.ID != "" {
+				if _, ok := registry[game.Name]; !ok { registry[game.Name] = game.ID }
+			}
+		}
+	}
+	usedIDs := make(map[string]bool)
+	for _, id := range registry { usedIDs[id] = true }
+	for name := range discovered {
+		if registry[name] == "" {
+			id, err := newCatalogID(usedIDs)
+			if err != nil { return err }
+			registry[name] = id
+			usedIDs[id] = true
+		}
+	}
+
+	names := make([]string, 0, len(discovered))
+	for name := range discovered { names = append(names, name) }
+	sort.Strings(names)
+	games := make([]catalogGame, 0, len(names))
+	for _, name := range names {
+		source := discovered[name]
+		game, ok := existing[name]
+		if !ok {
+			game = catalogGame{Stars:"★★★★★", Tags:[]string{"new"}, Description:"Casino Game", Badge:"NEW", Symbol:"🎰",
+				Colors:map[string]string{"--c1":"#315b2a","--c2":"#111d17","--glow":"#a6e56b66"},
+				MarkerColorName:"Amber", MarkerColor:"#ffc45e", DefaultThumbnail:"/thumbnails/default.svg"}
+		}
+		game.Name = name
+		game.ID = registry[name]
+		game.LaunchURL = "/g:"+game.ID
+		game.ThumbnailURL = source.Icon
+		if game.DefaultThumbnail == "" { game.DefaultThumbnail = "/thumbnails/default.svg" }
+		if game.Description != "" { game.Description = source.Description } else if source.Description != "" { game.Description = source.Description }
+		tags := make([]string, 0, len(game.Tags)+1)
+		for _, tag := range game.Tags { if !strings.EqualFold(tag, "Maintenance") { tags = append(tags, tag) } }
+		if !source.Running { tags = append(tags, "Maintenance") }
+		game.Tags = tags
+		if !source.Running { game.Badge = "Maintenance" } else if game.Badge == "Maintenance" { game.Badge = "" }
+		games = append(games, game)
+	}
+	registryData, _ := json.MarshalIndent(registry, "", "  ")
+	if err := atomicReplace(s.root, "game_registry.json", append(registryData, '\n')); err != nil { return err }
+
+	integrationsPath := filepath.Join(s.root, "integrations.json")
+	integrations := map[string]gameIntegrationModes{}
+	if data, err := os.ReadFile(integrationsPath); err == nil {
+		if err := json.Unmarshal(data, &integrations); err != nil { return fmt.Errorf("parse integrations.json: %w", err) }
+	} else if !os.IsNotExist(err) { return err }
+	activeIntegrations := make(map[string]gameIntegrationModes, len(games))
+	for _, game := range games {
+		modes, ok := integrations[game.ID]
+		if !ok { modes = gameIntegrationModes{} }
+		if _, ok := modes["demo"]; !ok {
+			timer := 5
+			modes["demo"] = gameIntegration{Handler:"handler_json", HandlerParam:".url", LaunchTimer:&timer, Method:"POST", Endpoint:discovered[game.Name].DemoURL, Headers:[]string{"Content-Type: application/json"}, Body:""}
+		}
+		if _, ok := modes["real"]; !ok {
+			timer := 5
+			modes["real"] = gameIntegration{Handler:"handler_json", HandlerParam:".url", LaunchTimer:&timer, Method:"POST", Endpoint:discovered[game.Name].DemoURL, Headers:[]string{"Content-Type: application/json"}, Body:""}
+		}
+		activeIntegrations[game.ID] = modes
+	}
+	integrationData, _ := json.MarshalIndent(activeIntegrations, "", "  ")
+	if err := atomicReplace(s.root, "integrations.json", append(integrationData, '\n')); err != nil { return err }
+
+	for i := 0; i*9 < len(games); i++ {
+		end := (i+1)*9; if end > len(games) { end = len(games) }
+		data, _ := json.MarshalIndent(games[i*9:end], "", "  ")
+		if err := atomicReplace(s.root, fmt.Sprintf("games_page_(%d).json", i+1), append(data, '\n')); err != nil { return err }
+	}
+	for i := (len(games)+8)/9 + 1; ; i++ {
+		path := filepath.Join(s.root, fmt.Sprintf("games_page_(%d).json", i))
+		if _, err := os.Stat(path); os.IsNotExist(err) { break } else if err != nil { return err }
+		if err := os.Remove(path); err != nil { return err }
+	}
+
+	// Keep the 20 precomputed 3x3 layouts valid and unique for the active catalogue.
+	if len(games) >= 9 {
+		for layout := 0; layout < 20; layout++ {
+			selection := make([]catalogGame, 0, 9)
+			start := (layout*7) % len(games)
+			for offset := 0; len(selection) < 9; offset++ {
+				candidate := games[(start+offset)%len(games)]
+				duplicate := false
+				for _, chosen := range selection { if chosen.ID == candidate.ID { duplicate = true; break } }
+				if !duplicate { selection = append(selection, candidate) }
+			}
+			data, _ := json.MarshalIndent(selection, "", "  ")
+			if err := atomicReplace(s.root, fmt.Sprintf("random_(%d).json", layout+1), append(data, '\n')); err != nil { return err }
+		}
+	}
+	return nil
+}
+
+func newCatalogID(used map[string]bool) (string, error) {
+	for attempt := 0; attempt < 100; attempt++ {
+		raw := make([]byte, 8)
+		if _, err := rand.Read(raw); err != nil { return "", err }
+		id := make([]byte, 8)
+		for i, b := range raw { id[i] = catalogIDAlphabet[int(b)%len(catalogIDAlphabet)] }
+		candidate := string(id)
+		if !used[candidate] { return candidate, nil }
+	}
+	return "", fmt.Errorf("could not allocate a unique casino game ID")
+}
