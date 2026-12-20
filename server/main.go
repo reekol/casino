@@ -69,6 +69,7 @@ func main() {
 	}
 
 	s := &server{root: absRoot, token: []byte(token)}
+	s.startCatalogDiscovery()
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", s.health)
 	mux.HandleFunc("/api/json", s.apiJSON)
