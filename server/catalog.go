@@ -237,10 +237,6 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 			timer := 5
 			modes["demo"] = gameIntegration{Handler:"handler_json", HandlerParam:".url", LaunchTimer:&timer, Method:"POST", Endpoint:discovered[game.Name].DemoURL, Headers:[]string{"Content-Type: application/json"}, Body:""}
 		}
-		if _, ok := modes["real"]; !ok {
-			timer := 5
-			modes["real"] = gameIntegration{Handler:"handler_json", HandlerParam:".url", LaunchTimer:&timer, Method:"POST", Endpoint:discovered[game.Name].DemoURL, Headers:[]string{"Content-Type: application/json"}, Body:""}
-		}
 		activeIntegrations[game.ID] = modes
 	}
 	integrationData, _ := json.MarshalIndent(activeIntegrations, "", "  ")
