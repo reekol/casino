@@ -686,7 +686,6 @@
         void grid.offsetWidth;
         grid.classList.add('page-spinning');
         pageSpinTimer = setTimeout(() => { grid.classList.remove('page-spinning'); restoreGameGridOrder(); document.getElementById('randomGames').classList.remove('active'); pageSpinTimer = null; scheduleColorMatchCheck(); }, 980);
-        document.getElementById('games').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function updateWorkspaceSidebarToggle() {
         const page = document.getElementById('workspaceSidebarTogglePage');
