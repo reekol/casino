@@ -17,6 +17,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/18Plus/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "f3bPAkzu": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/AlaskaTrails/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/AlaskaTrails/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -32,6 +58,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/AnimeCrazy/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/AnimeCrazy/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "1ST4y4rj": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/AnubisCurse/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -69,6 +121,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/BloodMoon/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "LvsN4Jkg": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/BulgarianLion/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/BulgarianLion/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -84,6 +162,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/BusinessDeals/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/BusinessDeals/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "15CegWiL": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/CatsKingdom/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -121,6 +225,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/ChristmasWorkshop/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "4vRqdQzA": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/CyberpunkHeist/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/CyberpunkHeist/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -136,6 +266,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/DeepFortune/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/DeepFortune/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "TgEaObA7": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/Default/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -173,6 +329,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/DonkeyKing/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "aV0fOhsz": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/DragonAndTheLady/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/DragonAndTheLady/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -188,6 +370,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/DrunkBeaver/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/DrunkBeaver/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "7KZeXuVG": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/ElementalEvolution/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -225,6 +433,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/ForestFairy/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "m0Njup9v": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/FortuneTeller/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/FortuneTeller/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -240,6 +474,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/FrogLake/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/FrogLake/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "MLbZ8wKA": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/FundamentalParticlesOfLuck/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -277,6 +537,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/IbizaParty/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "shYJn5JC": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/IndianGods/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/IndianGods/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -292,6 +578,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/ItalianBull/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/ItalianBull/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "lRuskjPT": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/JurasicLuck/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -329,6 +641,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/KpopStars/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "qyYjgyjV": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/Minotaur/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/Minotaur/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -344,6 +682,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/MonkeyBusiness/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/MonkeyBusiness/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "nsxIqFWF": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/MusicOfThe2000s/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -381,6 +745,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/MusicOfThe60s/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "D2TlXZKu": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/MusicOfThe90s/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/MusicOfThe90s/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -396,6 +786,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/OrionBelt/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/OrionBelt/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "O4YweNGO": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/Orpheus/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -433,6 +849,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/PartyGirls/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "uVq8JbGz": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/Pirates/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/Pirates/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -448,6 +890,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/PoliceChase/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/PoliceChase/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "gn7MiFfO": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/RaceTrack/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -485,6 +953,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/RunawayBride/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "XB0i7aJr": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/RussianRoulette/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/RussianRoulette/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -500,6 +994,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/Samurai/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/Samurai/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "FlHxdCpJ": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/SpaceAdventure/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -537,6 +1057,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/SpaceEntropy/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "uesoHfhL": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/SpaceMan/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/SpaceMan/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -552,6 +1098,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/StarwayToHeaven/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/StarwayToHeaven/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "DN4rFCg1": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/StormForge/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
@@ -589,6 +1161,32 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/SummerVibes/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "nR8FWoWD": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/TeaTime/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/TeaTime/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
@@ -604,6 +1202,32 @@
       "launch_timer": 5,
       "method": "POST",
       "endpoint": "https://games.dev.seqr.link/fe/ZodiacSigns/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    },
+    "real": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/ZodiacSigns/demoPlayApi",
+      "headers": [
+        "Authorization: Bearer YOUR_API_TOKEN",
+        "Content-Type: application/json"
+      ],
+      "body": ""
+    }
+  },
+  "EqxqcuwZ": {
+    "demo": {
+      "handler": "handler_json",
+      "handler_param": ".url",
+      "launch_timer": 5,
+      "method": "POST",
+      "endpoint": "https://games.dev.seqr.link/fe/Zoopolis/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
