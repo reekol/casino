@@ -1021,64 +1021,6 @@
         }
     }
     window.addEventListener('load', openGameFromPath, { once: true });
-    document.getElementById('viewAll').addEventListener('click', e => { e.preventDefault(); applyFilter('all'); document.querySelector('#gameGrid').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    // Subtle pointer parallax for the hero artwork
-    const art = document.getElementById('heroArt');
-    art.addEventListener('pointermove', e => {
-        if (innerWidth < 700)
-            return;
-        const r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        const m = art.querySelector('.slot-machine');
-        m.style.animation = 'none';
-        m.style.transform = `rotateY(${-9 + x * 13}deg) rotateX(${4 - y * 8}deg) translateY(${-y * 8}px)`;
-    });
-    art.addEventListener('pointerleave', () => { const m = art.querySelector('.slot-machine'); m.style.animation = ''; m.style.transform = ''; });
-    // Playable header mini-slot: purely illustrative, with no credits or wagers.
-    const heroMiniSpin = document.getElementById('heroMiniSpin');
-    if (heroMiniSpin) {
-        heroMiniSpin.addEventListener('click', () => {
-            const machine = document.querySelector('#heroArt .slot-machine');
-            const reels = [...machine.querySelectorAll('.reel')];
-            const result = document.getElementById('heroSpinResult');
-            const symbols = ['🍒', '7️⃣', '💎', '🍀', '👑', '🔔', '⭐', '🍋', '🪙'];
-            heroMiniSpin.disabled = true;
-            heroMiniSpin.textContent = 'REELS SPINNING…';
-            machine.classList.remove('is-winning');
-            machine.classList.add('is-spinning');
-            result.textContent = 'Good luck!';
-            reels.forEach((reel, index) => {
-                let ticks = 0;
-                const total = 8 + index * 4;
-                const timer = setInterval(() => {
-                    reel.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-                    ticks++;
-                    if (ticks >= total) {
-                        clearInterval(timer);
-                        reel.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-                        if (index === reels.length - 1) {
-                            machine.classList.remove('is-spinning');
-                            const values = reels.map(r => r.textContent);
-                            const counts = values.reduce((m, v) => (m[v] = (m[v] || 0) + 1, m), {});
-                            const match = Math.max(...Object.values(counts));
-                            if (match === 3) {
-                                machine.classList.add('is-winning');
-                                result.textContent = 'ROYAL MATCH! Three of a kind! ✨';
-                            }
-                            else if (match === 2) {
-                                machine.classList.add('is-winning');
-                                result.textContent = 'Nice! A matching pair ✦';
-                            }
-                            else {
-                                result.textContent = 'Nice spin! Try again.';
-                            }
-                            heroMiniSpin.disabled = false;
-                            heroMiniSpin.textContent = '↻ SPIN AGAIN';
-                        }
-                    }
-                }, 65 + index * 35);
-            });
-        });
-    }
     function updateAutoArrangeSwitch() {
         const button = document.getElementById('autoArrangeGames');
         if (!button)
