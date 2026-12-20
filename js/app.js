@@ -974,7 +974,7 @@
     }
 
     function renderPagination() {
-        const filtered = visibleFilteredCards(), totalPages = activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(filtered.length / pageSize));
+        const filtered = visibleFilteredCards(), totalPages = pagingEnabled ? (activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(filtered.length / pageSize))) : 1;
         const openFavoritesButton = document.getElementById('openAllFavorites');
         if (openFavoritesButton) {
             const favoriteCount = cards.filter(card => card.querySelector('.heart').classList.contains('saved')).length;
