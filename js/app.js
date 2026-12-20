@@ -9,7 +9,7 @@
         document.querySelectorAll('.game .compare-pin').forEach(button => { button.title = tr(button.getAttribute('aria-pressed') === 'true' ? 'remove_from_comparison' : 'add_to_comparison', button.getAttribute('aria-pressed') === 'true' ? 'Remove from comparison' : 'Add to comparison'); });
     });
     // Load game JSON pages on demand; each page contains up to nine games.
-    let gameData = [], winTypes, statistics, usersData;
+    let gameData = [], winTypes, usersData;
     const gameGrid = document.getElementById('gameGrid');
     const gamePageFiles = ['./games_page_(1).json', './games_page_(2).json', './games_page_(3).json', './games_page_(4).json'];
     const randomConfigFiles = Array.from({ length: 20 }, (_, i) => `./random_(${i + 1}).json`);
@@ -45,11 +45,9 @@
         return page;
     }
     try {
-        const [firstPage, winResponse, statsResponse, usersResponse] = await Promise.all([loadGamePage(0), fetch('./win_types.json', { cache: 'no-store' }), fetch('./statistics.json', { cache: 'no-store' }), fetch('./users.json', { cache: 'no-store' })]);
+        const [firstPage, winResponse, usersResponse] = await Promise.all([loadGamePage(0), fetch('./win_types.json', { cache: 'no-store' }), fetch('./users.json', { cache: 'no-store' })]);
         if (!winResponse.ok)
             throw new Error(`win_types.json request failed (${winResponse.status})`);
-        if (!statsResponse.ok)
-            throw new Error(`statistics.json request failed (${statsResponse.status})`);
         if (!usersResponse.ok)
             throw new Error(`users.json request failed (${usersResponse.status})`);
         usersData = await usersResponse.json();
@@ -68,9 +66,6 @@
                     throw new Error(`Invalid transaction for user ${user.id}`);
             }
         }
-        statistics = await statsResponse.json();
-        if (!statistics || !Array.isArray(statistics.metrics) || !Array.isArray(statistics.leaderboard) || !Array.isArray(statistics.activity))
-            throw new Error('statistics.json has an invalid structure');
         winTypes = await winResponse.json();
         if (!winTypes || !Array.isArray(winTypes.lineTypes) || !Array.isArray(winTypes.colorPrizes) || !winTypes.rules)
             throw new Error('win_types.json has an invalid structure');
@@ -1040,9 +1035,6 @@
         }
     }
     window.addEventListener('load', openGameFromPath, { once: true });
-    function claim() { toast('Daily reward preview: ✨ 250 bonus credits! (demo only)'); }
-    document.getElementById('daily').addEventListener('click', claim);
-    document.getElementById('claim').addEventListener('click', claim);
     document.getElementById('viewAll').addEventListener('click', e => { e.preventDefault(); applyFilter('all'); document.querySelector('#gameGrid').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     // Subtle pointer parallax for the hero artwork
     const art = document.getElementById('heroArt');
