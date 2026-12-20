@@ -1,4 +1,33 @@
 services:
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:latest
+    environment:
+      CONTAINERS: "1"
+      POST: "0"
+      AUTH: "0"
+      BUILD: "0"
+      COMMIT: "0"
+      CONFIGS: "0"
+      DISTRIBUTION: "0"
+      EXEC: "0"
+      IMAGES: "0"
+      INFO: "0"
+      NETWORKS: "0"
+      NODES: "0"
+      PLUGINS: "0"
+      SECRETS: "0"
+      SERVICES: "0"
+      SESSION: "0"
+      SWARM: "0"
+      SYSTEM: "0"
+      TASKS: "0"
+      VOLUMES: "0"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - docker-api
+    restart: unless-stopped
+
   royal-reels:
     build:
       context: .
@@ -10,4 +39,14 @@ services:
       RR_ADDR: ":8080"
       RR_WEB_ROOT: "/app/site"
       RR_API_TOKEN: "${RR_API_TOKEN:?Set RR_API_TOKEN to a secret of at least 24 characters}"
+      RR_DOCKER_HOST: "http://docker-socket-proxy:2375"
+    networks:
+      - default
+      - docker-api
+    depends_on:
+      - docker-socket-proxy
     restart: unless-stopped
+
+networks:
+  docker-api:
+    internal: true
