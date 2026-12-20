@@ -283,34 +283,85 @@
                 throw new Error(`Duplicate game name: ${game.name}`);
             existingNames.set(game.name, game.id);
         }
+        const pageIds = new Set(page.map(game => game.id));
+        cards.filter(card => card.dataset.catalogLoaded === 'true' && Number(card.dataset.pageIndex) === index && !pageIds.has(card.dataset.gameId)).forEach(card => {
+            card.remove();
+            const old = gameData.find(game => game.id === card.dataset.gameId);
+            if (old) comparisonSelection.delete(old.name);
+            gameData = gameData.filter(game => game.id !== card.dataset.gameId);
+        });
         page.forEach((game, order) => {
-            const existing = gameData.find(g => g.id === game.id);
-            if (existing) {
-                Object.assign(existing, game);
-                existing.__pageIndex = index;
-                existing.__pageOrder = order;
-                const card = cards.find(item => item.dataset.gameId === game.id);
-                if (card) {
-                    card.dataset.catalogLoaded = 'true';
-                    card.dataset.pageIndex = String(index);
-                    card.dataset.pageOrder = String(order);
-                }
-                return;
-            }
             game.__pageIndex = index;
             game.__pageOrder = order;
-            gameData.push(game);
+            const existing = gameData.find(g => g.id === game.id);
+            if (existing) Object.assign(existing, game);
+            else gameData.push(game);
+            const oldCard = cards.find(item => item.dataset.gameId === game.id);
+            const wasFavorite = !!oldCard?.querySelector('.heart')?.classList.contains('saved');
+            if (oldCard) oldCard.remove();
             gameGrid.insertAdjacentHTML('beforeend', gameCardHTML(game));
             const card = gameGrid.querySelector(`.game[data-game-id="${game.id}"]`);
             if (card) {
                 card.dataset.catalogLoaded = 'true';
                 card.dataset.pageIndex = String(index);
                 card.dataset.pageOrder = String(order);
+                if (wasFavorite) {
+                    const heart = card.querySelector('.heart');
+                    heart.classList.add('saved');
+                    heart.textContent = '♥';
+                    heart.setAttribute('aria-pressed', 'true');
+                    heart.setAttribute('aria-label', 'Remove from favorites');
+                }
                 bindGameCard(card);
             }
         });
         cards = [...document.querySelectorAll('.game')];
     }
+    let catalogRefreshRunning = false;
+    async function refreshLiveCatalog() {
+        if (catalogRefreshRunning) return;
+        catalogRefreshRunning = true;
+        try {
+            const response = await fetch('./games_index.json', { cache: 'no-store' });
+            if (!response.ok) throw new Error(`games_index.json request failed (${response.status})`);
+            const index = await response.json();
+            if (!Array.isArray(index.pages) || !index.pages.every(file => typeof file === 'string' && /^games_page_\\(\\d+\\)\\.json$/.test(file)))
+                throw new Error('Invalid live game catalog index');
+            gamePageFiles = index.pages.map(file => './' + file);
+            const loaded = new Set(cards.filter(card => card.dataset.catalogLoaded === 'true').map(card => Number(card.dataset.pageIndex)));
+            loaded.add(0);
+            for (const pageIndex of [...loaded].sort((a, b) => a - b)) {
+                if (pageIndex < gamePageFiles.length) await ensureGamePageLoaded(pageIndex + 1);
+            }
+            cards.filter(card => card.dataset.catalogLoaded === 'true' && Number(card.dataset.pageIndex) >= gamePageFiles.length).forEach(card => {
+                const old = gameData.find(game => game.id === card.dataset.gameId);
+                if (old) comparisonSelection.delete(old.name);
+                card.remove();
+                gameData = gameData.filter(game => game.id !== card.dataset.gameId);
+            });
+            cards = [...document.querySelectorAll('.game')];
+            currentPage = Math.min(currentPage, Math.max(1, gamePageFiles.length));
+            renderPagination();
+            renderComparison();
+            toast('Game catalog updated');
+        } catch (error) {
+            console.error('Live catalog refresh failed:', error);
+        } finally {
+            catalogRefreshRunning = false;
+        }
+    }
+    function connectCatalogSocket() {
+        const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const socket = new WebSocket(`${scheme}//${location.host}/ws/catalog`);
+        socket.addEventListener('message', event => {
+            let update;
+            try { update = JSON.parse(event.data); } catch { return; }
+            if (update?.type === 'catalog.updated') void refreshLiveCatalog();
+        });
+        socket.addEventListener('close', () => window.setTimeout(connectCatalogSocket, 3000));
+        socket.addEventListener('error', () => socket.close());
+    }
+    connectCatalogSocket();
     const comparisonSelection = new Set();
     let comparisonHiddenByUser = false;
     const comparisonPanel = document.getElementById('gameComparison');
