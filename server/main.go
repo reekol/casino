@@ -47,6 +47,8 @@ type server struct {
 	token      []byte
 	mu         sync.Mutex
 	httpClient *http.Client
+	catalogHub *catalogHub
+	catalogVersion string
 }
 
 type apiError struct {
@@ -68,10 +70,11 @@ func main() {
 		log.Fatal("RR_API_TOKEN is required and must contain at least 24 characters")
 	}
 
-	s := &server{root: absRoot, token: []byte(token)}
+	s := &server{root: absRoot, token: []byte(token), catalogHub: newCatalogHub()}
 	s.startCatalogDiscovery()
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", s.health)
+	mux.HandleFunc("/ws/catalog", s.catalogWebSocket)
 	mux.HandleFunc("/api/json", s.apiJSON)
 	mux.HandleFunc("/api/json/", s.apiJSON)
 	mux.HandleFunc("/api/integration-modes/", s.integrationModes)
