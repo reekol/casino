@@ -1,69 +1,49 @@
 [
   {
-    "name": "Neon Nights",
-    "stars": "★★★★★",
-    "tags": [
-      "new"
-    ],
-    "descr": "20 paylines · Neon",
-    "badge": "NEW",
-    "symbol": "🌃",
-    "colors": {
-      "--c1": "#183c68",
-      "--c2": "#160e30",
-      "--glow": "#56d5ff66"
-    },
-    "markerColorName": "Amethyst",
-    "markerColor": "#b68aff",
-    "id": "plinpSnw",
-    "launch_url": "/g:plinpSnw",
-    "thumbnail_url": "/thumbnails/plinpSnw.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Safari Spin",
+    "name": "PartyGirls",
     "stars": "★★★★☆",
     "tags": [
       "popular"
     ],
-    "descr": "25 paylines · Wilds",
+    "descr": "3 reels · Retro",
     "badge": "",
-    "symbol": "🦁",
+    "symbol": "🍒",
     "colors": {
-      "--c1": "#6b491b",
-      "--c2": "#1d1710",
-      "--glow": "#f8bd4e66"
+      "--c1": "#70263b",
+      "--c2": "#200c18",
+      "--glow": "#ff6a8d66"
     },
-    "markerColorName": "Amethyst",
-    "markerColor": "#b68aff",
-    "id": "YutueZC6",
-    "launch_url": "/g:YutueZC6",
-    "thumbnail_url": "/thumbnails/YutueZC6.webp",
+    "markerColorName": "Emerald",
+    "markerColor": "#42d99a",
+    "id": "PvMqPLxp",
+    "launch_url": "/g:PvMqPLxp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/PartyGirls/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Shadow Samurai",
+    "name": "StarwayToHeaven",
     "stars": "★★★★★",
     "tags": [
-      "new"
+      "popular",
+      "jackpot"
     ],
-    "descr": "5 reels · Action",
-    "badge": "NEW",
-    "symbol": "🥷",
+    "descr": "5 reels · Fantasy",
+    "badge": "HOT",
+    "symbol": "🐉",
     "colors": {
-      "--c1": "#30334c",
-      "--c2": "#0d101b",
-      "--glow": "#8b9cff66"
+      "--c1": "#4d1c5e",
+      "--c2": "#130d29",
+      "--glow": "#f8a52e66"
     },
-    "markerColorName": "Amethyst",
-    "markerColor": "#b68aff",
-    "id": "7xNjLrS8",
-    "launch_url": "/g:7xNjLrS8",
-    "thumbnail_url": "/thumbnails/7xNjLrS8.webp",
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "UcAq9eli",
+    "launch_url": "/g:UcAq9eli",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/StarwayToHeaven/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Arctic Aurora",
+    "name": "BloodMoon",
     "stars": "★★★★★",
     "tags": [
       "new"
@@ -80,32 +60,11 @@
     "markerColor": "#42e5d0",
     "id": "4pbzW3vt",
     "launch_url": "/g:4pbzW3vt",
-    "thumbnail_url": "/thumbnails/4pbzW3vt.webp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/BloodMoon/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Electric 7s",
-    "stars": "★★★★★",
-    "tags": [
-      "popular"
-    ],
-    "descr": "3 reels · Classic",
-    "badge": "HOT",
-    "symbol": "🎰",
-    "colors": {
-      "--c1": "#5b2020",
-      "--c2": "#1c0d17",
-      "--glow": "#ff565666"
-    },
-    "markerColorName": "Sapphire",
-    "markerColor": "#35b7ff",
-    "id": "sdVkrwWc",
-    "launch_url": "/g:sdVkrwWc",
-    "thumbnail_url": "/thumbnails/sdVkrwWc.webp",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "Big Top Bonanza",
+    "name": "DrunkBeaver",
     "stars": "★★★★★",
     "tags": [
       "popular"
@@ -122,70 +81,113 @@
     "markerColor": "#b68aff",
     "id": "Cau95dOb",
     "launch_url": "/g:Cau95dOb",
-    "thumbnail_url": "/thumbnails/Cau95dOb.webp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/DrunkBeaver/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Honey Harvest",
-    "stars": "★★★★☆",
+    "name": "KpopStars",
+    "stars": "★★★★★",
     "tags": [
-      "popular"
+      "jackpot"
     ],
-    "descr": "20 paylines · Sweet",
-    "badge": "",
-    "symbol": "🍯",
+    "descr": "Ways to win · Egypt",
+    "badge": "MEGA WIN",
+    "symbol": "𓂀",
     "colors": {
-      "--c1": "#75501b",
-      "--c2": "#24140d",
-      "--glow": "#ffd66b66"
+      "--c1": "#79531b",
+      "--c2": "#24110b",
+      "--glow": "#f9d35d66"
     },
-    "markerColorName": "Amethyst",
-    "markerColor": "#b68aff",
-    "id": "WpX1HIXj",
-    "launch_url": "/g:WpX1HIXj",
-    "thumbnail_url": "/thumbnails/WpX1HIXj.webp",
+    "markerColorName": "Turquoise",
+    "markerColor": "#42e5d0",
+    "id": "LX8XMPKp",
+    "launch_url": "/g:LX8XMPKp",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/KpopStars/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Wild West Gold",
-    "stars": "★★★★☆",
+    "name": "PoliceChase",
+    "stars": "★★★★★",
     "tags": [
-      "popular"
+      "popular",
+      "jackpot"
     ],
-    "descr": "5 reels · Western",
-    "badge": "HOT",
-    "symbol": "🤠",
+    "descr": "5 reels · Adventure",
+    "badge": "",
+    "symbol": "🔥",
     "colors": {
-      "--c1": "#6b3b1a",
-      "--c2": "#21130e",
-      "--glow": "#f6a24b66"
+      "--c1": "#5b1f19",
+      "--c2": "#1e0d14",
+      "--glow": "#ff9a3c55"
     },
     "markerColorName": "Ruby",
     "markerColor": "#ff5277",
-    "id": "IPVCkL93",
-    "launch_url": "/g:IPVCkL93",
-    "thumbnail_url": "/thumbnails/IPVCkL93.webp",
+    "id": "Px8oWHZd",
+    "launch_url": "/g:Px8oWHZd",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/PoliceChase/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Cosmic Carnival",
+    "name": "SummerVibes",
     "stars": "★★★★★",
+    "tags": [
+      "popular"
+    ],
+    "descr": "20 paylines · Ocean",
+    "badge": "",
+    "symbol": "🧜",
+    "colors": {
+      "--c1": "#164e65",
+      "--c2": "#10182b",
+      "--glow": "#5be5e366"
+    },
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "WHXVq1IF",
+    "launch_url": "/g:WHXVq1IF",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/SummerVibes/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "BusinessDeals",
+    "stars": "★★★★☆",
     "tags": [
       "new"
     ],
-    "descr": "Bonus rounds · Cosmic",
+    "descr": "Bonus rounds · Gothic",
     "badge": "NEW",
-    "symbol": "🎡",
+    "symbol": "🧛",
     "colors": {
-      "--c1": "#49316e",
-      "--c2": "#15102a",
-      "--glow": "#f28dff66"
+      "--c1": "#50214f",
+      "--c2": "#160d22",
+      "--glow": "#df78ff66"
+    },
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "5j6lPPBN",
+    "launch_url": "/g:5j6lPPBN",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/BusinessDeals/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "ForestFairy",
+    "stars": "★★★★★",
+    "tags": [
+      "popular"
+    ],
+    "descr": "5 reels · Mythology",
+    "badge": "HOT",
+    "symbol": "🗿",
+    "colors": {
+      "--c1": "#4c3517",
+      "--c2": "#17101a",
+      "--glow": "#e4b34c66"
     },
     "markerColorName": "Emerald",
     "markerColor": "#42d99a",
-    "id": "TdFNOwAN",
-    "launch_url": "/g:TdFNOwAN",
-    "thumbnail_url": "/thumbnails/TdFNOwAN.webp",
+    "id": "Ck8NFLXK",
+    "launch_url": "/g:Ck8NFLXK",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ForestFairy/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]
