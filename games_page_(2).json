@@ -1,5 +1,68 @@
 [
   {
+    "name": "CyberpunkHeist",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "Zoopolis",
+    "badge": "NEW",
+    "symbol": "🌙",
+    "colors": {
+      "--c1": "#1f2d62",
+      "--c2": "#100f25",
+      "--glow": "#7a8bff66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "4vRqdQzA",
+    "launch_url": "/g:4vRqdQzA",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/CyberpunkHeist/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "DeepFortune",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "5 reels · Action",
+    "badge": "NEW",
+    "symbol": "🥷",
+    "colors": {
+      "--c1": "#30334c",
+      "--c2": "#0d101b",
+      "--glow": "#8b9cff66"
+    },
+    "markerColorName": "Amethyst",
+    "markerColor": "#b68aff",
+    "id": "7xNjLrS8",
+    "launch_url": "/g:7xNjLrS8",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/DeepFortune/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "Default",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "5 reels · Action",
+    "badge": "NEW",
+    "symbol": "🥷",
+    "colors": {
+      "--c1": "#30334c",
+      "--c2": "#0d101b",
+      "--glow": "#8b9cff66"
+    },
+    "markerColorName": "Amethyst",
+    "markerColor": "#b68aff",
+    "id": "TgEaObA7",
+    "launch_url": "/g:TgEaObA7",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/Default/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
     "name": "DonkeyKing",
     "stars": "★★★★☆",
     "tags": [
@@ -123,132 +186,6 @@
     "id": "m0Njup9v",
     "launch_url": "/g:m0Njup9v",
     "thumbnail_url": "https://games.dev.seqr.link/fe/FortuneTeller/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "FrogLake",
-    "stars": "★★★★☆",
-    "tags": [
-      "popular"
-    ],
-    "descr": "5 reels · Western",
-    "badge": "HOT",
-    "symbol": "🤠",
-    "colors": {
-      "--c1": "#6b3b1a",
-      "--c2": "#21130e",
-      "--glow": "#f6a24b66"
-    },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "IPVCkL93",
-    "launch_url": "/g:IPVCkL93",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/FrogLake/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "FundamentalParticlesOfLuck",
-    "stars": "★★★★☆",
-    "tags": [
-      "popular"
-    ],
-    "descr": "5 reels · Western",
-    "badge": "HOT",
-    "symbol": "🤠",
-    "colors": {
-      "--c1": "#6b3b1a",
-      "--c2": "#21130e",
-      "--glow": "#f6a24b66"
-    },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "MLbZ8wKA",
-    "launch_url": "/g:MLbZ8wKA",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/FundamentalParticlesOfLuck/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "IbizaParty",
-    "stars": "★★★★★",
-    "tags": [
-      "jackpot"
-    ],
-    "descr": "Progressive · Gods",
-    "badge": "JACKPOT",
-    "symbol": "⚡",
-    "colors": {
-      "--c1": "#4b3c79",
-      "--c2": "#160d28",
-      "--glow": "#c3a2ff66"
-    },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "ISxDQSI9",
-    "launch_url": "/g:ISxDQSI9",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/IbizaParty/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "IndianGods",
-    "stars": "★★★★★",
-    "tags": [
-      "jackpot"
-    ],
-    "descr": "Progressive · Gods",
-    "badge": "JACKPOT",
-    "symbol": "⚡",
-    "colors": {
-      "--c1": "#4b3c79",
-      "--c2": "#160d28",
-      "--glow": "#c3a2ff66"
-    },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "shYJn5JC",
-    "launch_url": "/g:shYJn5JC",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/IndianGods/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "ItalianBull",
-    "stars": "★★★★★",
-    "tags": [
-      "jackpot"
-    ],
-    "descr": "5 reels · Adventure",
-    "badge": "JACKPOT",
-    "symbol": "🪓",
-    "colors": {
-      "--c1": "#34454b",
-      "--c2": "#10151c",
-      "--glow": "#8fd7d766"
-    },
-    "markerColorName": "Amber",
-    "markerColor": "#ffc45e",
-    "id": "KMalItOZ",
-    "launch_url": "/g:KMalItOZ",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/ItalianBull/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "JurasicLuck",
-    "stars": "★★★★★",
-    "tags": [
-      "jackpot"
-    ],
-    "descr": "5 reels · Adventure",
-    "badge": "JACKPOT",
-    "symbol": "🪓",
-    "colors": {
-      "--c1": "#34454b",
-      "--c2": "#10151c",
-      "--glow": "#8fd7d766"
-    },
-    "markerColorName": "Amber",
-    "markerColor": "#ffc45e",
-    "id": "lRuskjPT",
-    "launch_url": "/g:lRuskjPT",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/JurasicLuck/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]
