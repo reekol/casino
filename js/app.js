@@ -67,7 +67,7 @@
     }
     catch (error) {
         console.error('Unable to load Royal Reels game catalog pages:', error);
-        gameGrid.innerHTML = '<div class="catalog-load-error" role="alert" style="grid-column:1/-1;padding:24px;border:1px solid #ff527766;border-radius:14px;background:#24121d;color:#ffd9e2"><strong>Unable to load game JSON pages</strong><p style="margin:8px 0 0;line-height:1.6">Run this folder through a local web server and make sure the game page JSON files, <code>random_(N).json</code> files, <code>win_types.json</code>, <code>statistics.json</code> and <code>users.json</code> are beside <code>index.html</code>.</p></div>';
+        gameGrid.innerHTML = '<div class="catalog-load-error" role="alert" style="grid-column:1/-1;padding:24px;border:1px solid #ff527766;border-radius:14px;background:#24121d;color:#ffd9e2"><strong>Unable to load game JSON pages</strong><p style="margin:8px 0 0;line-height:1.6">Run this folder through a local web server and make sure the game page JSON files, <code>random_(N).json</code> files, <code>win_types.json</code> are beside <code>index.html</code>.</p></div>';
         return;
     }
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
