@@ -58,6 +58,7 @@ type catalogGame struct {
 	ID                string            `json:"id"`
 	LaunchURL         string            `json:"launch_url"`
 	ThumbnailURL      string            `json:"thumbnail_url"`
+	CatalogHref       string            `json:"catalog_href,omitempty"`
 	DefaultThumbnail  string            `json:"default_thumbnail_url"`
 }
 
@@ -213,6 +214,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		game.ID = registry[name]
 		game.LaunchURL = "/g:"+game.ID
 		game.ThumbnailURL = source.Icon
+		game.CatalogHref = source.Href
 		if game.DefaultThumbnail == "" { game.DefaultThumbnail = "/thumbnails/default.svg" }
 		if game.Description != "" { game.Description = source.Description } else if source.Description != "" { game.Description = source.Description }
 		tags := make([]string, 0, len(game.Tags)+1)
