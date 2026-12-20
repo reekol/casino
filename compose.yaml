@@ -40,6 +40,9 @@ services:
       RR_WEB_ROOT: "/app/site"
       RR_API_TOKEN: "${RR_API_TOKEN:?Set RR_API_TOKEN to a secret of at least 24 characters}"
       RR_DOCKER_HOST: "http://docker-socket-proxy:2375"
+      RR_CATALOG_REGISTRY: "/var/lib/royal-reels/game_registry.json"
+    volumes:
+      - royal-reels-state:/var/lib/royal-reels
     networks:
       - default
       - docker-api
@@ -50,3 +53,6 @@ services:
 networks:
   docker-api:
     internal: true
+
+volumes:
+  royal-reels-state:
