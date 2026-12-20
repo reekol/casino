@@ -278,7 +278,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 			}
 		}
 		data, _ := json.MarshalIndent(selection, "", "  ")
-		if err := atomicReplace(s.root, fmt.Sprintf("random_(%d).json", layout+1), append(data, '\\n')); err != nil { return err }
+		if err := atomicReplace(s.root, fmt.Sprintf("random_(%d).json", layout+1), append(data, '\n')); err != nil { return err }
 	}
 	return nil
 }
