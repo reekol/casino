@@ -1,6 +1,6 @@
 [
   {
-    "name": "Electric 7s",
+    "name": "SpaceEntropy_3x3",
     "stars": "★★★★★",
     "tags": [
       "popular"
@@ -21,7 +21,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Velvet Vampire",
+    "name": "BusinessDeals",
     "stars": "★★★★☆",
     "tags": [
       "new"
@@ -42,7 +42,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Mermaid's Wish",
+    "name": "SummerVibes",
     "stars": "★★★★★",
     "tags": [
       "popular"
@@ -63,7 +63,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Thunder Gods",
+    "name": "IbizaParty",
     "stars": "★★★★★",
     "tags": [
       "jackpot"
@@ -84,7 +84,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Wild West Gold",
+    "name": "FrogLake",
     "stars": "★★★★☆",
     "tags": [
       "popular"
@@ -105,7 +105,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Crystal Cavern",
+    "name": "OrionBelt",
     "stars": "★★★★★",
     "tags": [
       "new"
@@ -126,7 +126,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Cherry Boulevard",
+    "name": "PartyGirls",
     "stars": "★★★★☆",
     "tags": [
       "popular"
@@ -147,7 +147,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Cosmic Carnival",
+    "name": "SpaceEntropy",
     "stars": "★★★★★",
     "tags": [
       "new"
@@ -168,7 +168,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Imperial Jade",
+    "name": "ZodiacSigns",
     "stars": "★★★★★",
     "tags": [
       "jackpot"

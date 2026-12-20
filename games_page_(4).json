@@ -1,6 +1,6 @@
 [
   {
-    "name": "Honey Harvest",
+    "name": "SpaceEntropy_3x3",
     "stars": "★★★★☆",
     "tags": [
       "popular"
@@ -21,7 +21,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Shadow Samurai",
+    "name": "DeepFortune",
     "stars": "★★★★★",
     "tags": [
       "new"
@@ -42,7 +42,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Big Top Bonanza",
+    "name": "DrunkBeaver",
     "stars": "★★★★★",
     "tags": [
       "popular"
@@ -63,7 +63,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Ocean Odyssey",
+    "name": "RunawayBride",
     "stars": "★★★★☆",
     "tags": [
       "new"
@@ -84,7 +84,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Enchanted Orchard",
+    "name": "18Plus",
     "stars": "★★★★★",
     "tags": [
       "popular"
