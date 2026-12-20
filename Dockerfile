@@ -1,7 +1,7 @@
 # Build the standalone Go server.
 FROM docker.io/library/golang:1.23-alpine AS builder
 WORKDIR /src
-COPY go.mod ./
+COPY go.mod go.sum ./
 COPY server ./server
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/royal-reels ./server
 
