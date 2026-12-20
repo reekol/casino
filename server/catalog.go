@@ -120,11 +120,11 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 		if err != nil { return err }
 		inspectResp, err := client.Do(inspectReq)
 		if err != nil { return err }
-		if inspectResp.StatusCode != http.StatusOK { inspectResp.Body.Close(); continue }
+		if inspectResp.StatusCode != http.StatusOK { inspectResp.Body.Close(); return fmt.Errorf("Docker inspect for %s returned HTTP %d", container.ID, inspectResp.StatusCode) }
 		var inspected dockerContainerInspect
 		decodeErr := json.NewDecoder(io.LimitReader(inspectResp.Body, 2<<20)).Decode(&inspected)
 		inspectResp.Body.Close()
-		if decodeErr != nil { continue }
+		if decodeErr != nil { return fmt.Errorf("decode Docker inspect for %s: %w", container.ID, decodeErr) }
 		labels := inspected.Config.Labels
 		if labels[catalogLabelPrefix+"group"] != "Games" { continue }
 		name := strings.TrimSpace(labels[catalogLabelPrefix+"name"])
