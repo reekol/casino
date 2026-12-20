@@ -6,14 +6,21 @@
 <link href="./styles.css?v=homepage-custom-links-1" rel="stylesheet"/>
 </head>
 <body>
-<header>
-<div class="brand">
-<div class="brand-mark">
-♛
-        </div><span data-i18n="royal"></span><span data-i18n="reels"></span>
-</div>
 
-<div class="actions"><div class="language-picker-wrap" id="languagePickerWrap">
+<main id="lobby">
+
+
+<section id="games">
+
+
+<div class="filters" id="filters">
+<button class="filter active" data-filter="all" data-i18n="all_games"></button>
+<button class="filter" data-filter="popular" data-i18n="popular"></button>
+<button class="filter" data-filter="new" data-i18n="new_arrivals"></button>
+<button class="filter" data-filter="jackpot" data-i18n="jackpot_2"></button>
+<button class="filter" data-filter="favorites" data-i18n="favorites_2" id="favorites"></button>
+<button class="btn btn-gold favorites-open-all" data-i18n="open_all_favorites_in_auto_arrange" hidden="" id="openAllFavorites" type="button"></button>
+<div class="game-menu-tools actions"><div class="language-picker-wrap" id="languagePickerWrap">
 <span aria-hidden="true" class="language-picker-icon">文</span>
 <button aria-expanded="false" aria-haspopup="listbox" class="language-picker-trigger" data-i18n-aria-label="language_aria" id="languagePickerTrigger" type="button"><span id="languagePickerCurrent" data-i18n="language_english"></span><span aria-hidden="true" class="language-picker-chevron"></span></button>
 <div class="language-picker-menu" hidden id="languagePickerMenu" role="listbox" data-i18n-aria-label="language_aria">
@@ -39,20 +46,6 @@
 </div>
 </div>
 </div>
-</header>
-<main id="lobby">
-
-
-<section id="games">
-
-
-<div class="filters" id="filters">
-<button class="filter active" data-filter="all" data-i18n="all_games"></button>
-<button class="filter" data-filter="popular" data-i18n="popular"></button>
-<button class="filter" data-filter="new" data-i18n="new_arrivals"></button>
-<button class="filter" data-filter="jackpot" data-i18n="jackpot_2"></button>
-<button class="filter" data-filter="favorites" data-i18n="favorites_2" id="favorites"></button>
-<button class="btn btn-gold favorites-open-all" data-i18n="open_all_favorites_in_auto_arrange" hidden="" id="openAllFavorites" type="button"></button>
 </div>
 <div class="games" id="gameGrid">
 </div>
