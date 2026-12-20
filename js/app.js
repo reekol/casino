@@ -557,6 +557,25 @@
         renderPagination();
     }
     pagingToggle?.addEventListener('click', () => { void setPagingEnabled(!pagingEnabled); });
+
+    const slimViewToggle = document.getElementById('slimViewToggle');
+    let slimViewEnabled = false;
+    try { slimViewEnabled = localStorage.getItem('royalReelsSlimView') === 'true'; } catch (_error) {}
+    function updateSlimView() {
+        document.body.classList.toggle('slim-view', slimViewEnabled);
+        if (!slimViewToggle) return;
+        slimViewToggle.setAttribute('aria-checked', String(slimViewEnabled));
+        slimViewToggle.classList.toggle('is-enabled', slimViewEnabled);
+        const state = slimViewToggle.querySelector('.slim-view-toggle-state');
+        if (state) state.textContent = slimViewEnabled ? 'ON' : 'OFF';
+        slimViewToggle.title = `Slim view ${slimViewEnabled ? 'on' : 'off'}`;
+    }
+    slimViewToggle?.addEventListener('click', () => {
+        slimViewEnabled = !slimViewEnabled;
+        try { localStorage.setItem('royalReelsSlimView', String(slimViewEnabled)); } catch (_error) {}
+        updateSlimView();
+    });
+    updateSlimView();
     function visibleFilteredCards() {
         return cards.filter(card => {
             if (!randomMode && card.dataset.catalogLoaded !== 'true')
