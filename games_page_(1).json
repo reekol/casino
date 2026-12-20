@@ -1,6 +1,6 @@
 [
   {
-    "name": "SpaceEntropy",
+    "name": "StarwayToHeaven",
     "stars": "★★★★★",
     "tags": [
       "popular",
@@ -22,7 +22,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "NeutrinoGlow",
+    "name": "Samurai",
     "stars": "★★★★★",
     "tags": [
       "new",
@@ -44,7 +44,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "EvolutionaryChaos",
+    "name": "EvolutionaryChaos_3x3",
     "stars": "★★★★★",
     "tags": [
       "jackpot"
@@ -65,7 +65,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "ProbablyGnome",
+    "name": "DonkeyKing",
     "stars": "★★★★☆",
     "tags": [
       "popular"
@@ -86,7 +86,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "Moonlight Fortune",
+    "name": "ChristmasWorkshop",
     "stars": "★★★★★",
     "tags": [
       "new"
@@ -107,7 +107,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "DragonsLuck",
+    "name": "PoliceChase",
     "stars": "★★★★★",
     "tags": [
       "popular",
@@ -129,7 +129,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "FundamentalParticlesOfLuck",
+    "name": "FundamentalParticlesOfLuck_1x3",
     "stars": "★★★★★",
     "tags": [
       "new",
@@ -151,7 +151,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "ParticleAccelerator",
+    "name": "SpaceEntropy_3x3",
     "stars": "★★★★☆",
     "tags": [
       "popular"
@@ -172,7 +172,7 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "EnchantedForest_3x4",
+    "name": "ForestFairy",
     "stars": "★★★★★",
     "tags": [
       "popular"
