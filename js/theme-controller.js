@@ -30,7 +30,7 @@
   }
 
   function applyTheme(name) {
-    const theme = validThemes.has(name) ? name : 'dark';
+    const theme = validThemes.has(name) ? name : 'neon';
     document.body.dataset.theme = theme;
     currentLabel.textContent = window.t ? window.t(theme, validThemes.get(theme)) : validThemes.get(theme);
 
@@ -50,9 +50,9 @@
     document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
   }
 
-  let savedTheme = 'dark';
+  let savedTheme = 'neon';
   try {
-    savedTheme = localStorage.getItem('royalReelsTheme') || 'dark';
+    savedTheme = localStorage.getItem('royalReelsTheme') || 'neon';
   } catch (_error) {
     // Use the default theme when storage is unavailable.
   }
