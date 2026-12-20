@@ -6007,3 +6007,19 @@ body[data-theme="default"] {
     display: none;
   }
 }
+
+
+/* Games discovered from stopped containers remain visible but are clearly marked. */
+.game-maintenance .game-symbol {
+  filter: grayscale(1) brightness(.72) drop-shadow(0 9px 10px #0008);
+}
+.game-maintenance .game-art {
+  filter: grayscale(.55);
+}
+.game-maintenance-badge {
+  background: #85858d;
+  color: #fff;
+}
+.game-maintenance .play {
+  opacity: .58;
+}
