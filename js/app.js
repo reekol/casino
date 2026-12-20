@@ -535,7 +535,7 @@
         if (!pagingToggle) return;
         pagingToggle.setAttribute('aria-checked', String(pagingEnabled));
         pagingToggle.classList.toggle('is-enabled', pagingEnabled);
-        pagingToggle.querySelector('.paging-toggle-state').textContent = pagingEnabled ? 'On' : 'Off';
+        pagingToggle.querySelector('.paging-toggle-state').textContent = pagingEnabled ? 'ON' : 'OFF';
         pagingToggle.title = `Paging ${pagingEnabled ? 'on' : 'off'}`;
     }
     async function setPagingEnabled(enabled) {
