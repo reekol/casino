@@ -77,3 +77,23 @@ example `.launcher`, `.data.launcher`, or `.data.items[0].url`.
 ### Resizing launched game windows
 
 Launched game modals are resizable in both directions, including while Auto Arrange is enabled. Their iframe expands with the modal. The modal uses automatic overflow, so scrollbars appear only when content exceeds the resized window.
+
+
+## Docker game catalog discovery
+
+When deployed with the supplied Compose file, Royal Reels polls Docker through a restricted Docker socket proxy every 15 seconds. Containers in the `Games` catalog group are included whether running or stopped. Stopped containers remain visible with a `Maintenance` tag and a grayscale thumbnail; starting them restores the normal card automatically. Removing a container removes it from the active game pages and integration catalog.
+
+Game containers must provide these labels:
+
+```yaml
+casino.instance.catalog.group: Games
+casino.instance.catalog.description: Casino Games
+casino.instance.catalog.name: "{TPLNAME}"
+casino.instance.catalog.icon: "https://games.${FQDN}/fe/{TPLNAME}/ui/build/assets/thumbnail.avif"
+casino.instance.catalog.href: "https://games.${FQDN}/fe/{TPLNAME}/demoInteg"
+casino.instance.catalog.integUrlDemo: "https://games.${FQDN}/fe/{TPLNAME}/demoPlayApi"
+```
+
+Royal Reels assigns each newly discovered game a random 8-character ID and stores the name-to-ID mapping in `game_registry.json`. The mapping is retained after a container is removed, so the same game receives the same casino ID if it is deployed again. The provider's demo integration URL is refreshed from its label during reconciliation.
+
+The Compose deployment runs `tecnativa/docker-socket-proxy` on a private internal network and enables container read operations only. Do not expose the Docker socket proxy port publicly. If using a different deployment, set `RR_DOCKER_HOST` to an HTTP(S) Docker API proxy URL or a Unix socket URL such as `unix:///var/run/docker.sock`; leave it unset to disable discovery.
