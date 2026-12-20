@@ -6104,3 +6104,10 @@ body[data-theme="default"] {
     padding-left: 11px;
   }
 }
+
+
+/* Keep the Paging label clear of the OFF indicator */
+.paging-toggle:not(.is-enabled) {
+  padding-left: 43px;
+  padding-right: 10px;
+}
