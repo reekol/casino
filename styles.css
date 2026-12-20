@@ -7000,3 +7000,31 @@ body[data-theme="default"] {
     box-shadow: 0 2px 9px #0008,inset 0 1px 0 #ffffff22;
   }
 }
+
+
+/* Match the comparison pin's circular button treatment to the favorite icon. */
+.game-actions-rail .compare-pin {
+  color: #fff;
+  background: #08071080;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  box-shadow: none;
+  font-size: 19px;
+  line-height: 1;
+}
+.game-actions-rail .compare-pin.selected {
+  color: #ff5d9d;
+  background: #40182d;
+  border-color: #ff5d9d66;
+  box-shadow: 0 0 0 2px #ff5d9d44,0 0 14px #ff5d9d55;
+}
+.game-actions-rail .compare-pin:hover:not(.selected) {
+  color: #fff;
+  background: #08071080;
+  border-color: #ffffff55;
+}
+@media (hover: hover) and (pointer: fine) {
+  .game-actions-rail .compare-pin:hover:not(.selected) {
+    box-shadow: 0 0 10px #ffffff22;
+  }
+}
