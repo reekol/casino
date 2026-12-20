@@ -325,7 +325,7 @@
             const response = await fetch('./games_index.json', { cache: 'no-store' });
             if (!response.ok) throw new Error(`games_index.json request failed (${response.status})`);
             const index = await response.json();
-            if (!Array.isArray(index.pages) || !index.pages.every(file => typeof file === 'string' && /^games_page_\\(\\d+\\)\\.json$/.test(file)))
+            if (!Array.isArray(index.pages) || !index.pages.every(file => typeof file === 'string' && /^games_page_\(\d+\)\.json$/.test(file)))
                 throw new Error('Invalid live game catalog index');
             gamePageFiles = index.pages.map(file => './' + file);
             const loaded = new Set(cards.filter(card => card.dataset.catalogLoaded === 'true').map(card => Number(card.dataset.pageIndex)));
