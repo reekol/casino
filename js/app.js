@@ -94,29 +94,6 @@
         return;
     }
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-    const statsSection = document.getElementById('competitionStats');
-    statsSection.querySelector('.competition-kicker').textContent = statistics.kicker || 'Royal arena · weekly challenge';
-    // Show the primary wallet from the first illustrative record. This is display-only demo data, not a real account balance.
-    const demoUser = usersData.users.find(user => user.status === 'active');
-    if (demoUser) {
-        const primaryWallet = demoUser.wallets.find(wallet => wallet.isPrimary) || demoUser.wallets[0];
-        if (primaryWallet) {
-            const balanceElement = document.querySelector('.balance');
-            if (balanceElement)
-                balanceElement.innerHTML = `◈ ${Number(primaryWallet.balance).toLocaleString()} <small>${escapeHtml(primaryWallet.currency)}</small>`;
-        }
-    }
-    document.getElementById('competitionTitle').textContent = statistics.title || 'Competition statistics';
-    statsSection.querySelector('.competition-head p').textContent = statistics.subtitle || '';
-    statsSection.querySelector('.competition-badge').textContent = statistics.badge || 'DEMO EVENT';
-    document.getElementById('competitionStatsContent').innerHTML = `
- <div class="competition-metrics">${statistics.metrics.map(metric => `<article class="competition-metric"><div class="metric-top"><span>${escapeHtml(metric.label)}</span><span class="metric-icon">${escapeHtml(metric.icon || '✦')}</span></div><strong>${escapeHtml(metric.value)}</strong><small>${escapeHtml(metric.caption || '')}</small></article>`).join('')}
- <article class="competition-metric"><div class="metric-top"><span>Your demo spins</span><span class="metric-icon">↻</span></div><strong id="competitionSpinCount">0</strong><small>Recorded in this session</small></article>
- <article class="competition-metric"><div class="metric-top"><span>Your most played</span><span class="metric-icon">🎰</span></div><strong id="competitionTopGame">—</strong><small id="competitionTopGameMeta">Spin a demo to build your stats</small></article></div>
- <div class="competition-lower"><div class="competition-board"><div class="competition-subhead"><h3>${escapeHtml(statistics.leaderboardTitle || '🏆 Arena leaderboard')}</h3><span>${escapeHtml(statistics.leaderboardCaption || 'Sample standings')}</span></div>
- <table class="leaderboard"><thead><tr><th>Rank</th><th>Competitor</th><th style="text-align:right">Points</th></tr></thead><tbody>${statistics.leaderboard.map((person, index) => `<tr><td class="rank ${index < 2 ? 'gold' : ''}">${String(person.rank ?? index + 1).padStart(2, '0')}</td><td><div class="leader-name"><span class="leader-avatar">${escapeHtml(person.avatar || '♟')}</span>${escapeHtml(person.name)}</div></td><td class="leader-score">${escapeHtml(person.points)}</td></tr>`).join('')}</tbody></table></div>
- <div class="competition-activity"><div class="competition-subhead"><h3>${escapeHtml(statistics.activityTitle || '⚡ Competition pulse')}</h3><span>${escapeHtml(statistics.activityCaption || 'Sample activity')}</span></div><div class="competition-activity-list">${statistics.activity.map(item => `<div class="competition-activity-item"><span class="activity-icon">${escapeHtml(item.icon || '✦')}</span><div class="activity-copy"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.description)}</small></div><span class="activity-value">${escapeHtml(item.value)}</span></div>`).join('')}</div></div></div>
- <p class="competition-note">${escapeHtml(statistics.note || 'Statistics are illustrative demo data.')}</p>`;
     const linePrizeGrid = document.getElementById('linePrizeGrid');
     linePrizeGrid.innerHTML = winTypes.colorPrizes.map(item => `<article class="line-prize-card"><span class="line-prize-symbol" style="--prize-color:${escapeHtml(item.color)}" aria-hidden="true">${escapeHtml(item.symbol || '●')}</span><div><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.description || `Three matching ${item.name} markers`)}</small></div><b>GC ${Number(item.prize).toLocaleString()}</b></article>`).join('');
     const maxColorPrize = winTypes.colorPrizes.reduce((max, item) => Math.max(max, Number(item.prize) || 0), 0);
@@ -302,30 +279,6 @@
         }, gameGrid.classList.contains('page-spinning') ? 1100 : 180);
     }
     window.addEventListener('resize', scheduleColorMatchCheck);
-    const spinHistory = [];
-    function recordSpin(gameName, symbols) {
-        spinHistory.unshift({ id: Date.now() + Math.random(), gameName, symbols: [...symbols], time: new Date() });
-        if (spinHistory.length > 50)
-            spinHistory.length = 50;
-        renderCompetitionStats();
-    }
-    function renderCompetitionStats() {
-        const count = document.getElementById('competitionSpinCount'), top = document.getElementById('competitionTopGame'), meta = document.getElementById('competitionTopGameMeta');
-        if (!count || !top || !meta)
-            return;
-        count.textContent = spinHistory.length.toLocaleString();
-        if (!spinHistory.length) {
-            top.textContent = '—';
-            meta.textContent = 'Spin a demo to build your stats';
-            return;
-        }
-        const totals = new Map();
-        spinHistory.forEach(item => totals.set(item.gameName, (totals.get(item.gameName) || 0) + 1));
-        const [name, plays] = [...totals.entries()].sort((a, b) => b[1] - a[1])[0];
-        top.textContent = name;
-        top.title = name;
-        meta.textContent = plays + ' demo ' + (plays === 1 ? 'spin' : 'spins') + ' · session leader';
-    }
     let activeFilter = 'all';
     let cards = [...document.querySelectorAll('.game')];
     async function ensureGamePageLoaded(pageNumber) {
@@ -1388,7 +1341,7 @@
             button.disabled = true;
             button.textContent = 'Spinning…';
             reels.forEach((reel, i) => { reel.animate([{ transform: 'translateY(-8px)', filter: 'blur(2px)' }, { transform: 'translateY(0)', filter: 'blur(0)' }], { duration: 360, iterations: 2 }); setTimeout(() => reel.textContent = symbols[Math.floor(Math.random() * symbols.length)], 250 + i * 180); });
-            setTimeout(() => { button.disabled = false; button.textContent = 'Spin demo'; recordSpin(title, reels.map(reel => reel.textContent)); toast('Demo spin complete — for entertainment only.'); }, 850);
+            setTimeout(() => { button.disabled = false; button.textContent = 'Spin demo';  toast('Demo spin complete — for entertainment only.'); }, 850);
         });
         win.addEventListener('pointerdown', () => focusWindow(win));
         makeDraggable(win, win.querySelector('.window-bar'));
