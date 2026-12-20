@@ -551,7 +551,7 @@
       "handler_param": ".url",
       "launch_timer": 5,
       "method": "POST",
-      "endpoint": "https://games.dev.seqr.link/fe/StairwayToHeaven/demoPlayApi",
+      "endpoint": "https://games.dev.seqr.link/fe/StarwayToHeaven/demoPlayApi",
       "headers": [
         "Authorization: Bearer YOUR_API_TOKEN",
         "Content-Type: application/json"
