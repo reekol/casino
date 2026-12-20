@@ -6564,3 +6564,51 @@ body[data-theme="default"] {
     margin-right: 10px;
   }
 }
+
+
+/* Slim-view play rail: tall rounded panel with a centered arrow and blue glow. */
+.slim-view #gameGrid .play {
+  align-self: stretch;
+  justify-self: stretch;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 5px 8px 5px 0;
+  padding: 0;
+  border: 1px solid #65caff;
+  border-radius: 9px;
+  background: linear-gradient(180deg,#11152b,#090b1b);
+  color: transparent;
+  font-size: 0;
+  writing-mode: horizontal-tb;
+  transform: none;
+  box-shadow: 0 0 7px #38aaff77,0 0 17px #168cff55,inset 0 0 12px #63c8ff12;
+}
+.slim-view #gameGrid .play::before {
+  left: 50%;
+  top: 50%;
+  transform: translate(-35%,-50%);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 13px solid #eaf8ff;
+  filter: drop-shadow(0 0 4px #75caff) drop-shadow(0 0 8px #168cff);
+}
+.slim-view #gameGrid .play:hover {
+  border-color: #b7eaff;
+  background: linear-gradient(180deg,#172748,#0a1025);
+  box-shadow: 0 0 10px #55bdffbb,0 0 24px #168cff88,inset 0 0 15px #63c8ff22;
+  transform: none;
+}
+@media(max-width:700px) {
+  .slim-view #gameGrid .play {
+    margin: 5px 7px 5px 0;
+  }
+  .slim-view #gameGrid .play::before {
+    left: 50%;
+    top: 50%;
+    border-top-width: 8px;
+    border-bottom-width: 8px;
+    border-left-width: 11px;
+  }
+}
