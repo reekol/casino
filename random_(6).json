@@ -1,44 +1,108 @@
 [
   {
-    "name": "ItalianBull",
+    "name": "IbizaParty",
     "stars": "★★★★★",
     "tags": [
       "jackpot"
     ],
-    "descr": "5 reels · Adventure",
+    "descr": "Progressive · Gods",
     "badge": "JACKPOT",
-    "symbol": "🪓",
+    "symbol": "⚡",
     "colors": {
-      "--c1": "#34454b",
-      "--c2": "#10151c",
-      "--glow": "#8fd7d766"
+      "--c1": "#4b3c79",
+      "--c2": "#160d28",
+      "--glow": "#c3a2ff66"
     },
-    "markerColorName": "Amber",
-    "markerColor": "#ffc45e",
-    "id": "KMalItOZ",
-    "launch_url": "/g:KMalItOZ",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/ItalianBull/ui/build/assets/thumbnail.avif",
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "ISxDQSI9",
+    "launch_url": "/g:ISxDQSI9",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/IbizaParty/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "PartyGirls",
+    "name": "MusicOfThe2000s",
     "stars": "★★★★☆",
     "tags": [
       "popular"
     ],
-    "descr": "3 reels · Retro",
+    "descr": "5 reels · Jungle",
     "badge": "",
-    "symbol": "🍒",
+    "symbol": "🦜",
     "colors": {
-      "--c1": "#70263b",
-      "--c2": "#200c18",
-      "--glow": "#ff6a8d66"
+      "--c1": "#15513f",
+      "--c2": "#0b1e1c",
+      "--glow": "#55e3a466"
     },
-    "markerColorName": "Emerald",
-    "markerColor": "#42d99a",
-    "id": "PvMqPLxp",
-    "launch_url": "/g:PvMqPLxp",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/PartyGirls/ui/build/assets/thumbnail.avif",
+    "markerColorName": "Turquoise",
+    "markerColor": "#42e5d0",
+    "id": "nsxIqFWF",
+    "launch_url": "/g:nsxIqFWF",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/MusicOfThe2000s/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "BusinessDeals",
+    "stars": "★★★★☆",
+    "tags": [
+      "new"
+    ],
+    "descr": "Bonus rounds · Gothic",
+    "badge": "NEW",
+    "symbol": "🧛",
+    "colors": {
+      "--c1": "#50214f",
+      "--c2": "#160d22",
+      "--glow": "#df78ff66"
+    },
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "5j6lPPBN",
+    "launch_url": "/g:5j6lPPBN",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/BusinessDeals/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "FundamentalParticlesOfLuck",
+    "stars": "★★★★☆",
+    "tags": [
+      "popular"
+    ],
+    "descr": "5 reels · Western",
+    "badge": "HOT",
+    "symbol": "🤠",
+    "colors": {
+      "--c1": "#6b3b1a",
+      "--c2": "#21130e",
+      "--glow": "#f6a24b66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "MLbZ8wKA",
+    "launch_url": "/g:MLbZ8wKA",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/FundamentalParticlesOfLuck/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "Samurai",
+    "stars": "★★★★★",
+    "tags": [
+      "new",
+      "popular"
+    ],
+    "descr": "20 paylines · Ocean",
+    "badge": "NEW",
+    "symbol": "🌊",
+    "colors": {
+      "--c1": "#16495a",
+      "--c2": "#10152c",
+      "--glow": "#5df3e555"
+    },
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "TUcaPOYQ",
+    "launch_url": "/g:TUcaPOYQ",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/Samurai/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -64,130 +128,66 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "BloodMoon",
-    "stars": "★★★★★",
-    "tags": [
-      "new"
-    ],
-    "descr": "20 paylines · Ice",
-    "badge": "NEW",
-    "symbol": "❄️",
-    "colors": {
-      "--c1": "#1d5368",
-      "--c2": "#10172b",
-      "--glow": "#6ee8ff66"
-    },
-    "markerColorName": "Turquoise",
-    "markerColor": "#42e5d0",
-    "id": "4pbzW3vt",
-    "launch_url": "/g:4pbzW3vt",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/BloodMoon/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "DrunkBeaver",
-    "stars": "★★★★★",
-    "tags": [
-      "popular"
-    ],
-    "descr": "25 paylines · Circus",
-    "badge": "HOT",
-    "symbol": "🎪",
-    "colors": {
-      "--c1": "#792a38",
-      "--c2": "#211024",
-      "--glow": "#ffb04d66"
-    },
-    "markerColorName": "Amethyst",
-    "markerColor": "#b68aff",
-    "id": "Cau95dOb",
-    "launch_url": "/g:Cau95dOb",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/DrunkBeaver/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "KpopStars",
+    "name": "IndianGods",
     "stars": "★★★★★",
     "tags": [
       "jackpot"
     ],
-    "descr": "Ways to win · Egypt",
-    "badge": "MEGA WIN",
-    "symbol": "𓂀",
+    "descr": "Progressive · Gods",
+    "badge": "JACKPOT",
+    "symbol": "⚡",
     "colors": {
-      "--c1": "#79531b",
-      "--c2": "#24110b",
-      "--glow": "#f9d35d66"
-    },
-    "markerColorName": "Turquoise",
-    "markerColor": "#42e5d0",
-    "id": "LX8XMPKp",
-    "launch_url": "/g:LX8XMPKp",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/KpopStars/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "PoliceChase",
-    "stars": "★★★★★",
-    "tags": [
-      "popular",
-      "jackpot"
-    ],
-    "descr": "5 reels · Adventure",
-    "badge": "",
-    "symbol": "🔥",
-    "colors": {
-      "--c1": "#5b1f19",
-      "--c2": "#1e0d14",
-      "--glow": "#ff9a3c55"
+      "--c1": "#4b3c79",
+      "--c2": "#160d28",
+      "--glow": "#c3a2ff66"
     },
     "markerColorName": "Ruby",
     "markerColor": "#ff5277",
-    "id": "Px8oWHZd",
-    "launch_url": "/g:Px8oWHZd",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/PoliceChase/ui/build/assets/thumbnail.avif",
+    "id": "shYJn5JC",
+    "launch_url": "/g:shYJn5JC",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/IndianGods/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "SummerVibes",
+    "name": "ChristmasWorkshop",
     "stars": "★★★★★",
-    "tags": [
-      "popular"
-    ],
-    "descr": "20 paylines · Ocean",
-    "badge": "",
-    "symbol": "🧜",
-    "colors": {
-      "--c1": "#164e65",
-      "--c2": "#10182b",
-      "--glow": "#5be5e366"
-    },
-    "markerColorName": "Sapphire",
-    "markerColor": "#35b7ff",
-    "id": "WHXVq1IF",
-    "launch_url": "/g:WHXVq1IF",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/SummerVibes/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "BusinessDeals",
-    "stars": "★★★★☆",
     "tags": [
       "new"
     ],
-    "descr": "Bonus rounds · Gothic",
+    "descr": "Zoopolis",
     "badge": "NEW",
-    "symbol": "🧛",
+    "symbol": "🌙",
     "colors": {
-      "--c1": "#50214f",
-      "--c2": "#160d22",
-      "--glow": "#df78ff66"
+      "--c1": "#1f2d62",
+      "--c2": "#100f25",
+      "--glow": "#7a8bff66"
     },
-    "markerColorName": "Sapphire",
-    "markerColor": "#35b7ff",
-    "id": "5j6lPPBN",
-    "launch_url": "/g:5j6lPPBN",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/BusinessDeals/ui/build/assets/thumbnail.avif",
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "6FPzJcGk",
+    "launch_url": "/g:6FPzJcGk",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ChristmasWorkshop/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "DonkeyKing",
+    "stars": "★★★★☆",
+    "tags": [
+      "popular"
+    ],
+    "descr": "3 reels · Classic",
+    "badge": "",
+    "symbol": "🍀",
+    "colors": {
+      "--c1": "#674116",
+      "--c2": "#21120c",
+      "--glow": "#ffdd6a66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "CASV21ww",
+    "launch_url": "/g:CASV21ww",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/DonkeyKing/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]
