@@ -6020,3 +6020,87 @@ body[data-theme="default"] {
 .game-maintenance .play {
   opacity: .58;
 }
+
+
+/* Compact neon paging pill */
+.paging-toggle.arrange-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 108px;
+  min-width: 108px;
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 42px 0 13px;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid #00e6a0;
+  border-radius: 999px;
+  background: linear-gradient(110deg,#00bd82,#00e5a0);
+  color: #071d55;
+  box-shadow: inset 0 1px 2px #ffffff55,0 0 12px #00e5a033;
+  font: 600 16px/1 Georgia,serif;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background .2s,border-color .2s,box-shadow .2s;
+}
+.paging-toggle.arrange-switch:hover {
+  border-color: #54ffd0;
+  background: linear-gradient(110deg,#00c98b,#13efad);
+  box-shadow: inset 0 1px 2px #ffffff66,0 0 16px #00e5a055;
+}
+.paging-toggle .arrange-switch-track {
+  display: none;
+}
+.paging-toggle .arrange-switch-label {
+  display: inline;
+  white-space: nowrap;
+  font: inherit;
+  color: #071d55;
+}
+.paging-toggle .paging-toggle-state {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 32px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#fff,#e9e9ef);
+  color: #00a66f;
+  box-shadow: 0 1px 4px #0003,inset 0 1px 1px #fff;
+  font: 700 14px/1 Arial,sans-serif;
+  text-transform: uppercase;
+  transition: right .2s,background .2s,color .2s;
+}
+.paging-toggle:not(.is-enabled) {
+  border-color: #596078;
+  background: linear-gradient(110deg,#41465a,#62687d);
+  box-shadow: inset 0 1px 2px #ffffff22;
+}
+.paging-toggle:not(.is-enabled) .arrange-switch-label {
+  color: #f0f1f8;
+}
+.paging-toggle:not(.is-enabled) .paging-toggle-state {
+  right: auto;
+  left: 3px;
+  color: #596078;
+}
+.paging-toggle:focus-visible {
+  outline: 2px solid #54ffd0;
+  outline-offset: 3px;
+}
+@media(max-width:520px) {
+  .paging-toggle.arrange-switch {
+    width: 102px;
+    min-width: 102px;
+    height: 38px;
+    min-height: 38px;
+    padding-left: 11px;
+  }
+}
