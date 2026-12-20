@@ -4,6 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: royal-reels
+    # In rootless Podman, container UID 0 maps to the host account that owns
+    # the Podman service socket (UID 1000), allowing access to its 0600 socket.
+    user: "0:0"
     ports:
       - "8080:8080"
     environment:
@@ -15,10 +18,6 @@ services:
     volumes:
       - /var/run/user/1000/podman/podman.sock:/var/run/docker.sock
       - royal-reels-state:/var/lib/royal-reels
-    # Rootless Podman sockets are commonly owned by host UID/GID 1000.
-    # Keep the application UID, but grant the socket's group access.
-    group_add:
-      - "1000"
     restart: unless-stopped
 
 volumes:
