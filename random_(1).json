@@ -1,132 +1,6 @@
 [
   {
-    "name": "18Plus",
-    "stars": "★★★★★",
-    "tags": [
-      "popular"
-    ],
-    "descr": "5 reels · Fantasy",
-    "badge": "",
-    "symbol": "🍎",
-    "colors": {
-      "--c1": "#315b2a",
-      "--c2": "#111d17",
-      "--glow": "#a6e56b66"
-    },
-    "markerColorName": "Amber",
-    "markerColor": "#ffc45e",
-    "id": "0mbzjjQI",
-    "launch_url": "/g:0mbzjjQI",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/18Plus/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "DeepFortune",
-    "stars": "★★★★★",
-    "tags": [
-      "new"
-    ],
-    "descr": "5 reels · Action",
-    "badge": "NEW",
-    "symbol": "🥷",
-    "colors": {
-      "--c1": "#30334c",
-      "--c2": "#0d101b",
-      "--glow": "#8b9cff66"
-    },
-    "markerColorName": "Amethyst",
-    "markerColor": "#b68aff",
-    "id": "7xNjLrS8",
-    "launch_url": "/g:7xNjLrS8",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/DeepFortune/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "IbizaParty",
-    "stars": "★★★★★",
-    "tags": [
-      "jackpot"
-    ],
-    "descr": "Progressive · Gods",
-    "badge": "JACKPOT",
-    "symbol": "⚡",
-    "colors": {
-      "--c1": "#4b3c79",
-      "--c2": "#160d28",
-      "--glow": "#c3a2ff66"
-    },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "ISxDQSI9",
-    "launch_url": "/g:ISxDQSI9",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/IbizaParty/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "OrionBelt",
-    "stars": "★★★★★",
-    "tags": [
-      "new"
-    ],
-    "descr": "25 paylines · Gems",
-    "badge": "NEW",
-    "symbol": "🔮",
-    "colors": {
-      "--c1": "#3e276b",
-      "--c2": "#101022",
-      "--glow": "#b08cff66"
-    },
-    "markerColorName": "Ruby",
-    "markerColor": "#ff5277",
-    "id": "ObN8y0iO",
-    "launch_url": "/g:ObN8y0iO",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/OrionBelt/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "SpaceEntropy",
-    "stars": "★★★★★",
-    "tags": [
-      "new"
-    ],
-    "descr": "Bonus rounds · Cosmic",
-    "badge": "NEW",
-    "symbol": "🎡",
-    "colors": {
-      "--c1": "#49316e",
-      "--c2": "#15102a",
-      "--glow": "#f28dff66"
-    },
-    "markerColorName": "Emerald",
-    "markerColor": "#42d99a",
-    "id": "TdFNOwAN",
-    "launch_url": "/g:TdFNOwAN",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/SpaceEntropy/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "AnimeCrazy",
-    "stars": "★★★★☆",
-    "tags": [
-      "popular"
-    ],
-    "descr": "Sweet wins · Candy",
-    "badge": "",
-    "symbol": "🍭",
-    "colors": {
-      "--c1": "#6e2863",
-      "--c2": "#251033",
-      "--glow": "#ff75cf66"
-    },
-    "markerColorName": "Amber",
-    "markerColor": "#ffc45e",
-    "id": "2cqNuBMV",
-    "launch_url": "/g:2cqNuBMV",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/AnimeCrazy/ui/build/assets/thumbnail.avif",
-    "default_thumbnail_url": "/thumbnails/default.svg"
-  },
-  {
-    "name": "DonkeyKing",
+    "name": "DragonAndTheLady",
     "stars": "★★★★☆",
     "tags": [
       "popular"
@@ -141,9 +15,9 @@
     },
     "markerColorName": "Ruby",
     "markerColor": "#ff5277",
-    "id": "CASV21ww",
-    "launch_url": "/g:CASV21ww",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/DonkeyKing/ui/build/assets/thumbnail.avif",
+    "id": "aV0fOhsz",
+    "launch_url": "/g:aV0fOhsz",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/DragonAndTheLady/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
@@ -168,24 +42,150 @@
     "default_thumbnail_url": "/thumbnails/default.svg"
   },
   {
-    "name": "PartyGirls",
+    "name": "BloodMoon",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "20 paylines · Ice",
+    "badge": "NEW",
+    "symbol": "❄️",
+    "colors": {
+      "--c1": "#1d5368",
+      "--c2": "#10172b",
+      "--glow": "#6ee8ff66"
+    },
+    "markerColorName": "Turquoise",
+    "markerColor": "#42e5d0",
+    "id": "4pbzW3vt",
+    "launch_url": "/g:4pbzW3vt",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/BloodMoon/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "Orpheus",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "25 paylines · Gems",
+    "badge": "NEW",
+    "symbol": "🔮",
+    "colors": {
+      "--c1": "#3e276b",
+      "--c2": "#101022",
+      "--glow": "#b08cff66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "O4YweNGO",
+    "launch_url": "/g:O4YweNGO",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/Orpheus/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "SpaceMan",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "Bonus rounds · Cosmic",
+    "badge": "NEW",
+    "symbol": "🎡",
+    "colors": {
+      "--c1": "#49316e",
+      "--c2": "#15102a",
+      "--glow": "#f28dff66"
+    },
+    "markerColorName": "Emerald",
+    "markerColor": "#42d99a",
+    "id": "uesoHfhL",
+    "launch_url": "/g:uesoHfhL",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/SpaceMan/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "AnubisCurse",
     "stars": "★★★★☆",
     "tags": [
       "popular"
     ],
-    "descr": "3 reels · Retro",
+    "descr": "Sweet wins · Candy",
     "badge": "",
-    "symbol": "🍒",
+    "symbol": "🍭",
     "colors": {
-      "--c1": "#70263b",
-      "--c2": "#200c18",
-      "--glow": "#ff6a8d66"
+      "--c1": "#6e2863",
+      "--c2": "#251033",
+      "--glow": "#ff75cf66"
     },
-    "markerColorName": "Emerald",
-    "markerColor": "#42d99a",
-    "id": "PvMqPLxp",
-    "launch_url": "/g:PvMqPLxp",
-    "thumbnail_url": "https://games.dev.seqr.link/fe/PartyGirls/ui/build/assets/thumbnail.avif",
+    "markerColorName": "Amber",
+    "markerColor": "#ffc45e",
+    "id": "1ST4y4rj",
+    "launch_url": "/g:1ST4y4rj",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/AnubisCurse/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "ChristmasWorkshop",
+    "stars": "★★★★★",
+    "tags": [
+      "new"
+    ],
+    "descr": "Zoopolis",
+    "badge": "NEW",
+    "symbol": "🌙",
+    "colors": {
+      "--c1": "#1f2d62",
+      "--c2": "#100f25",
+      "--glow": "#7a8bff66"
+    },
+    "markerColorName": "Ruby",
+    "markerColor": "#ff5277",
+    "id": "6FPzJcGk",
+    "launch_url": "/g:6FPzJcGk",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/ChristmasWorkshop/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "JurasicLuck",
+    "stars": "★★★★★",
+    "tags": [
+      "jackpot"
+    ],
+    "descr": "5 reels · Adventure",
+    "badge": "JACKPOT",
+    "symbol": "🪓",
+    "colors": {
+      "--c1": "#34454b",
+      "--c2": "#10151c",
+      "--glow": "#8fd7d766"
+    },
+    "markerColorName": "Amber",
+    "markerColor": "#ffc45e",
+    "id": "lRuskjPT",
+    "launch_url": "/g:lRuskjPT",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/JurasicLuck/ui/build/assets/thumbnail.avif",
+    "default_thumbnail_url": "/thumbnails/default.svg"
+  },
+  {
+    "name": "CatsKingdom",
+    "stars": "★★★★☆",
+    "tags": [
+      "new"
+    ],
+    "descr": "Bonus rounds · Gothic",
+    "badge": "NEW",
+    "symbol": "🧛",
+    "colors": {
+      "--c1": "#50214f",
+      "--c2": "#160d22",
+      "--glow": "#df78ff66"
+    },
+    "markerColorName": "Sapphire",
+    "markerColor": "#35b7ff",
+    "id": "15CegWiL",
+    "launch_url": "/g:15CegWiL",
+    "thumbnail_url": "https://games.dev.seqr.link/fe/CatsKingdom/ui/build/assets/thumbnail.avif",
     "default_thumbnail_url": "/thumbnails/default.svg"
   }
 ]
