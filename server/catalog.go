@@ -263,10 +263,12 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		if err := os.Remove(path); err != nil { return err }
 	}
 
-	// Keep the 20 precomputed 3x3 layouts valid and unique for the active catalogue.
-	if len(games) >= 9 {
-		for layout := 0; layout < 20; layout++ {
-			selection := make([]catalogGame, 0, 9)
+	// Keep all 20 random layouts synchronized, including when fewer than nine games remain.
+	for layout := 0; layout < 20; layout++ {
+		selection := make([]catalogGame, 0, 9)
+		if len(games) < 9 {
+			selection = append(selection, games...)
+		} else {
 			start := (layout*7) % len(games)
 			for offset := 0; len(selection) < 9; offset++ {
 				candidate := games[(start+offset)%len(games)]
@@ -274,9 +276,9 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 				for _, chosen := range selection { if chosen.ID == candidate.ID { duplicate = true; break } }
 				if !duplicate { selection = append(selection, candidate) }
 			}
-			data, _ := json.MarshalIndent(selection, "", "  ")
-			if err := atomicReplace(s.root, fmt.Sprintf("random_(%d).json", layout+1), append(data, '\n')); err != nil { return err }
 		}
+		data, _ := json.MarshalIndent(selection, "", "  ")
+		if err := atomicReplace(s.root, fmt.Sprintf("random_(%d).json", layout+1), append(data, '\\n')); err != nil { return err }
 	}
 	return nil
 }
