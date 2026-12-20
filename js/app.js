@@ -303,20 +303,6 @@
     }
     window.addEventListener('resize', scheduleColorMatchCheck);
     const spinHistory = [];
-    const historyToggle = document.getElementById('historyToggle');
-    const historyPanel = document.getElementById('spinHistoryPanel');
-    setupHistoryTabs();
-    function setHistoryOpen(open) {
-        historyPanel.classList.toggle('open', open);
-        historyToggle.classList.toggle('active', open);
-        historyToggle.setAttribute('aria-expanded', String(open));
-        historyPanel.setAttribute('aria-hidden', String(!open));
-        if (open)
-            document.getElementById('historyClose').focus({ preventScroll: true });
-    }
-    historyToggle.addEventListener('click', () => setHistoryOpen(!historyPanel.classList.contains('open')));
-    document.getElementById('historyClose').addEventListener('click', () => { setHistoryOpen(false); historyToggle.focus({ preventScroll: true }); });
-    document.getElementById('historyClear').addEventListener('click', () => { spinHistory.length = 0; renderSpinHistory(); });
     function recordSpin(gameName, symbols) {
         spinHistory.unshift({ id: Date.now() + Math.random(), gameName, symbols: [...symbols], time: new Date() });
         if (spinHistory.length > 50)
