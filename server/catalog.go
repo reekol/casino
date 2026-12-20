@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"crypto/rand"
 	"encoding/json"
 	"fmt"
@@ -156,8 +158,17 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 	}
 
 	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.writeDiscoveredCatalog(discovered)
+	if err := s.writeDiscoveredCatalog(discovered); err != nil {
+		s.mu.Unlock()
+		return err
+	}
+	version, err := catalogFingerprint(s.root)
+	if err == nil && version != s.catalogVersion {
+		s.catalogVersion = version
+		s.catalogHub.broadcast(catalogEvent{Type: "catalog.updated", Version: version})
+	}
+	s.mu.Unlock()
+	return err
 }
 
 func validateCatalogGame(g discoveredGame) error {
@@ -321,4 +332,30 @@ func writeCatalogFile(dir, name string, data []byte) error {
 		return err
 	}
 	return atomicReplace(dir, name, data)
+}
+
+
+// catalogFingerprint changes only when the generated catalog JSON changes.
+func catalogFingerprint(root string) (string, error) {
+	h := sha256.New()
+	data, err := os.ReadFile(filepath.Join(root, "games_index.json"))
+	if err != nil { return "", err }
+	_, _ = h.Write([]byte("games_index.json"))
+	_, _ = h.Write(data)
+	for i := 1; ; i++ {
+		name := fmt.Sprintf("games_page_(%d).json", i)
+		data, err := os.ReadFile(filepath.Join(root, name))
+		if os.IsNotExist(err) { break }
+		if err != nil { return "", err }
+		_, _ = h.Write([]byte(name))
+		_, _ = h.Write(data)
+	}
+	for i := 1; i <= 20; i++ {
+		name := fmt.Sprintf("random_(%d).json", i)
+		data, err := os.ReadFile(filepath.Join(root, name))
+		if err != nil { return "", err }
+		_, _ = h.Write([]byte(name))
+		_, _ = h.Write(data)
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
 }
