@@ -1,33 +1,4 @@
 services:
-  docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:latest
-    environment:
-      CONTAINERS: "1"
-      POST: "0"
-      AUTH: "0"
-      BUILD: "0"
-      COMMIT: "0"
-      CONFIGS: "0"
-      DISTRIBUTION: "0"
-      EXEC: "0"
-      IMAGES: "0"
-      INFO: "0"
-      NETWORKS: "0"
-      NODES: "0"
-      PLUGINS: "0"
-      SECRETS: "0"
-      SERVICES: "0"
-      SESSION: "0"
-      SWARM: "0"
-      SYSTEM: "0"
-      TASKS: "0"
-      VOLUMES: "0"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-    networks:
-      - docker-api
-    restart: unless-stopped
-
   royal-reels:
     build:
       context: .
@@ -39,20 +10,16 @@ services:
       RR_ADDR: ":8080"
       RR_WEB_ROOT: "/app/site"
       RR_API_TOKEN: "${RR_API_TOKEN:?Set RR_API_TOKEN to a secret of at least 24 characters}"
-      RR_DOCKER_HOST: "http://docker-socket-proxy:2375"
+      RR_DOCKER_HOST: "unix:///var/run/docker.sock"
       RR_CATALOG_REGISTRY: "/var/lib/royal-reels/game_registry.json"
     volumes:
+      - /var/run/user/1000/podman/podman.sock:/var/run/docker.sock
       - royal-reels-state:/var/lib/royal-reels
-    networks:
-      - default
-      - docker-api
-    depends_on:
-      - docker-socket-proxy
+    # Rootless Podman sockets are commonly owned by host UID/GID 1000.
+    # Keep the application UID, but grant the socket's group access.
+    group_add:
+      - "1000"
     restart: unless-stopped
-
-networks:
-  docker-api:
-    internal: true
 
 volumes:
   royal-reels-state:
