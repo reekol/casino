@@ -164,7 +164,8 @@ func validateCatalogGame(g discoveredGame) error {
 }
 
 func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) error {
-	registryPath := filepath.Join(s.root, "game_registry.json")
+	registryPath := env("RR_CATALOG_REGISTRY", filepath.Join(s.root, "game_registry.json"))
+	if err := os.MkdirAll(filepath.Dir(registryPath), 0755); err != nil { return fmt.Errorf("create catalog registry directory: %w", err) }
 	registry := catalogRegistry{}
 	if data, err := os.ReadFile(registryPath); err == nil {
 		if err := json.Unmarshal(data, &registry); err != nil { return fmt.Errorf("parse game_registry.json: %w", err) }
