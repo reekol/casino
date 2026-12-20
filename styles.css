@@ -6633,3 +6633,33 @@ body[data-theme="default"] {
   border-color: var(--theme-accent,#00e5a0) !important;
   box-shadow: 0 0 0 2px color-mix(in srgb,var(--theme-accent,#00e5a0) 35%,transparent),0 0 16px color-mix(in srgb,var(--theme-accent,#00e5a0) 55%,transparent) !important;
 }
+
+
+/* Hover feedback is deliberately distinct from the enabled (green) state. */
+.paging-toggle.arrange-switch:hover {
+  border-color: #9b8cff;
+  background: linear-gradient(110deg,#40316d,#514184);
+  color: #f5efff;
+  box-shadow: inset 0 1px 2px #ffffff22,0 0 14px #9b78ff55;
+}
+.paging-toggle.arrange-switch:hover .arrange-switch-label {
+  color: #f5efff;
+}
+.paging-toggle.arrange-switch:hover .paging-toggle-state,
+.paging-toggle.arrange-switch:hover .slim-view-toggle-state {
+  color: #6851a8;
+  box-shadow: 0 1px 5px #0005,inset 0 1px 1px #fff;
+}
+/* OFF remains grey; hover only adds a subtle violet edge and glow. */
+.paging-toggle.arrange-switch:not(.is-enabled):hover {
+  border-color: #9b8cff;
+  background: linear-gradient(110deg,#4a4563,#625b7e);
+  box-shadow: inset 0 1px 2px #ffffff22,0 0 14px #9b78ff44;
+}
+.paging-toggle.arrange-switch:not(.is-enabled):hover .arrange-switch-label {
+  color: #fff;
+}
+.paging-toggle.arrange-switch:not(.is-enabled):hover .paging-toggle-state,
+.paging-toggle.arrange-switch:not(.is-enabled):hover .slim-view-toggle-state {
+  color: #625b7e;
+}
