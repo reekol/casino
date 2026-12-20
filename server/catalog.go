@@ -115,6 +115,7 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 8<<20)).Decode(&containers); err != nil { return fmt.Errorf("decode Docker container list: %w", err) }
 
 	discovered := make(map[string]discoveredGame)
+	groupMatches, runningGames, stoppedGames := 0, 0, 0
 	for _, container := range containers {
 		if container.ID == "" { continue }
 		inspectReq, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+"/containers/"+url.PathEscape(container.ID)+"/json", nil)
@@ -127,7 +128,11 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 		inspectResp.Body.Close()
 		if decodeErr != nil { return fmt.Errorf("decode Docker inspect for %s: %w", container.ID, decodeErr) }
 		labels := inspected.Config.Labels
-		if labels[catalogLabelPrefix+"group"] != "Games" { continue }
+		group := strings.TrimSpace(labels[catalogLabelPrefix+"group"])
+		if group != "Games" {
+			continue
+		}
+		groupMatches++
 		name := strings.TrimSpace(labels[catalogLabelPrefix+"name"])
 		if !catalogNamePattern.MatchString(name) { log.Printf("ignoring game container with invalid catalog name %q", name); continue }
 		game := discoveredGame{
@@ -138,8 +143,16 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 			DemoURL: strings.TrimSpace(labels[catalogLabelPrefix+"integUrlDemo"]),
 			Running: strings.EqualFold(container.State, "running"),
 		}
-		if err := validateCatalogGame(game); err != nil { log.Printf("ignoring catalog labels for %s: %v", name, err); continue }
+		if err := validateCatalogGame(game); err != nil {
+			log.Printf("ignoring catalog labels for %s: %v (required labels: %sname, %sicon, %shref, %sintegUrlDemo)", name, err, catalogLabelPrefix, catalogLabelPrefix, catalogLabelPrefix, catalogLabelPrefix)
+			continue
+		}
+		if game.Running { runningGames++ } else { stoppedGames++ }
 		if previous, ok := discovered[name]; !ok || game.Running { discovered[name] = game } else { _ = previous }
+	}
+	log.Printf("Docker catalog scan: containers=%d group_matches=%d valid_games=%d running=%d stopped=%d", len(containers), groupMatches, len(discovered), runningGames, stoppedGames)
+	if len(containers) > 0 && groupMatches == 0 {
+		log.Printf("no containers have label %sgroup=Games; catalog will be empty", catalogLabelPrefix)
 	}
 
 	s.mu.Lock()
