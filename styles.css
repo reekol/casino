@@ -6115,7 +6115,7 @@ body[data-theme="default"] {
 
 /* Slim catalog cards: poster on the left, details and launch action on the right. */
 .slim-view #gameGrid {
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  /* Keep the same responsive column count as full view. */
   gap: 12px;
 }
 .slim-view #gameGrid .game {
@@ -6220,7 +6220,7 @@ body[data-theme="default"] {
 }
 @media(max-width:700px) {
   .slim-view #gameGrid {
-    grid-template-columns: 1fr;
+    /* Inherit the full-view responsive column count. */
     gap: 9px;
   }
   .slim-view #gameGrid .game {
