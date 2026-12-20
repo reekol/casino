@@ -6782,3 +6782,34 @@ body[data-theme="default"] {
     box-shadow: 0 0 12px #9b78ff33;
   }
 }
+
+
+/* Slim View play rail follows the active theme's accent palette. */
+.slim-view #gameGrid .play {
+  border-color: color-mix(in srgb,var(--theme-accent,#55f7ff) 82%,white 18%);
+  background: linear-gradient(160deg,
+    color-mix(in srgb,var(--theme-panel,#171321) 82%,var(--theme-accent) 18%),
+    color-mix(in srgb,var(--theme-page,#100d18) 94%,var(--theme-accent-2) 6%));
+  box-shadow:
+    0 0 7px color-mix(in srgb,var(--theme-accent) 70%,transparent),
+    0 0 18px color-mix(in srgb,var(--theme-accent) 45%,transparent),
+    0 0 30px color-mix(in srgb,var(--theme-accent-2) 28%,transparent),
+    inset 0 0 12px color-mix(in srgb,var(--theme-accent) 12%,transparent);
+}
+.slim-view #gameGrid .play::before {
+  border-left-color: var(--theme-accent,#55f7ff);
+  filter:
+    drop-shadow(0 0 3px color-mix(in srgb,var(--theme-accent) 90%,white))
+    drop-shadow(0 0 8px color-mix(in srgb,var(--theme-accent-2) 75%,transparent));
+}
+.slim-view #gameGrid .play:hover {
+  border-color: color-mix(in srgb,var(--theme-accent) 65%,white 35%);
+  background: linear-gradient(160deg,
+    color-mix(in srgb,var(--theme-panel,#171321) 68%,var(--theme-accent) 32%),
+    color-mix(in srgb,var(--theme-page,#100d18) 82%,var(--theme-accent-2) 18%));
+  box-shadow:
+    0 0 10px color-mix(in srgb,var(--theme-accent) 90%,transparent),
+    0 0 24px color-mix(in srgb,var(--theme-accent) 62%,transparent),
+    0 0 42px color-mix(in srgb,var(--theme-accent-2) 42%,transparent),
+    inset 0 0 15px color-mix(in srgb,var(--theme-accent) 20%,transparent);
+}
