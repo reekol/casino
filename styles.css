@@ -6369,3 +6369,128 @@ body[data-theme="default"] {
   left: 3px;
   color: #596078;
 }
+
+
+/* Slim view: short horizontal cards with artwork, details, and a dedicated play rail. */
+.slim-view #gameGrid .game {
+  display: grid;
+  grid-template-columns: minmax(92px, 31%) minmax(0,1fr) 58px;
+  grid-template-rows: minmax(0,1fr);
+  height: 132px;
+  min-height: 132px;
+  border-radius: 12px;
+}
+.slim-view #gameGrid .game-art {
+  grid-column: 1;
+  grid-row: 1;
+  height: 100%;
+  min-height: 0;
+  border-right: 1px solid #ffffff24;
+}
+.slim-view #gameGrid .game-symbol {
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  object-fit: contain;
+}
+.slim-view #gameGrid .game-info {
+  display: contents;
+}
+.slim-view #gameGrid .game-title {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  min-width: 0;
+  padding: 12px 9px 0 12px;
+  font-size: clamp(12px,1.1vw,16px);
+  line-height: 1.15;
+}
+.slim-view #gameGrid .game-meta {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 0 9px 0 12px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.slim-view #gameGrid .game-meta strong {
+  order: -1;
+  color: #43e6e1;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.slim-view #gameGrid .game-meta span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.slim-view #gameGrid .play {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: stretch;
+  justify-self: stretch;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 8px 7px 8px 0;
+  padding: 5px 3px;
+  border: 1px solid #f59a32;
+  border-radius: 3px;
+  background: linear-gradient(180deg,#f59a3210,#f59a3205);
+  color: #ffd39a;
+  font-size: 9px;
+  line-height: 1.25;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: .5px;
+}
+.slim-view #gameGrid .game .game-art .heart,
+.slim-view #gameGrid .game .game-art .compare-pin {
+  right: 7px !important;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+.slim-view #gameGrid .game .game-art .heart { top: 8px !important; }
+.slim-view #gameGrid .game .game-art .compare-pin { top: 49px !important; }
+.slim-view #gameGrid .game .game-badge {
+  top: 6px;
+  left: 6px;
+  font-size: 8px;
+  padding: 3px 5px;
+}
+@media(max-width:700px) {
+  .slim-view #gameGrid .game {
+    grid-template-columns: 104px minmax(0,1fr) 48px;
+    height: 116px;
+    min-height: 116px;
+  }
+  .slim-view #gameGrid .game-title {
+    padding: 9px 5px 0 9px;
+    font-size: 13px;
+  }
+  .slim-view #gameGrid .game-meta { padding-left: 9px; }
+  .slim-view #gameGrid .game-meta strong { font-size: 12px; }
+  .slim-view #gameGrid .play {
+    margin: 6px 5px 6px 0;
+    font-size: 8px;
+  }
+  .slim-view #gameGrid .game .game-art .heart,
+  .slim-view #gameGrid .game .game-art .compare-pin {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+    right: 5px !important;
+  }
+  .slim-view #gameGrid .game .game-art .heart { top: 7px !important; }
+  .slim-view #gameGrid .game .game-art .compare-pin { top: 43px !important; }
+}
