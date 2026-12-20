@@ -6023,13 +6023,13 @@ body[data-theme="default"] {
 
 
 /* Compact neon paging pill */
-.paging-toggle.arrange-switch {
+ .paging-toggle.arrange-switch {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  width: 108px;
-  min-width: 108px;
+  width: 140px;
+  min-width: 140px;
   height: 40px;
   min-height: 40px;
   box-sizing: border-box;
@@ -6097,8 +6097,8 @@ body[data-theme="default"] {
 }
 @media(max-width:520px) {
   .paging-toggle.arrange-switch {
-    width: 102px;
-    min-width: 102px;
+    width: 140px;
+    min-width: 140px;
     height: 38px;
     min-height: 38px;
     padding-left: 11px;
