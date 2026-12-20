@@ -6013,9 +6013,6 @@ body[data-theme="default"] {
 .game-maintenance .game-symbol {
   filter: grayscale(1) brightness(.72) drop-shadow(0 9px 10px #0008);
 }
-.game-maintenance .game-art {
-  filter: grayscale(.55);
-}
 .game-maintenance-badge {
   background: #85858d;
   color: #fff;
