@@ -6663,3 +6663,80 @@ body[data-theme="default"] {
 .paging-toggle.arrange-switch:not(.is-enabled):hover .slim-view-toggle-state {
   color: #625b7e;
 }
+
+
+/* Mobile toolbar controls live inside a compact burger menu. */
+.mobile-tools-menu-button {
+  display: none;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 38px;
+  border: 1px solid var(--theme-line,#ffffff35);
+  border-radius: 12px;
+  background: linear-gradient(145deg,var(--theme-panel,#211632),var(--theme-page,#100b1b));
+  color: var(--theme-text,#f4efff);
+  font-size: 21px;
+  box-shadow: inset 0 1px #ffffff18,0 0 12px #9b78ff18;
+  cursor: pointer;
+}
+.mobile-tools-menu-button[aria-expanded="true"] {
+  border-color: #9b8cff;
+  color: #d9caff;
+  box-shadow: 0 0 13px #9b78ff55,inset 0 1px #ffffff22;
+}
+@media(max-width:700px) {
+  #filters {
+    position: relative;
+    overflow: visible;
+  }
+  #filters .mobile-tools-menu-button {
+    display: inline-flex;
+    order: 20;
+    scroll-snap-align: none;
+  }
+  #filters #mobileGameMenuTools {
+    display: none;
+    position: absolute;
+    z-index: 120;
+    top: calc(100% + 2px);
+    right: 0;
+    width: min(270px,calc(100vw - 28px));
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin: 0;
+    padding: 13px;
+    border: 1px solid var(--theme-line,#ffffff35);
+    border-radius: 15px;
+    background: color-mix(in srgb,var(--theme-panel,#171321) 94%,#080515);
+    box-shadow: 0 12px 32px #0009,0 0 18px #8e68ff22;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  #filters.mobile-tools-open #mobileGameMenuTools {
+    display: flex;
+  }
+  #mobileGameMenuTools .paging-toggle,
+  #mobileGameMenuTools .language-picker-wrap,
+  #mobileGameMenuTools .theme-picker-wrap {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #mobileGameMenuTools .paging-toggle {
+    justify-content: flex-start;
+  }
+  #mobileGameMenuTools .language-picker-trigger,
+  #mobileGameMenuTools .theme-picker-trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #mobileGameMenuTools .language-picker-menu,
+  #mobileGameMenuTools .theme-picker-menu {
+    z-index: 130;
+    right: 0;
+    left: auto;
+  }
+}
