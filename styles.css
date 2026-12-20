@@ -6612,3 +6612,24 @@ body[data-theme="default"] {
     border-left-width: 11px;
   }
 }
+
+
+/* Restore the artwork as the positioning/stacking context for the comparison pin.
+   Slim View previously made .game-art static, allowing the image/card layers to
+   overlap the pin and preventing reliable pointer interaction. */
+.slim-view #gameGrid .game-art {
+  position: relative !important;
+  isolation: isolate;
+}
+.slim-view #gameGrid .game-art .compare-pin {
+  position: absolute !important;
+  z-index: 30 !important;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+.slim-view #gameGrid .game-art .compare-pin.selected {
+  color: var(--theme-page,#100d18) !important;
+  background: var(--theme-accent,#00e5a0) !important;
+  border-color: var(--theme-accent,#00e5a0) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb,var(--theme-accent,#00e5a0) 35%,transparent),0 0 16px color-mix(in srgb,var(--theme-accent,#00e5a0) 55%,transparent) !important;
+}
