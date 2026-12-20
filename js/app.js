@@ -11,6 +11,11 @@
     // Load game JSON pages on demand; each page contains up to nine games.
     let gameData = [], winTypes;
     const gameGrid = document.getElementById('gameGrid');
+    // Initialize shared window state before binding any game or custom-link handlers.
+    const gameWorkspace = document.getElementById('gameWorkspace');
+    let windowCounter = 0, zCounter = 10;
+    const openWindows = new Map();
+    let autoArrangeEnabled = false;
     const gamePageFiles = ['./games_page_(1).json', './games_page_(2).json', './games_page_(3).json', './games_page_(4).json'];
     const randomConfigFiles = Array.from({ length: 20 }, (_, i) => `./random_(${i + 1}).json`);
     async function loadRandomConfig(index) {
@@ -1074,10 +1079,6 @@
             });
         });
     }
-    const gameWorkspace = document.getElementById('gameWorkspace');
-    let windowCounter = 0, zCounter = 10;
-    const openWindows = new Map();
-    let autoArrangeEnabled = false;
     function updateAutoArrangeSwitch() {
         const button = document.getElementById('autoArrangeGames');
         if (!button)
