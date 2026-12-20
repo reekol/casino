@@ -236,6 +236,11 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		if _, ok := modes["demo"]; !ok {
 			timer := 5
 			modes["demo"] = gameIntegration{Handler:"handler_json", HandlerParam:".url", LaunchTimer:&timer, Method:"POST", Endpoint:discovered[game.Name].DemoURL, Headers:[]string{"Content-Type: application/json"}, Body:""}
+		} else {
+			// The provider's label is authoritative for the demo integration URL.
+			demo := modes["demo"]
+			demo.Endpoint = discovered[game.Name].DemoURL
+			modes["demo"] = demo
 		}
 		activeIntegrations[game.ID] = modes
 	}
