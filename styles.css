@@ -7740,3 +7740,12 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   }
   #games > #gameGrid { margin-top: 0; }
 }
+
+
+/* Keep the compact menu tab clear of the catalog heading divider. */
+@media (max-width: 700px) {
+  #games > #filters .mobile-tools-menu-button {
+    top: -5px;
+    transform: translateY(-5px);
+  }
+}
