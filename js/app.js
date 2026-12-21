@@ -1209,7 +1209,7 @@
         if (openFavoritesButton) {
             const favoriteCount = cards.filter(card => card.querySelector('.heart').classList.contains('saved')).length;
             openFavoritesButton.hidden = activeFilter !== 'favorites' || favoriteCount === 0;
-            openFavoritesButton.textContent = `▦ Open all favorites in Auto Arrange (${favoriteCount})`;
+            openFavoritesButton.textContent = '▦ Arrange Favorites';
         }
         currentPage = Math.min(currentPage, totalPages);
         const grid = document.getElementById('gameGrid');
