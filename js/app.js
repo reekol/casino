@@ -664,6 +664,22 @@
     const searchTrigger = document.getElementById('catalogSearchTrigger');
     const searchInput = document.getElementById('catalogSearchInput');
     let catalogSearchQuery = '';
+    let searchCatalogLoadPromise = null;
+    async function ensureCatalogLoadedForSearch() {
+        if (!searchCatalogLoadPromise) {
+            searchCatalogLoadPromise = (async () => {
+                // Keep normal browsing lazy-loaded. Fetch the remaining JSON pages only
+                // when the user actually searches, so results cover the complete catalog.
+                for (let page = 1; page <= gamePageFiles.length; page++) {
+                    await ensureGamePageLoaded(page);
+                }
+            })().catch(error => {
+                searchCatalogLoadPromise = null;
+                throw error;
+            });
+        }
+        return searchCatalogLoadPromise;
+    }
     searchTrigger?.addEventListener('click', () => {
         const opening = !searchWrap.classList.contains('search-active');
         searchWrap.classList.toggle('search-active', opening);
@@ -695,6 +711,18 @@
         randomMode = false;
         lastRenderedPage = null;
         renderPagination();
+
+        if (catalogSearchQuery) {
+            void ensureCatalogLoadedForSearch().then(() => {
+                // Use the latest query and selected tab after loading completes.
+                currentPage = 1;
+                lastRenderedPage = null;
+                renderPagination();
+            }).catch(error => {
+                console.error('Unable to load the full catalog for search:', error);
+                toast('Unable to search all games; please try again');
+            });
+        }
     });
     searchInput?.addEventListener('keydown', event => {
         if (event.key === 'Escape') searchTrigger.click();
