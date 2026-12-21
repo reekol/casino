@@ -707,7 +707,8 @@
                 return false;
             const tags = card.dataset.tags.split(' '), saved = card.querySelector('.heart').classList.contains('saved');
             const matchesCategory = activeFilter === 'all' || (activeFilter === 'favorites' ? saved : activeFilter === 'new' && tags.includes('new'));
-            const matchesSearch = !catalogSearchQuery || card.dataset.gameName.toLocaleLowerCase().includes(catalogSearchQuery);\n            return matchesCategory && matchesSearch;
+            const matchesSearch = !catalogSearchQuery || card.dataset.gameName.toLocaleLowerCase().includes(catalogSearchQuery);
+            return matchesCategory && matchesSearch;
         });
     }
     let lastRenderedPage = null;
