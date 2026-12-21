@@ -8994,3 +8994,10 @@ body.slim-view #gameGrid.games .game-config-meta {
 body.slim-view #gameGrid.games .game-config-meta b {
   font-size: 10px !important;
 }
+
+
+/* Final Slim View RTP alignment: match the title's left inset and sit slightly lower. */
+body.slim-view #gameGrid.games .game-config-meta {
+  margin: 0 10px 0 6px !important;
+  transform: translateY(3px);
+}
