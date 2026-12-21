@@ -8386,3 +8386,12 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Keep the search field visible while its closing fade finishes. */
+#filters .catalog-search-wrap .catalog-search-input {
+  transition: opacity .16s ease, visibility 0s linear .28s !important;
+}
+#filters .catalog-search-wrap.search-active .catalog-search-input {
+  transition: opacity .16s ease .06s, visibility 0s linear 0s !important;
+}
