@@ -720,7 +720,8 @@
         const grid = document.getElementById('gameGrid');
         // Unwrap any interrupted reel animation. Random mode preserves the exact 4x4 order from its JSON config;
         // numbered pages return to canonical catalog order.
-        grid.classList.remove('page-spinning');
+        grid.classList.remove('page-spinning', 'random-result-grid');
+        grid.style.removeProperty('--random-grid-columns');
         grid.querySelectorAll('.game-column').forEach(col => col.remove());
         const catalogOrder = cards.filter(card => card.dataset.catalogLoaded === 'true').sort((a, b) => Number(a.dataset.pageIndex) - Number(b.dataset.pageIndex) || Number(a.dataset.pageOrder) - Number(b.dataset.pageOrder));
         const randomOnly = cards.filter(card => card.dataset.catalogLoaded !== 'true');
@@ -759,7 +760,7 @@
         }
         // Use one animated reel per grid column; each reel holds four cards.
         visible.forEach((card, i) => {
-            const col = columns[i % 4];
+            const col = columns[i % columnCount];
             if (!col.isConnected)
                 grid.appendChild(col);
             col.appendChild(card);
@@ -811,7 +812,7 @@
             const result = await response.json();
             if (!result || !Array.isArray(result.games)) throw new Error('Random catalog response is invalid');
             randomGames = result.games;
-            if (randomGames.length !== 16) {
+            if (randomGames.length === 0) {
                 toast(randomGames.length
                     ? 'At least sixteen games are required in this category to shuffle'
                     : 'No games available in this category');
@@ -854,16 +855,20 @@
             }
         });
         randomCardIds = randomGames.map(game => byId.get(game.id)).filter(Boolean);
-        if (randomCardIds.length !== 16) {
-            toast('Random shuffle could not resolve all sixteen games');
+        if (randomCardIds.length !== randomGames.length || randomCardIds.length === 0) {
+            toast('Random shuffle could not resolve all selected games');
             return;
         }
         currentPage = 1;
         renderPagination();
         restoreGameGridOrder();
         const visible = randomCardIds;
+        const maxColumns = window.matchMedia('(max-width: 700px)').matches ? 2 : 4;
+        const columnCount = Math.min(maxColumns, Math.ceil(Math.sqrt(visible.length)));
+        grid.style.setProperty('--random-grid-columns', String(columnCount));
+        grid.classList.add('random-result-grid');
         const columns = [];
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < columnCount; i++) {
             const col = document.createElement('div');
             col.className = 'game-column';
             col.style.setProperty('--column-index', i);
