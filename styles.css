@@ -8108,3 +8108,25 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     padding: 9px;
   }
 }
+
+
+/* Normalize the idle search bezel and white disc to the toolbar switch indicator scale. */
+#filters .catalog-search-wrap:not(.search-active) {
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  flex-basis: 52px;
+  padding: 4px;
+  box-sizing: border-box;
+}
+#filters .catalog-search-wrap:not(.search-active) .catalog-search-trigger {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+}
+#filters .catalog-search-wrap:not(.search-active) .catalog-search-trigger svg {
+  width: 36px;
+  height: 36px;
+  padding: 9px;
+}
