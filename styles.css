@@ -7242,3 +7242,87 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     padding: 0 8px 0 4px;
   }
 }
+
+
+/* Slim View: poster | vertical actions | right-aligned details | full-height play rail. */
+.slim-view #gameGrid .game {
+  grid-template-columns: minmax(92px,30%) 52px minmax(0,1fr) 58px;
+  height: 104px;
+  min-height: 104px;
+}
+.slim-view #gameGrid .game-art {
+  grid-column: 1;
+  grid-row: 1;
+}
+.slim-view #gameGrid .game-actions-rail {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+}
+.slim-view #gameGrid .game-actions-rail .heart,
+.slim-view #gameGrid .game-actions-rail .compare-pin {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  font-size: 18px;
+}
+.slim-view #gameGrid .game-title {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  justify-self: stretch;
+  text-align: right;
+  padding: 9px 10px 0 6px;
+}
+.slim-view #gameGrid .game-meta {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  justify-self: stretch;
+  align-items: flex-end;
+  text-align: right;
+  padding: 0 10px 0 6px;
+  gap: 2px;
+  transform: translateY(-5px);
+}
+.slim-view #gameGrid .game-meta span {
+  text-align: right;
+}
+.slim-view #gameGrid .play {
+  grid-column: 4;
+  grid-row: 1;
+}
+@media (max-width:700px) {
+  .slim-view #gameGrid .game {
+    grid-template-columns: 104px 42px minmax(0,1fr) 48px;
+    height: 94px;
+    min-height: 94px;
+  }
+  .slim-view #gameGrid .game-actions-rail {
+    gap: 6px;
+  }
+  .slim-view #gameGrid .game-actions-rail .heart,
+  .slim-view #gameGrid .game-actions-rail .compare-pin {
+    width: 29px;
+    height: 29px;
+    min-width: 29px;
+    min-height: 29px;
+    font-size: 15px;
+  }
+  .slim-view #gameGrid .game-title {
+    padding: 7px 7px 0 4px;
+    font-size: 12px;
+  }
+  .slim-view #gameGrid .game-meta {
+    padding: 0 7px 0 4px;
+    transform: translateY(-3px);
+  }
+}
