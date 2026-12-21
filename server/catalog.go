@@ -16,6 +16,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -358,4 +359,69 @@ func catalogFingerprint(root string) (string, error) {
 		_, _ = h.Write(data)
 	}
 	return hex.EncodeToString(h.Sum(nil)), nil
+}
+
+
+type catalogPageResponse struct {
+	Games []catalogGame `json:"games"`
+	Total int `json:"total"`
+	Page int `json:"page"`
+	PageSize int `json:"page_size"`
+	TotalPages int `json:"total_pages"`
+}
+
+func (s *server) catalogPage(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		w.Header().Set("Allow", http.MethodGet)
+		writeError(w, http.StatusMethodNotAllowed, "use GET to browse the game catalog")
+		return
+	}
+	query := strings.TrimSpace(r.URL.Query().Get("q"))
+	if len(query) > 120 {
+		writeError(w, http.StatusBadRequest, "search query is too long")
+		return
+	}
+	page, err := strconv.Atoi(r.URL.Query().Get("page"))
+	if err != nil || page < 1 { page = 1 }
+	pageSize, err := strconv.Atoi(r.URL.Query().Get("page_size"))
+	if err != nil || pageSize < 1 { pageSize = 9 }
+	if pageSize > 36 { pageSize = 36 }
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	var all []catalogGame
+	for i := 1; ; i++ {
+		path := filepath.Join(s.root, fmt.Sprintf("games_page_(%d).json", i))
+		data, readErr := os.ReadFile(path)
+		if os.IsNotExist(readErr) { break }
+		if readErr != nil {
+			writeError(w, http.StatusInternalServerError, "could not read game catalog")
+			return
+		}
+		var games []catalogGame
+		if json.Unmarshal(data, &games) != nil {
+			writeError(w, http.StatusInternalServerError, "game catalog data is invalid")
+			return
+		}
+		all = append(all, games...)
+	}
+	needle := strings.ToLower(query)
+	filtered := make([]catalogGame, 0, len(all))
+	for _, game := range all {
+		if needle == "" || strings.Contains(strings.ToLower(game.Name), needle) {
+			filtered = append(filtered, game)
+		}
+	}
+	total := len(filtered)
+	totalPages := (total + pageSize - 1) / pageSize
+	if totalPages < 1 { totalPages = 1 }
+	if page > totalPages { page = totalPages }
+	start := (page - 1) * pageSize
+	end := start + pageSize
+	if start > total { start = total }
+	if end > total { end = total }
+	result := catalogPageResponse{Games: filtered[start:end], Total: total, Page: page, PageSize: pageSize, TotalPages: totalPages}
+	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	_ = json.NewEncoder(w).Encode(result)
 }
