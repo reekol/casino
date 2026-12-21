@@ -8330,3 +8330,11 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     width: min(325px,calc(100vw - 110px));
   }
 }
+
+
+/* Higher-specificity override for the expanded search pill (its base rule is scoped to game-menu-controls). */
+#filters .game-menu-controls.search-active .catalog-search-wrap::before {
+  border-color: #00e6a0 !important;
+  background: linear-gradient(110deg,#00bd82,#00e5a0) !important;
+  box-shadow: inset 0 1px 2px #ffffff55,0 0 12px #00e5a033 !important;
+}
