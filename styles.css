@@ -7464,3 +7464,15 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     display: contents;
   }
 }
+
+
+/* Navigation wrapper uses the existing mobile-menu-navigation class. */
+#filters .mobile-menu-navigation {
+  margin-right: auto;
+  flex: 0 1 auto;
+}
+@media (max-width:700px) {
+  #filters .mobile-menu-navigation {
+    margin-right: 0;
+  }
+}
