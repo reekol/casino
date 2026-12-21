@@ -663,9 +663,11 @@
     const searchTrigger = document.getElementById('catalogSearchTrigger');
     const searchInput = document.getElementById('catalogSearchInput');
     const menuControls = document.querySelector('#filters .game-menu-controls');
+    const searchWrap = document.getElementById('catalogSearchWrap');
     let catalogSearchQuery = '';
     searchTrigger?.addEventListener('click', async () => {
-        const opening = !menuControls?.classList.contains('search-active');
+        const opening = !searchWrap?.classList.contains('search-active');
+        searchWrap?.classList.toggle('search-active', opening);
         menuControls?.classList.toggle('search-active', opening);
         if (!searchInput || !searchTrigger) return;
         searchInput.hidden = !opening;
