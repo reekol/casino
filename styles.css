@@ -8309,6 +8309,9 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 #filters .catalog-search-wrap.search-active::before {
   width: min(325px,calc(100vw - 130px));
   opacity: 1;
+  border-color: #00e6a0;
+  background: linear-gradient(110deg,#00bd82,#00e5a0);
+  box-shadow: inset 0 1px 2px #ffffff55,0 0 12px #00e5a033;
 }
 #filters .catalog-search-wrap .catalog-search-input {
   opacity: 0;
