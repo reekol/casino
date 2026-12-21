@@ -8279,3 +8279,44 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     width: min(271px,calc(100vw - 164px)) !important;
   }
 }
+
+
+/* Animate the search pill itself from the circular launcher to its expanded width. */
+#filters .catalog-search-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 42px;
+  box-sizing: border-box;
+  border: 2px solid #596078;
+  border-radius: 999px;
+  background: #596078;
+  box-shadow: inset 0 1px 3px #0003,0 1px 2px #ffffff12;
+  opacity: 0;
+  transition: width .28s cubic-bezier(.2,.75,.25,1),opacity .16s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+#filters .catalog-search-wrap.search-active::before {
+  width: min(325px,calc(100vw - 130px));
+  opacity: 1;
+}
+#filters .catalog-search-wrap .catalog-search-input {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .16s ease .08s;
+}
+#filters .catalog-search-wrap.search-active .catalog-search-input {
+  opacity: 1;
+  visibility: visible;
+}
+#filters .catalog-search-wrap.search-active .catalog-search-trigger svg {
+  transition: transform .18s ease;
+}
+@media(max-width:700px) {
+  #filters .catalog-search-wrap.search-active::before {
+    width: min(325px,calc(100vw - 110px));
+  }
+}
