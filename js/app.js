@@ -633,8 +633,9 @@
     let catalogSearchQuery = '';
     let catalogRequestSequence = 0;
     searchTrigger?.addEventListener('click', () => {
-        const mobileSearch = window.matchMedia('(max-width: 700px)').matches;
+        const mobileSearch = mobileSearchMedia.matches;
         const opening = mobileSearch || !searchWrap.classList.contains('search-active');
+        searchWrap.dataset.desktopExpanded = String(opening && !mobileSearch);
         searchWrap.classList.toggle('search-active', opening);
         searchInput.hidden = false;
         document.querySelector('#filters .game-menu-controls')?.classList.toggle('search-active', opening);
@@ -665,15 +666,23 @@
             }
         }
     });
-    // On mobile, keep search expanded permanently; the desktop launcher remains collapsible.
-    if (window.matchMedia('(max-width: 700px)').matches) {
-        searchWrap?.classList.add('search-active');
-        document.querySelector('#filters .game-menu-controls')?.classList.add('search-active');
+    // Keep mobile search expanded, including when the viewport changes after startup.
+    const mobileSearchMedia = window.matchMedia('(max-width: 700px)');
+    function syncMobileSearchState() {
+        const mobile = mobileSearchMedia.matches;
+        searchWrap?.classList.toggle('search-active', mobile || searchWrap.dataset.desktopExpanded === 'true');
+        document.querySelector('#filters .game-menu-controls')?.classList.toggle('search-active', mobile || searchWrap?.dataset.desktopExpanded === 'true');
         if (searchInput) searchInput.hidden = false;
-        searchTrigger?.setAttribute('aria-label', 'Search games');
-        if (searchTrigger) searchTrigger.title = 'Search games';
-        if (searchTrigger) searchTrigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>';
+        if (searchTrigger) {
+            searchTrigger.setAttribute('aria-label', mobile ? 'Search games' : (searchWrap?.classList.contains('search-active') ? 'Close game search' : 'Search games'));
+            searchTrigger.title = mobile ? 'Search games' : (searchWrap?.classList.contains('search-active') ? 'Close search' : 'Search games');
+            searchTrigger.innerHTML = !mobile && searchWrap?.dataset.desktopExpanded === 'true'
+                ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>'
+                : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>';
+        }
     }
+    syncMobileSearchState();
+    mobileSearchMedia.addEventListener?.('change', syncMobileSearchState);
     searchInput?.addEventListener('input', () => {
         catalogSearchQuery = searchInput.value.trim();
         catalogServerQuery = catalogSearchQuery;
