@@ -8595,3 +8595,31 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   right: auto !important;
   transform: none !important;
 }
+
+
+/* Restore the sliding indicator animation with width-independent endpoints. */
+#filters .paging-toggle .paging-toggle-state,
+#filters .paging-toggle .slim-view-toggle-state {
+  left: 3px !important;
+  right: auto !important;
+  transform: none !important;
+  transition:
+    left .28s cubic-bezier(.22,.75,.25,1),
+    background-color .24s ease,
+    color .24s ease,
+    box-shadow .24s ease !important;
+}
+#filters .paging-toggle.is-enabled .paging-toggle-state,
+#filters .paging-toggle.is-enabled .slim-view-toggle-state {
+  left: calc(100% - 37px) !important;
+}
+#filters .paging-toggle:not(.is-enabled) .paging-toggle-state,
+#filters .paging-toggle:not(.is-enabled) .slim-view-toggle-state {
+  left: 3px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #filters .paging-toggle .paging-toggle-state,
+  #filters .paging-toggle .slim-view-toggle-state {
+    transition-duration: .01ms !important;
+  }
+}
