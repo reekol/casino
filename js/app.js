@@ -1121,10 +1121,10 @@
             return;
 
         const filtered = visibleFilteredCards();
-        const totalPages = pagingEnabled ? (activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(filtered.length / pageSize))) : 1;
+        const totalPages = catalogSearchQuery ? 1 : (pagingEnabled ? (activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(filtered.length / pageSize))) : 1);
         numbers.replaceChildren();
         const navigation = document.querySelector('.workspace-page-navigation');
-        if (navigation) navigation.hidden = !pagingEnabled;
+        if (navigation) navigation.hidden = !pagingEnabled || Boolean(catalogSearchQuery);
         if (!pagingEnabled) { previous.disabled = true; next.disabled = true; random.classList.toggle('active', randomMode); return; }
         for (let page = 1; page <= totalPages; page++) {
             const button = document.createElement('button');
@@ -1162,7 +1162,7 @@
         const grid = document.getElementById('gameGrid');
         const shouldSpin = lastRenderedPage !== null && lastRenderedPage !== currentPage;
         cards.forEach(card => card.style.display = 'none');
-        const shown = randomMode ? randomCardIds.filter(card => filtered.includes(card)) : (!pagingEnabled ? filtered : (activeFilter === 'all' ? filtered.filter(card => Number(card.dataset.pageIndex) === currentPage - 1) : filtered.filter((card, i) => i >= (currentPage - 1) * pageSize && i < currentPage * pageSize)));
+        const shown = randomMode ? randomCardIds.filter(card => filtered.includes(card)) : (catalogSearchQuery || !pagingEnabled ? filtered : (activeFilter === 'all' ? filtered.filter(card => Number(card.dataset.pageIndex) === currentPage - 1) : filtered.filter((card, i) => i >= (currentPage - 1) * pageSize && i < currentPage * pageSize)));
         shown.forEach(card => card.style.display = '');
         updateWorkspaceSidebar(shown);
         if (shouldSpin) {
