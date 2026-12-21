@@ -7102,3 +7102,9 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   align-self: stretch;
   justify-self: stretch;
 }
+
+
+/* Slim View play rail sits flush against the card edges. */
+.slim-view #gameGrid .game > .play {
+  margin: 0 !important;
+}
