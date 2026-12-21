@@ -7476,3 +7476,85 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     margin-right: 0;
   }
 }
+
+
+/* Mobile navigation becomes a labeled trigger and a right-side slide-out drawer. */
+@media (max-width:700px) {
+  #filters .mobile-tools-menu-button {
+    order: 20;
+    display: inline-flex;
+    width: auto;
+    min-width: 76px;
+    flex: 0 0 auto;
+    gap: 7px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .mobile-menu-button-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .03em;
+  }
+  #filters #mobileGameMenuTools {
+    position: fixed;
+    z-index: 1002;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(320px,86vw);
+    max-height: 100dvh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin: 0;
+    padding: max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));
+    border: 0;
+    border-left: 1px solid var(--theme-line,#ffffff35);
+    border-radius: 18px 0 0 18px;
+    background: color-mix(in srgb,var(--theme-panel,#171321) 97%,#080515);
+    box-shadow: -18px 0 48px #0009, inset 1px 0 #ffffff0a;
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform .26s ease,visibility .26s ease;
+  }
+  #filters.mobile-tools-open #mobileGameMenuTools {
+    transform: translateX(0);
+    visibility: visible;
+  }
+  #mobileGameMenuTools .mobile-menu-navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    width: 100%;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--theme-line,#ffffff24);
+  }
+  #mobileGameMenuTools .mobile-menu-navigation .filter,
+  #mobileGameMenuTools .mobile-menu-navigation .favorites-open-all {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 11px 14px;
+  }
+  #mobileGameMenuTools .paging-toggle,
+  #mobileGameMenuTools .language-picker-wrap,
+  #mobileGameMenuTools .theme-picker-wrap {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #mobileGameMenuTools .paging-toggle {
+    justify-content: flex-start;
+  }
+  #mobileGameMenuTools .language-picker-trigger,
+  #mobileGameMenuTools .theme-picker-trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
