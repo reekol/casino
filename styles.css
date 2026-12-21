@@ -7961,3 +7961,14 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     overflow: hidden;
   }
 }
+
+
+/* Vertically center the fixed mobile catalog title text in its bar. */
+@media (max-width:700px) {
+  #games > .selected-game-tab-title {
+    align-items: center !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 1.2;
+  }
+}
