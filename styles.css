@@ -7515,7 +7515,7 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     padding: max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));
     border: 0;
     border-left: 1px solid var(--theme-line,#ffffff35);
-    border-radius: 18px 0 0 18px;
+    border-radius: 0;
     background: color-mix(in srgb,var(--theme-panel,#171321) 97%,#080515);
     box-shadow: -18px 0 48px #0009, inset 1px 0 #ffffff0a;
     transform: translateX(105%);
