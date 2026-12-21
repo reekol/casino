@@ -7972,3 +7972,12 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     line-height: 1.2;
   }
 }
+
+/* Compact inline catalog search, replacing the view controls while active. */
+#filters .catalog-search-trigger{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;border:1px solid var(--theme-line,#ffffff35);border-radius:9px;color:var(--theme-text,#fff);background:var(--theme-panel,#142d32);cursor:pointer}
+#filters .catalog-search-trigger svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#filters .catalog-search-input{width:min(230px,38vw);min-width:120px;height:36px;box-sizing:border-box;padding:0 11px;border:1px solid var(--theme-line,#ffffff45);border-radius:9px;outline:none;color:var(--theme-text,#fff);background:var(--theme-panel,#142d32)}
+#filters .catalog-search-input:focus{border-color:var(--theme-accent,#58cfc2);box-shadow:0 0 0 2px #58cfc233}
+#filters .game-menu-controls.search-active .paging-toggle{display:none}
+#filters .catalog-search-input[hidden]{display:none!important}
+@media(max-width:700px){#filters .catalog-search-input{width:min(190px,42vw);min-width:105px}}
