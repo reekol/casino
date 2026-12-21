@@ -7614,7 +7614,7 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 /* Keep the bookshelf tab high and dock it to the drawer's outer edge when open. */
 @media (max-width:700px) {
   #filters .mobile-tools-menu-button {
-    top: 104px;
+    top: 15px;
     right: 0;
     transition: right .26s ease, color .18s ease, box-shadow .18s ease;
   }
