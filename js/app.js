@@ -605,6 +605,28 @@
     }
     pagingToggle?.addEventListener('click', () => { void setPagingEnabled(!pagingEnabled); });
 
+    // When paging was disabled in the previous session, load every catalog page
+    // during startup so the saved preference affects the actual game grid as well
+    // as the toggle's displayed state.
+    if (!pagingEnabled) {
+        void (async () => {
+            try {
+                for (let page = 1; page <= gamePageFiles.length; page++) {
+                    await ensureGamePageLoaded(page);
+                }
+                restoreGameGridOrder();
+                renderPagination();
+            } catch (error) {
+                console.error('Unable to restore unpaged catalog view:', error);
+                pagingEnabled = true;
+                try { localStorage.setItem(PAGING_STORAGE_KEY, 'true'); } catch (_error) {}
+                updatePagingToggle();
+                renderPagination();
+                toast('Unable to load all games; paging has been turned back on');
+            }
+        })();
+    }
+
     const slimViewToggle = document.getElementById('slimViewToggle');
     let slimViewEnabled = false;
     try { slimViewEnabled = localStorage.getItem('royalReelsSlimView') === 'true'; } catch (_error) {}
