@@ -7147,3 +7147,14 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     min-height: 106px;
   }
 }
+
+
+/* Slim View: bring the rating/category block closer to the game title. */
+.slim-view #gameGrid .game-meta {
+  transform: translateY(-14px);
+}
+@media (max-width:700px) {
+  .slim-view #gameGrid .game-meta {
+    transform: translateY(-10px);
+  }
+}
