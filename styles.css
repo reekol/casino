@@ -8761,3 +8761,8 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
+
+/* Random results use a compact grid sized to the number of returned games. */
+#gameGrid.games.random-result-grid {
+  grid-template-columns: repeat(var(--random-grid-columns, 4), minmax(0, 1fr)) !important;
+}
