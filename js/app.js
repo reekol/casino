@@ -70,7 +70,9 @@
         }
         return config;
     }
-    async function loadGamePage(index, pageSize = 9) {
+    const CATALOG_PAGE_SIZE = 9;
+    const CATALOG_UNPAGED_SIZE = 500;
+    async function loadGamePage(index, pageSize = CATALOG_PAGE_SIZE) {
         const file = gamePageFiles[index];
         if (!file)
             throw new Error(`Unknown game page ${index + 1}`);
@@ -324,7 +326,7 @@
     window.addEventListener('resize', scheduleColorMatchCheck);
     let activeFilter = 'all';
     let cards = [...document.querySelectorAll('.game')];
-    async function ensureGamePageLoaded(pageNumber, requestGuard = null, pageSize = 9) {
+    async function ensureGamePageLoaded(pageNumber, requestGuard = null, pageSize = CATALOG_PAGE_SIZE) {
         const index = pageNumber - 1;
         if (index < 0 || (pagingEnabled && index >= catalogServerTotalPages)) return;
         const page = await loadGamePage(index, pageSize);
@@ -348,7 +350,7 @@
         try {
             const targetPage = pagingEnabled ? currentPage : 1;
             const requestId = ++catalogRequestSequence;
-            await ensureGamePageLoaded(targetPage, requestId, pagingEnabled ? 9 : 500);
+            await ensureGamePageLoaded(targetPage, requestId, pagingEnabled ? CATALOG_PAGE_SIZE : CATALOG_UNPAGED_SIZE);
             if (requestId !== catalogRequestSequence) return;
             currentPage = Math.min(targetPage, catalogServerTotalPages);
             renderPagination();
@@ -555,7 +557,7 @@
         if (pagingEnabled === enabled) return;
         if (!enabled) {
             try {
-                await ensureGamePageLoaded(1, null, 500);
+                await ensureGamePageLoaded(1, null, CATALOG_UNPAGED_SIZE);
             } catch (error) {
                 console.error('Unable to load all catalog pages:', error);
                 toast('Unable to load all games; paging remains enabled');
