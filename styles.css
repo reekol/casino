@@ -7076,3 +7076,20 @@ body[data-theme="default"] {
   outline: 2px solid #ff5d9d;
   outline-offset: 3px;
 }
+
+
+/* Theme-aware shared colors for both card action buttons.
+   Keep the selectors equally specific so neither control is overridden alone. */
+body[data-theme] .game-actions-rail .heart,
+body[data-theme] .game-actions-rail .compare-pin {
+  color: var(--theme-text);
+  background: color-mix(in srgb,var(--theme-page) 72%,transparent);
+  border-color: var(--theme-line);
+}
+body[data-theme] .game-actions-rail .heart.saved,
+body[data-theme] .game-actions-rail .compare-pin.selected {
+  color: #ff5d9d;
+  background: #40182d;
+  border-color: #ff5d9d66;
+  box-shadow: 0 0 0 2px #ff5d9d44,0 0 14px #ff5d9d55;
+}
