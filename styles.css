@@ -7782,3 +7782,12 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     top: 15px !important;
   }
 }
+
+
+/* Keep the vertical tab aligned with the catalog title in both drawer states. */
+@media (max-width:700px) {
+  #games #filters:not(.mobile-tools-open) .mobile-tools-menu-button,
+  #games #filters.mobile-tools-open .mobile-tools-menu-button {
+    top: 0 !important;
+  }
+}
