@@ -668,7 +668,6 @@
         const opening = !searchWrap.classList.contains('search-active');
         searchWrap.classList.toggle('search-active', opening);
         document.querySelector('#filters .game-menu-controls')?.classList.toggle('search-active', opening);
-        searchInput.hidden = !opening;
         searchTrigger.setAttribute('aria-label', opening ? 'Close game search' : 'Search games');
         searchTrigger.title = opening ? 'Close search' : 'Search games';
         searchTrigger.innerHTML = opening
