@@ -89,7 +89,7 @@
             toast('Favorites could not be saved in this browser');
         }
     }
-    const CATALOG_PAGE_SIZE = 9;
+    const CATALOG_PAGE_SIZE = 16;
     const CATALOG_UNPAGED_SIZE = 500;
     async function loadGamePage(index, pageSize = CATALOG_PAGE_SIZE) {
         const file = gamePageFiles[index];
@@ -797,7 +797,7 @@
         try {
             const params = new URLSearchParams({
                 page: '1',
-                page_size: '9',
+                page_size: '16',
                 q: catalogServerQuery,
                 filter: catalogServerFilter,
                 favorite_names: JSON.stringify([...favoriteGames]),
