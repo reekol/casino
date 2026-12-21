@@ -1120,7 +1120,6 @@
             focusWindow(win);
         });
         win.addEventListener('pointerdown', () => focusWindow(win));
-        makeDraggable(win, win.querySelector('.window-bar'));
         gameWorkspace.appendChild(win);
         openWindows.set(key, win);
         gameWorkspace.classList.add('open');
@@ -1367,129 +1366,13 @@
             return;
         }
         windowCounter++;
-        const art = card.querySelector('.game-art'), symbol = card.querySelector('.game-symbol').textContent, genre = card.querySelector('.game-meta span').textContent;
         const win = document.createElement('section');
-        win.className = 'game-modal focused';
+        win.className = 'game-modal focused launching-game';
         win.setAttribute('role', 'dialog');
         win.setAttribute('aria-modal', 'false');
         win.setAttribute('aria-label', title);
-        const isMobile = innerWidth <= 700, offset = (windowCounter - 1) % 7;
         win.style.zIndex = ++zCounter;
-        if (!isMobile) {
-            win.style.left = Math.max(264, Math.min(innerWidth - 540, 280 + offset * 34)) + 'px';
-            win.style.top = Math.max(12, Math.min(innerHeight - 420, 80 + offset * 28)) + 'px';
-        }
-        const c1 = getComputedStyle(art).getPropertyValue('--c1'), c2 = getComputedStyle(art).getPropertyValue('--c2'), glow = getComputedStyle(art).getPropertyValue('--glow');
-        win.innerHTML = `<div class="window-bar"><span>♛ ROYAL REELS <span class="window-count">· GAME ${windowCounter}</span></span><div class="window-controls"><button class="window-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><button class="window-collapse" type="button" aria-label="Collapse window" title="Collapse window" aria-expanded="true">−</button><button class="window-close" aria-label="Close game" title="Close game">×</button></div></div><div class="game-launch-frame" aria-label="Launched game"></div><div class="modal-hero"><img class="modal-thumbnail" alt=""><div class="modal-game-actions"><button class="compare-pin modal-compare-toggle" type="button" aria-label="Add to comparison" title="Add to comparison" aria-pressed="false">📌</button><button class="heart modal-favorite-toggle" type="button" aria-label="Add to favorites" title="Add to favorites" aria-pressed="false">♡</button></div></div><div class="modal-copy"><h2></h2><div class="modal-details"><span class="modal-chip genre"></span><span class="modal-chip">Demo mode</span><span class="modal-chip">No real-money play</span></div><div class="modal-actions"><button class="btn btn-gold integration-state-launch" type="button">▶ Play Demo</button></div><div class="demo-stage"><strong>Demo spin</strong><div class="demo-reels"><div class="demo-reel">🍒</div><div class="demo-reel">7️⃣</div><div class="demo-reel">💎</div></div><div class="demo-note">Illustrative animation only — no wagers, payouts, or real credits.</div><button class="btn btn-gold spin-demo" style="margin-top:13px">Spin demo</button></div></div>`;
-        win.querySelector('.modal-hero').style.setProperty('--c1', c1);
-        win.querySelector('.modal-hero').style.setProperty('--c2', c2);
-        win.querySelector('.modal-hero').style.setProperty('--glow', glow);
-        const modalThumbnail = win.querySelector('.modal-thumbnail'), cardThumbnail = card.querySelector('.game-symbol');
-        if (cardThumbnail) {
-            modalThumbnail.src = cardThumbnail.currentSrc || cardThumbnail.src;
-            modalThumbnail.alt = cardThumbnail.alt || `${title} thumbnail`;
-            const fallbackHandler = cardThumbnail.getAttribute('onerror');
-            if (fallbackHandler)
-                modalThumbnail.setAttribute('onerror', fallbackHandler);
-        }
-        else {
-            modalThumbnail.remove();
-        }
-        win.querySelector('h2').textContent = title;
-        win.querySelector('.genre').textContent = genre;
-        const heart = card.querySelector('.heart');
-        const fav = win.querySelector('.modal-favorite-toggle');
-        const compare = win.querySelector('.modal-compare-toggle');
-        compare.dataset.gameName = card.dataset.gameName;
-
-        function updateFav() {
-            const saved = heart.classList.contains('saved');
-            fav.classList.toggle('saved', saved);
-            fav.textContent = saved ? '♥' : '♡';
-            fav.setAttribute('aria-pressed', String(saved));
-            fav.setAttribute('aria-label', saved ? 'Remove from favorites' : 'Add to favorites');
-            fav.title = saved ? 'Remove from favorites' : 'Add to favorites';
-        }
-        function updateCompare() {
-            const selected = comparisonSelection.has(card.dataset.gameName);
-            compare.classList.toggle('selected', selected);
-            compare.setAttribute('aria-pressed', String(selected));
-            compare.setAttribute('aria-label', selected ? 'Remove from comparison' : 'Add to comparison');
-            compare.title = selected ? 'Remove from comparison' : 'Add to comparison';
-        }
-        updateFav();
-        updateCompare();
-
-        fav.addEventListener('click', e => {
-            e.preventDefault();
-            e.stopPropagation();
-            // Keep the modal and the original game card in sync. The card remains
-            // the existing source of favorite state used by filters and comparison.
-            const saved = heart.classList.toggle('saved');
-            heart.textContent = saved ? '♥' : '♡';
-            heart.setAttribute('aria-label', saved ? 'Remove from favorites' : 'Add to favorites');
-            heart.setAttribute('aria-pressed', String(saved));
-            updateFav();
-            toast(saved ? 'Added to favorites' : 'Removed from favorites');
-            renderComparison();
-            // Only rebuild the filtered view when the Favorites filter is active.
-            // Re-rendering pagination here also rebuilds the modal sidebar and causes a visible blink.
-            if (activeFilter === 'favorites')
-                applyFilter('favorites');
-        });
-        compare.addEventListener('click', e => {
-            e.preventDefault();
-            e.stopPropagation();
-            const wasSelected = comparisonSelection.has(card.dataset.gameName);
-            const atLimit = !wasSelected && comparisonSelection.size >= 4;
-            if (atLimit) {
-                showCompareLimitDialog(win);
-                return;
-            }
-            toggleComparison(card.dataset.gameName);
-            if (wasSelected !== comparisonSelection.has(card.dataset.gameName))
-                updateCompare();
-            showModalCompareCount(win);
-        });
-        const collapseButton = win.querySelector('.window-collapse');
-        if (collapseButton) {
-            collapseButton.addEventListener('click', () => {
-                const collapsed = win.classList.toggle('modal-collapsed');
-                collapseButton.textContent = collapsed ? '+' : '−';
-                collapseButton.setAttribute('aria-expanded', String(!collapsed));
-                collapseButton.setAttribute('aria-label', collapsed ? 'Expand window' : 'Collapse window');
-                collapseButton.title = collapsed ? 'Expand window' : 'Collapse window';
-            });
-        }
-        win.querySelector('.window-close').addEventListener('click', () => closeWindow(title));
-        const fullscreenButton = win.querySelector('.window-fullscreen');
-        fullscreenButton.addEventListener('click', () => {
-            const entering = !win.classList.contains('modal-fullscreen');
-            if (entering) {
-                expandWindowIfCollapsed(win);
-                collapseOtherWindows(win);
-                win._preFullscreen = { left: win.style.left, top: win.style.top, width: win.style.width, height: win.style.height, maxHeight: win.style.maxHeight };
-                const toolbar = document.getElementById('workspaceToolbar');
-                const toolbarBottom = toolbar ? toolbar.getBoundingClientRect().bottom : 56;
-                const fullscreenTop = Math.max(72, Math.ceil(toolbarBottom + 12));
-                win.style.setProperty('--fullscreen-top', fullscreenTop + 'px');
-                win.classList.add('modal-fullscreen');
-                fullscreenButton.textContent = '⛶';
-                fullscreenButton.setAttribute('aria-label', 'Exit fullscreen');
-                fullscreenButton.title = 'Exit fullscreen';
-            }
-            else {
-                restoreOtherWindowStates(win);
-                win.classList.remove('modal-fullscreen');
-                win.style.removeProperty('--fullscreen-top');
-                const prev = win._preFullscreen || {};
-                for (const key of ['left', 'top', 'width', 'height', 'maxHeight'])
-                    win.style[key] = prev[key] || '';
-                fullscreenButton.setAttribute('aria-label', 'Enter fullscreen');
-                fullscreenButton.title = 'Enter fullscreen';
-            }
-            focusWindow(win);
-        });
+        win.innerHTML = '<div class="game-launch-frame" aria-label="Game loader"></div>';
         function launchDemo() {
             const launchUrl = card.dataset.launchUrl;
             const frameHost = win.querySelector('.game-launch-frame');
@@ -1535,17 +1418,8 @@
             countdownFrame.src = launchUrl;
             frameHost.replaceChildren(countdownFrame); fitLaunchFrames();
             win.classList.add('launching-game'); win.classList.remove('demo-expanded', 'demo-compact');
-            win.querySelector('.demo-stage').classList.remove('visible');
             if (autoArrangeEnabled) requestAnimationFrame(autoArrangeWindows);
         }
-        win.querySelector('.integration-state-launch').addEventListener('click', launchDemo);
-        win.querySelector('.spin-demo').addEventListener('click', () => {
-            const reels = [...win.querySelectorAll('.demo-reel')], button = win.querySelector('.spin-demo'), symbols = ['🍒', '7️⃣', '💎', '🍀', '👑', '🔔', '⭐', '🍋'];
-            button.disabled = true;
-            button.textContent = 'Spinning…';
-            reels.forEach((reel, i) => { reel.animate([{ transform: 'translateY(-8px)', filter: 'blur(2px)' }, { transform: 'translateY(0)', filter: 'blur(0)' }], { duration: 360, iterations: 2 }); setTimeout(() => reel.textContent = symbols[Math.floor(Math.random() * symbols.length)], 250 + i * 180); });
-            setTimeout(() => { button.disabled = false; button.textContent = 'Spin demo';  toast('Demo spin complete — for entertainment only.'); }, 850);
-        });
         win.addEventListener('pointerdown', () => focusWindow(win));
         makeDraggable(win, win.querySelector('.window-bar'));
         gameWorkspace.appendChild(win);
