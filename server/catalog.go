@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"math/big"
 	"net"
 	"net/http"
 	"net/url"
@@ -435,6 +436,22 @@ func (s *server) catalogPage(w http.ResponseWriter, r *http.Request) {
 		filtered = append(filtered, game)
 	}
 	total := len(filtered)
+	shuffle := r.URL.Query().Get("shuffle") == "1"
+	if shuffle {
+		// Cryptographically sourced Fisher-Yates shuffle; the category/search
+			// filters above are applied before selecting the random nine.
+		for i := len(filtered) - 1; i > 0; i-- {
+			j, randomErr := rand.Int(rand.Reader, big.NewInt(int64(i+1)))
+			if randomErr != nil {
+				writeError(w, http.StatusInternalServerError, "could not shuffle game catalog")
+				return
+			}
+			swapIndex := int(j.Int64())
+			filtered[i], filtered[swapIndex] = filtered[swapIndex], filtered[i]
+		}
+		pageSize = 9
+		page = 1
+	}
 	totalPages := (total + pageSize - 1) / pageSize
 	if totalPages < 1 { totalPages = 1 }
 	if page > totalPages { page = totalPages }
