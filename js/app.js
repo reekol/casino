@@ -618,7 +618,8 @@
     let catalogSearchQuery = '';
     let catalogRequestSequence = 0;
     searchTrigger?.addEventListener('click', () => {
-        const opening = !searchWrap.classList.contains('search-active');
+        const mobileSearch = window.matchMedia('(max-width: 700px)').matches;
+        const opening = mobileSearch || !searchWrap.classList.contains('search-active');
         searchWrap.classList.toggle('search-active', opening);
         searchInput.hidden = false;
         document.querySelector('#filters .game-menu-controls')?.classList.toggle('search-active', opening);
@@ -649,6 +650,15 @@
             }
         }
     });
+    // On mobile, keep search expanded permanently; the desktop launcher remains collapsible.
+    if (window.matchMedia('(max-width: 700px)').matches) {
+        searchWrap?.classList.add('search-active');
+        document.querySelector('#filters .game-menu-controls')?.classList.add('search-active');
+        if (searchInput) searchInput.hidden = false;
+        searchTrigger?.setAttribute('aria-label', 'Search games');
+        if (searchTrigger) searchTrigger.title = 'Search games';
+        if (searchTrigger) searchTrigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>';
+    }
     searchInput?.addEventListener('input', () => {
         catalogSearchQuery = searchInput.value.trim();
         catalogServerQuery = catalogSearchQuery;
