@@ -3,7 +3,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title data-i18n="royal_reels_casino_lobby"></title>
-<link href="./styles.css?v=mobile-bookshelf-tab-1" rel="stylesheet"/>
+<link href="./styles.css?v=mobile-tab-icon-heading-1" rel="stylesheet"/>
 </head>
 <body>
 <script>(()=>{try{const t=localStorage.getItem("royalReelsTheme");if(["dark","light","neon","clear","granite","sunset","waterfall"].includes(t)){document.body.dataset.theme=t;document.documentElement.style.colorScheme=t==="light"?"light":"dark";}}catch(_e){}})();</script>
@@ -15,7 +15,7 @@
 
 
 <div class="filters" id="filters">
-<button aria-expanded="false" aria-controls="mobileGameMenuTools" aria-label="Open menu" class="mobile-tools-menu-button" id="mobileToolsMenuButton" type="button"><span class="mobile-menu-button-label">Menu</span></button><div class="game-menu-tools actions" id="mobileGameMenuTools"><div class="mobile-menu-navigation">
+<button aria-expanded="false" aria-controls="mobileGameMenuTools" aria-label="Open menu" class="mobile-tools-menu-button" id="mobileToolsMenuButton" type="button"><svg class="mobile-menu-button-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button><div class="game-menu-tools actions" id="mobileGameMenuTools"><div class="mobile-menu-navigation">
 <button class="filter active" data-filter="all" data-i18n="all_games"></button>
 <button class="filter" data-filter="popular" data-i18n="popular"></button>
 <button class="filter" data-filter="new" data-i18n="new_arrivals"></button>
@@ -49,6 +49,7 @@
 </div>
 </div></div>
 </div>
+<div class="selected-game-tab-title" id="selectedGameTabTitle" aria-live="polite">All Games</div>
 <div class="games" id="gameGrid">
 </div>
 <div class="pagination" data-i18n-aria-label="game_pages_attr1" id="pagination">
