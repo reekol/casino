@@ -7823,3 +7823,13 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     transition: transform .26s ease, visibility .26s ease;
   }
 }
+
+
+/* Double the width of the attached vertical menu tab. */
+@media (max-width:700px) {
+  #games #filters .mobile-tools-menu-button {
+    width: 50px;
+    min-width: 50px;
+    flex-basis: 50px;
+  }
+}
