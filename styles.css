@@ -7158,3 +7158,87 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     transform: translateY(-10px);
   }
 }
+
+
+/* Slim View: poster, vertical actions, right-aligned details, and flush Play rail. */
+.slim-view #gameGrid .game {
+  grid-template-columns: minmax(92px,31%) 52px minmax(0,1fr) 58px !important;
+  grid-template-rows: minmax(0,1fr);
+  height: 110px;
+  min-height: 110px;
+}
+.slim-view #gameGrid .game-art {
+  grid-column: 1;
+  grid-row: 1;
+  height: 100%;
+}
+.slim-view #gameGrid .game-actions-rail {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+}
+.slim-view #gameGrid .game-actions-rail .heart,
+.slim-view #gameGrid .game-actions-rail .compare-pin {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+}
+.slim-view #gameGrid .game-title {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  justify-self: stretch;
+  text-align: right;
+  padding: 10px 12px 0 6px;
+}
+.slim-view #gameGrid .game-meta {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  justify-self: stretch;
+  align-items: flex-end;
+  text-align: right;
+  padding: 0 12px 0 6px;
+  transform: none;
+}
+.slim-view #gameGrid .game-meta span {
+  text-align: right;
+}
+.slim-view #gameGrid .game .play {
+  grid-column: 4;
+  grid-row: 1;
+  margin: 0 !important;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0 12px 12px 0 !important;
+}
+@media (max-width:700px) {
+  .slim-view #gameGrid .game {
+    grid-template-columns: 104px 42px minmax(0,1fr) 48px !important;
+    height: 98px;
+    min-height: 98px;
+  }
+  .slim-view #gameGrid .game-actions-rail {
+    gap: 7px;
+  }
+  .slim-view #gameGrid .game-actions-rail .heart,
+  .slim-view #gameGrid .game-actions-rail .compare-pin {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+  .slim-view #gameGrid .game-title {
+    padding: 8px 8px 0 4px;
+  }
+  .slim-view #gameGrid .game-meta {
+    padding: 0 8px 0 4px;
+  }
+}
