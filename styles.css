@@ -7951,3 +7951,13 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     padding-right: 60px !important;
   }
 }
+
+
+/* Restore rounded corners on every edge of the detached mobile menu button. */
+@media (max-width:700px) {
+  #games #filters .mobile-tools-menu-button,
+  #games #filters .mobile-tools-menu-button[aria-expanded="true"] {
+    border-radius: 12px !important;
+    overflow: hidden;
+  }
+}
