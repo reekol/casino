@@ -555,21 +555,34 @@
     }
     async function setPagingEnabled(enabled) {
         if (pagingEnabled === enabled) return;
-        if (!enabled) {
-            try {
-                await ensureGamePageLoaded(1, null, CATALOG_UNPAGED_SIZE);
-            } catch (error) {
-                console.error('Unable to load all catalog pages:', error);
-                toast('Unable to load all games; paging remains enabled');
-                return;
-            }
+
+        // Always refetch page 1 using the target mode's page size. Otherwise,
+        // switching back on leaves the 500-game unpaged response in the grid.
+        const requestId = ++catalogRequestSequence;
+        try {
+            await ensureGamePageLoaded(
+                1,
+                requestId,
+                enabled ? CATALOG_PAGE_SIZE : CATALOG_UNPAGED_SIZE
+            );
+            if (requestId !== catalogRequestSequence) return;
+        } catch (error) {
+            console.error('Unable to change catalog paging mode:', error);
+            toast(enabled
+                ? 'Unable to load the first page; paging remains off'
+                : 'Unable to load all games; paging remains on');
+            return;
         }
+
         pagingEnabled = enabled;
-        try { localStorage.setItem(PAGING_STORAGE_KEY, String(pagingEnabled)); } catch (error) {
+        try {
+            localStorage.setItem(PAGING_STORAGE_KEY, String(pagingEnabled));
+        } catch (error) {
             console.warn('Unable to save pagination preference:', error);
         }
         randomMode = false;
         currentPage = 1;
+        lastRenderedPage = null;
         restoreGameGridOrder();
         updatePagingToggle();
         renderPagination();
