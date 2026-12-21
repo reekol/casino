@@ -7729,3 +7729,27 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     content: none;
   }
 }
+
+
+/* Dock the vertical menu tab to the drawer edge while it is open. */
+@media (max-width:700px) {
+  #games > #filters.mobile-tools-open .mobile-tools-menu-button {
+    position: fixed;
+    top: 15px;
+    right: min(320px,86vw);
+    z-index: 1004;
+    width: 25px;
+    min-width: 25px;
+    height: 48px;
+    min-height: 48px;
+    flex: 0 0 25px;
+    border-right: 0;
+    border-radius: 7px 0 0 7px;
+    transform: none;
+    transition: right .26s ease, color .18s ease, box-shadow .18s ease;
+  }
+  #games > #filters:not(.mobile-tools-open) .mobile-tools-menu-button {
+    right: 0;
+    top: 15px;
+  }
+}
