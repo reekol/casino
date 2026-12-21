@@ -8426,3 +8426,23 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     opacity .42s ease,
     visibility 0s linear .42s !important;
 }
+
+
+/* Mobile toolbar: keep the search field expanded and both view toggles available. */
+@media (max-width:700px) {
+  #filters .catalog-search-wrap.search-active {
+    width: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+  }
+  #filters .game-menu-controls.search-active .paging-toggle {
+    display: inline-flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: none !important;
+  }
+  #filters .game-menu-controls.search-active .catalog-search-wrap .catalog-search-input {
+    display: block !important;
+  }
+}
