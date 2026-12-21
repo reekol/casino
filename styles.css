@@ -8823,3 +8823,25 @@ body[data-theme="waterfall"] {
 .compare-game-head {
   align-items: center;
 }
+
+
+/* Slim view: reduce each horizontal game row's height while preserving its layout. */
+.slim-view #gameGrid .game {
+  height: 120px !important;
+  min-height: 120px !important;
+}
+.slim-view #gameGrid .game-info {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  gap: 3px !important;
+}
+@media (max-width:700px) {
+  .slim-view #gameGrid .game {
+    height: 80px !important;
+    min-height: 80px !important;
+  }
+  .slim-view #gameGrid .game-info {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+}
