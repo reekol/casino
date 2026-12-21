@@ -8266,8 +8266,15 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 #filters .game-menu-controls.search-active .catalog-search-wrap .catalog-search-input[hidden] {
   display: none !important;
 }
+#filters .game-menu-controls .paging-toggle {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .18s ease, visibility 0s linear;
+}
 #filters .game-menu-controls.search-active .paging-toggle {
+  opacity: 0 !important;
   visibility: hidden !important;
+  transition: opacity .18s ease, visibility 0s linear .18s !important;
   display: inline-flex !important;
   pointer-events: none !important;
 }
