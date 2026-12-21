@@ -658,7 +658,7 @@
                 randomMode = false;
                 lastRenderedPage = null;
                 const requestId = ++catalogRequestSequence;
-                void ensureGamePageLoaded(1, requestId).then(() => {
+                void ensureGamePageLoaded(1, requestId, pagingEnabled ? CATALOG_PAGE_SIZE : CATALOG_UNPAGED_SIZE).then(() => {
                     if (requestId === catalogRequestSequence) renderPagination();
                 }).catch(error => {
                     console.error('Unable to reset game search:', error);
