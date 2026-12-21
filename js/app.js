@@ -70,12 +70,12 @@
         }
         return config;
     }
-    async function loadGamePage(index) {
+    async function loadGamePage(index, pageSize = 9) {
         const file = gamePageFiles[index];
         if (!file)
             throw new Error(`Unknown game page ${index + 1}`);
 
-        const params = new URLSearchParams({ page: String(index + 1), page_size: '9', q: catalogServerQuery });
+        const params = new URLSearchParams({ page: String(index + 1), page_size: String(pageSize), q: catalogServerQuery });
         const response = await fetch('/api/catalog?' + params.toString(), { cache: 'no-store', credentials: 'same-origin' });
         if (!response.ok)
             throw new Error(`Catalog request failed (${response.status})`);
@@ -324,10 +324,10 @@
     window.addEventListener('resize', scheduleColorMatchCheck);
     let activeFilter = 'all';
     let cards = [...document.querySelectorAll('.game')];
-    async function ensureGamePageLoaded(pageNumber, requestGuard = null) {
+    async function ensureGamePageLoaded(pageNumber, requestGuard = null, pageSize = pagingEnabled ? 9 : 500) {
         const index = pageNumber - 1;
-        if (index < 0 || index >= catalogServerTotalPages) return;
-        const page = await loadGamePage(index);
+        if (index < 0 || (pagingEnabled && index >= catalogServerTotalPages)) return;
+        const page = await loadGamePage(index, pageSize);
         if (requestGuard !== null && requestGuard !== catalogRequestSequence) return;
         // Replace the previous catalog page; paging and searching are server-owned.
         cards.filter(card => card.dataset.catalogLoaded === 'true').forEach(card => card.remove());
@@ -346,28 +346,11 @@
         if (catalogRefreshRunning) return;
         catalogRefreshRunning = true;
         try {
-            const response = await fetch('./games_index.json', { cache: 'no-store' });
-            if (!response.ok) throw new Error(`games_index.json request failed (${response.status})`);
-            const index = await response.json();
-            if (!Array.isArray(index.pages) || !index.pages.every(file => typeof file === 'string' && /^games_page_\(\d+\)\.json$/.test(file)))
-                throw new Error('Invalid live game catalog index');
-            gamePageFiles = index.pages.map(file => './' + file);
-            const loaded = new Set(cards.filter(card => card.dataset.catalogLoaded === 'true').map(card => Number(card.dataset.pageIndex)));
-            loaded.add(0);
-            for (const pageIndex of [...loaded].sort((a, b) => a - b)) {
-                if (pageIndex < gamePageFiles.length) await ensureGamePageLoaded(pageIndex + 1);
-            }
-            if (pagingEnabled) {
-                for (let page = 1; page <= gamePageFiles.length; page++) await ensureGamePageLoaded(page);
-            }
-            cards.filter(card => card.dataset.catalogLoaded === 'true' && Number(card.dataset.pageIndex) >= gamePageFiles.length).forEach(card => {
-                const old = gameData.find(game => game.id === card.dataset.gameId);
-                if (old) comparisonSelection.delete(old.name);
-                card.remove();
-                gameData = gameData.filter(game => game.id !== card.dataset.gameId);
-            });
-            cards = [...document.querySelectorAll('.game')];
-            currentPage = Math.min(currentPage, Math.max(1, gamePageFiles.length));
+            const targetPage = pagingEnabled ? currentPage : 1;
+            const requestId = ++catalogRequestSequence;
+            await ensureGamePageLoaded(targetPage, requestId, pagingEnabled ? 9 : 500);
+            if (requestId !== catalogRequestSequence) return;
+            currentPage = Math.min(targetPage, catalogServerTotalPages);
             renderPagination();
             renderComparison();
             toast('Game catalog updated');
