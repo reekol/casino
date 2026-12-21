@@ -7326,3 +7326,35 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     transform: translateY(-3px);
   }
 }
+
+
+/* Slim View thumbnail: keep the artwork in a square poster column.
+   Cover the poster area so thumbnails do not letterbox or shrink inside a wide cell. */
+.slim-view #gameGrid .game {
+  grid-template-columns: 104px 52px minmax(0,1fr) 58px !important;
+}
+.slim-view #gameGrid .game-art {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  display: block;
+  box-sizing: border-box;
+}
+.slim-view #gameGrid .game-art .game-symbol {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width:700px) {
+  .slim-view #gameGrid .game {
+    grid-template-columns: 94px 42px minmax(0,1fr) 48px !important;
+  }
+}
