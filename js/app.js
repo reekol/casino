@@ -795,20 +795,38 @@
     async function showRandomGames() {
         let randomGames;
         try {
-            const layout = await loadRandomConfig(Math.floor(Math.random() * randomConfigFiles.length));
-            randomGames = await resolveRandomLayout(layout);
-            if (randomGames.length !== 9) { toast('At least nine active games are required for Random'); return; }
-        }
-        catch (error) {
-            console.error('Unable to load random game layout:', error);
-            toast('Unable to load random game layout');
+            const params = new URLSearchParams({
+                page: '1',
+                page_size: '9',
+                q: catalogServerQuery,
+                filter: catalogServerFilter,
+                favorite_names: JSON.stringify([...favoriteGames]),
+                shuffle: '1'
+            });
+            const response = await fetch('/api/catalog?' + params.toString(), {
+                cache: 'no-store',
+                credentials: 'same-origin'
+            });
+            if (!response.ok) throw new Error(`Random catalog request failed (${response.status})`);
+            const result = await response.json();
+            if (!result || !Array.isArray(result.games)) throw new Error('Random catalog response is invalid');
+            randomGames = result.games;
+            if (randomGames.length !== 9) {
+                toast(randomGames.length
+                    ? 'At least nine games are required in this category to shuffle'
+                    : 'No games available in this category');
+                return;
+            }
+        } catch (error) {
+            console.error('Unable to shuffle selected catalog category:', error);
+            toast('Unable to shuffle games in this category');
             return;
         }
+
         hideWinToast();
         lastColorMatchSignature = '';
-        // A random layout is a complete nine-game JSON page. Do not load catalog pages here.
-        activeFilter = 'all';
-        document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+        // Random now shuffles the currently selected server-side category; it
+        // does not switch the user back to All Games.
         const grid = document.getElementById('gameGrid');
         if (pageSpinTimer) {
             clearTimeout(pageSpinTimer);
@@ -818,36 +836,32 @@
         randomMode = true;
         const byId = new Map(cards.map(card => [card.dataset.gameId, card]));
         randomGames.forEach((game, order) => {
-            // Use the complete game object from the selected random JSON; do not fetch or merge catalog pages.
-            if (!gameData.some(item => item.id === game.id))
-                gameData.push(game);
+            if (!gameData.some(item => item.id === game.id)) gameData.push(game);
             let card = byId.get(game.id);
             if (!card) {
                 grid.insertAdjacentHTML('beforeend', gameCardHTML(game));
                 card = grid.querySelector(`.game[data-game-id="${game.id}"]`);
                 if (card) {
-                    card.dataset.catalogLoaded = 'false';
-                    card.dataset.pageIndex = '999';
+                    card.dataset.catalogLoaded = 'true';
+                    card.dataset.pageIndex = '0';
                     card.dataset.pageOrder = String(order);
                     bindGameCard(card);
                     cards.push(card);
                     byId.set(game.id, card);
                 }
-            }
-            else if (card.dataset.catalogLoaded !== 'true') {
+            } else {
                 card.dataset.pageOrder = String(order);
             }
         });
         randomCardIds = randomGames.map(game => byId.get(game.id)).filter(Boolean);
         if (randomCardIds.length !== 9) {
-            console.error('Random layout could not resolve all nine game IDs');
-            toast(window.t ? window.t('random_layout_missing_games', 'Random layout contains missing games') : 'Random layout contains missing games');
+            toast('Random shuffle could not resolve all nine games');
             return;
         }
         currentPage = 1;
         renderPagination();
         restoreGameGridOrder();
-        const visible = [...grid.querySelectorAll('.game')].filter(card => card.style.display !== 'none');
+        const visible = randomCardIds;
         const columns = [];
         for (let i = 0; i < 3; i++) {
             const col = document.createElement('div');
@@ -858,14 +872,18 @@
         }
         visible.forEach((card, i) => {
             const col = columns[i % 3];
-            if (!col.isConnected)
-                grid.appendChild(col);
+            if (!col.isConnected) grid.appendChild(col);
             col.appendChild(card);
         });
-        columns.forEach((col, i) => { col.style.display = 'flex'; col.style.flexDirection = 'column'; col.style.gap = '17px'; col.style.minWidth = '0'; col.style.overflow = 'hidden'; col.style.setProperty('--column-index', i); grid.appendChild(col); });
         void grid.offsetWidth;
         grid.classList.add('page-spinning');
-        pageSpinTimer = setTimeout(() => { grid.classList.remove('page-spinning'); restoreGameGridOrder(); document.getElementById('randomGames').classList.remove('active'); pageSpinTimer = null; scheduleColorMatchCheck(); }, 980);
+        pageSpinTimer = setTimeout(() => {
+            grid.classList.remove('page-spinning');
+            restoreGameGridOrder();
+            document.getElementById('randomGames').classList.remove('active');
+            pageSpinTimer = null;
+            scheduleColorMatchCheck();
+        }, 980);
     }
     function updateWorkspaceSidebarToggle() {
         const page = document.getElementById('workspaceSidebarTogglePage');
