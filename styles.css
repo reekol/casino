@@ -7108,3 +7108,13 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 .slim-view #gameGrid .game > .play {
   margin: 0 !important;
 }
+
+
+/* Slim View: the Play control is nested in .game-info, so target it as a descendant.
+   Stretch it to the card's right edge without an outer gutter. */
+.slim-view #gameGrid .game .play {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+}
