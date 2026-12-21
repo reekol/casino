@@ -7900,3 +7900,19 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     transition: color .18s ease, background .18s ease, box-shadow .18s ease;
   }
 }
+
+
+/* Keep the complete site header pinned above the content on mobile. */
+@media (max-width:700px) {
+  body > header,
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--theme-header, #0b252bd1);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
