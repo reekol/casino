@@ -8786,29 +8786,30 @@ body[data-theme="waterfall"] {
   background-attachment: fixed !important;
 }
 
-/* Game modal is now a bare loader surface: no window chrome or decorative shell. */
-#gameWorkspace .game-modal.launching-game {
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  overflow: hidden !important;
-  resize: none !important;
-}
-#gameWorkspace .game-modal.launching-game::before,
-#gameWorkspace .game-modal.launching-game::after {
+/* Keep the floating game-window chrome and controls; strip only the modal's inner game details. */
+#gameWorkspace .game-modal.launching-game > :not(.window-bar):not(.game-launch-frame) {
   display: none !important;
-  content: none !important;
+}
+#gameWorkspace .game-modal.launching-game {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  resize: both;
+}
+#gameWorkspace .game-modal.launching-game > .window-bar {
+  display: flex !important;
+  flex: 0 0 38px !important;
+  position: relative;
+  z-index: 4;
 }
 #gameWorkspace .game-modal.launching-game > .game-launch-frame {
   display: block !important;
-  flex: 1 1 100% !important;
+  position: relative;
+  flex: 1 1 auto !important;
   width: 100% !important;
-  height: 100% !important;
   min-height: 0 !important;
+  height: auto !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
+  overflow: hidden;
 }
