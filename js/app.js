@@ -1380,7 +1380,7 @@
             win.style.top = Math.max(12, Math.min(innerHeight - 420, 80 + offset * 28)) + 'px';
         }
         const c1 = getComputedStyle(art).getPropertyValue('--c1'), c2 = getComputedStyle(art).getPropertyValue('--c2'), glow = getComputedStyle(art).getPropertyValue('--glow');
-        win.innerHTML = `<div class="window-bar"><span>♛ ROYAL REELS <span class="window-count">· GAME ${windowCounter}</span></span><div class="window-controls"><button class="window-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><button class="window-collapse" type="button" aria-label="Collapse window" title="Collapse window" aria-expanded="true">−</button><button class="window-close" aria-label="Close game" title="Close game">×</button></div></div><div class="game-launch-frame" aria-label="Launched game"></div><div class="modal-hero"><img class="modal-thumbnail" alt=""><div class="modal-game-actions"><button class="compare-pin modal-compare-toggle" type="button" aria-label="Add to comparison" title="Add to comparison" aria-pressed="false">📌</button><button class="heart modal-favorite-toggle" type="button" aria-label="Add to favorites" title="Add to favorites" aria-pressed="false">♡</button></div></div><div class="modal-copy"><h2></h2><div class="modal-details"><span class="modal-chip genre"></span><span class="modal-chip">Demo mode</span><span class="modal-chip">No real-money play</span></div><div class="modal-actions"><div class="integration-state-actions"></div></div><div class="demo-stage"><strong>Demo spin</strong><div class="demo-reels"><div class="demo-reel">🍒</div><div class="demo-reel">7️⃣</div><div class="demo-reel">💎</div></div><div class="demo-note">Illustrative animation only — no wagers, payouts, or real credits.</div><button class="btn btn-gold spin-demo" style="margin-top:13px">Spin demo</button></div></div>`;
+        win.innerHTML = `<div class="window-bar"><span>♛ ROYAL REELS <span class="window-count">· GAME ${windowCounter}</span></span><div class="window-controls"><button class="window-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><button class="window-collapse" type="button" aria-label="Collapse window" title="Collapse window" aria-expanded="true">−</button><button class="window-close" aria-label="Close game" title="Close game">×</button></div></div><div class="game-launch-frame" aria-label="Launched game"></div><div class="modal-hero"><img class="modal-thumbnail" alt=""><div class="modal-game-actions"><button class="compare-pin modal-compare-toggle" type="button" aria-label="Add to comparison" title="Add to comparison" aria-pressed="false">📌</button><button class="heart modal-favorite-toggle" type="button" aria-label="Add to favorites" title="Add to favorites" aria-pressed="false">♡</button></div></div><div class="modal-copy"><h2></h2><div class="modal-details"><span class="modal-chip genre"></span><span class="modal-chip">Demo mode</span><span class="modal-chip">No real-money play</span></div><div class="modal-actions"><button class="btn btn-gold integration-state-launch" type="button">▶ Play Demo</button></div><div class="demo-stage"><strong>Demo spin</strong><div class="demo-reels"><div class="demo-reel">🍒</div><div class="demo-reel">7️⃣</div><div class="demo-reel">💎</div></div><div class="demo-note">Illustrative animation only — no wagers, payouts, or real credits.</div><button class="btn btn-gold spin-demo" style="margin-top:13px">Spin demo</button></div></div>`;
         win.querySelector('.modal-hero').style.setProperty('--c1', c1);
         win.querySelector('.modal-hero').style.setProperty('--c2', c2);
         win.querySelector('.modal-hero').style.setProperty('--glow', glow);
@@ -1490,15 +1490,15 @@
             }
             focusWindow(win);
         });
-        function launchIntegrationMode(mode) {
+        function launchDemo() {
             const launchUrl = card.dataset.launchUrl;
             const frameHost = win.querySelector('.game-launch-frame');
             if (!launchUrl) {
-                toast('This game has no launch URL.');
+                toast('This game has no demo launch URL.');
                 return;
             }
             const countdownFrame = document.createElement('iframe');
-            countdownFrame.title = `${title} ${mode} launch countdown`;
+            countdownFrame.title = `${title} demo launch countdown`;
             countdownFrame.allow = 'fullscreen; autoplay; gamepad';
             countdownFrame.setAttribute('allowfullscreen', '');
             countdownFrame.setAttribute('sandbox', 'allow-scripts allow-downloads allow-top-navigation-by-user-activation allow-same-origin');
@@ -1513,7 +1513,7 @@
             const swapToGame = () => {
                 if (swapped || !gameFrame || !gameLoaded || !countdownFinished) return;
                 swapped = true; cleanup(); countdownFrame.remove();
-                gameFrame.classList.remove('rr-game-preload'); gameFrame.title = `${title} ${mode} game`;
+                gameFrame.classList.remove('rr-game-preload'); gameFrame.title = `${title} demo game`;
             };
             const onLaunchMessage = event => {
                 if (event.origin !== location.origin || event.source !== countdownFrame.contentWindow || !event.data) return;
@@ -1521,7 +1521,7 @@
                     let target; try { target = new URL(event.data.target); } catch { return; }
                     if (!['http:', 'https:'].includes(target.protocol) || gameFrame) return;
                     gameFrame = document.createElement('iframe');
-                    gameFrame.title = `${title} ${mode} game (preloading)`;
+                    gameFrame.title = `${title} demo game (preloading)`;
                     gameFrame.allow = 'fullscreen; autoplay; gamepad';
                     gameFrame.setAttribute('allowfullscreen', '');
                     gameFrame.setAttribute('sandbox', 'allow-scripts allow-downloads allow-top-navigation-by-user-activation allow-same-origin');
@@ -1532,33 +1532,13 @@
                 } else if (event.data.type === 'rr-countdown-complete') { countdownFinished = true; swapToGame(); }
             };
             window.addEventListener('message', onLaunchMessage);
-            countdownFrame.src = launchUrl + (launchUrl.includes('?') ? '&' : '?') + 'mode=' + encodeURIComponent(mode);
+            countdownFrame.src = launchUrl;
             frameHost.replaceChildren(countdownFrame); fitLaunchFrames();
             win.classList.add('launching-game'); win.classList.remove('demo-expanded', 'demo-compact');
             win.querySelector('.demo-stage').classList.remove('visible');
             if (autoArrangeEnabled) requestAnimationFrame(autoArrangeWindows);
         }
-        const integrationStateActions = win.querySelector('.integration-state-actions');
-        (async () => {
-            const gameId = card.dataset.gameId;
-            try {
-                const response = await fetch(`/api/integration-modes/${encodeURIComponent(gameId)}`, { cache: 'no-store', credentials: 'same-origin' });
-                const data = await response.json();
-                if (!response.ok || !Array.isArray(data.modes)) throw new Error(data.error || 'Unable to load integration states');
-                integrationStateActions.replaceChildren();
-                for (const mode of data.modes) {
-                    const button = document.createElement('button');
-                    button.type = 'button';
-                    button.className = 'btn btn-gold integration-state-launch';
-                    button.textContent = `▶ ${mode}`;
-                    button.addEventListener('click', () => launchIntegrationMode(mode));
-                    integrationStateActions.appendChild(button);
-                }
-            } catch (error) {
-                console.error('Integration states:', error);
-                integrationStateActions.textContent = 'Integration states unavailable';
-            }
-        })();
+        win.querySelector('.integration-state-launch').addEventListener('click', launchDemo);
         win.querySelector('.spin-demo').addEventListener('click', () => {
             const reels = [...win.querySelectorAll('.demo-reel')], button = win.querySelector('.spin-demo'), symbols = ['🍒', '7️⃣', '💎', '🍀', '👑', '🔔', '⭐', '🍋'];
             button.disabled = true;
