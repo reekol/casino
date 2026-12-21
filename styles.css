@@ -7358,3 +7358,75 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     grid-template-columns: 94px 42px minmax(0,1fr) 48px !important;
   }
 }
+
+
+/* Elegant casino navigation tabs: quiet inactive labels, luminous active underline. */
+#filters .mobile-menu-navigation .filter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 16px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: color-mix(in srgb,var(--theme-text,#f7edf5) 66%,transparent);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: color .18s ease,background .18s ease;
+}
+#filters .mobile-menu-navigation .filter::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg,var(--theme-accent,#ffd18b),var(--theme-accent-2,#ff7c72));
+  opacity: 0;
+  transform: scaleX(.55);
+  transition: opacity .18s ease,transform .18s ease;
+}
+#filters .mobile-menu-navigation .filter:hover {
+  color: var(--theme-text,#fff);
+  background: color-mix(in srgb,var(--theme-panel,#211326) 72%,transparent);
+}
+#filters .mobile-menu-navigation .filter.active {
+  color: var(--theme-text,#fff);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+#filters .mobile-menu-navigation .filter.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+@media (max-width:700px) {
+  #mobileGameMenuTools .mobile-menu-navigation .filter {
+    justify-content: flex-start;
+    min-height: 40px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    text-align: left;
+  }
+  #mobileGameMenuTools .mobile-menu-navigation .filter::after {
+    left: 0;
+    right: auto;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    height: auto;
+    border-radius: 3px;
+  }
+  #mobileGameMenuTools .mobile-menu-navigation .filter.active {
+    background: color-mix(in srgb,var(--theme-accent,#ffd18b) 12%,transparent);
+  }
+  #mobileGameMenuTools .mobile-menu-navigation .filter.active::after {
+    transform: none;
+  }
+}
