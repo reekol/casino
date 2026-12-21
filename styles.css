@@ -7762,3 +7762,12 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     top: 0;
   }
 }
+
+
+/* Final override: anchor the closed tab at the very top of the catalog heading. */
+@media (max-width:700px) {
+  #games #filters .mobile-tools-menu-button,
+  #games #filters.mobile-tools-open .mobile-tools-menu-button {
+    top: 0 !important;
+  }
+}
