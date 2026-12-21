@@ -509,18 +509,6 @@
         });
         toast(`Opening ${selected.length} compared game${selected.length === 1 ? '' : 's'} in Auto Arrange`);
     });
-    document.getElementById('openAllFavorites').addEventListener('click', () => {
-        const favorites = cards.filter(card => card.querySelector('.heart')?.classList.contains('saved'));
-        if (!favorites.length) {
-            toast('Add games to favorites first');
-            return;
-        }
-        autoArrangeEnabled = true;
-        updateAutoArrangeSwitch();
-        favorites.forEach(card => openGame(card));
-        requestAnimationFrame(() => { autoArrangeWindows(); const workspace = document.getElementById('gameWorkspace'); workspace.classList.add('open'); });
-        toast(`Opening ${favorites.length} favorite game${favorites.length === 1 ? '' : 's'} in Auto Arrange`);
-    });
     document.getElementById('clearComparison').addEventListener('click', () => { comparisonSelection.clear(); persistComparisonSelection(); renderComparison(); toast('Comparison cleared'); });
     document.getElementById('closeComparison').addEventListener('click', () => { comparisonHiddenByUser = true; renderComparison(); });
     showComparisonButton.addEventListener('click', () => { comparisonHiddenByUser = false; renderComparison(); comparisonPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
@@ -765,6 +753,41 @@
             label.textContent = String(counts[index]);
             label.setAttribute('aria-label', `${counts[index]} games`);
             if (!label.parentNode) button.appendChild(label);
+
+            if (button.dataset.filter === 'favorites') {
+                let expand = button.querySelector('.favorites-expand');
+                if (!expand) {
+                    expand = document.createElement('span');
+                    expand.className = 'favorites-expand';
+                    expand.setAttribute('role', 'button');
+                    expand.setAttribute('tabindex', '0');
+                    expand.setAttribute('aria-label', 'Open all favorites in Auto Arrange');
+                    expand.title = 'Open all favorites in Auto Arrange';
+                    expand.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4M2 2l4 4m8-4-4 4m4 8-4-4m-8 4 4-4"/></svg>';
+                    const openFavorites = () => {
+                        const favorites = cards.filter(card => card.querySelector('.heart')?.classList.contains('saved'));
+                        if (!favorites.length) return;
+                        autoArrangeEnabled = true;
+                        updateAutoArrangeSwitch();
+                        favorites.forEach(card => openGame(card));
+                        requestAnimationFrame(() => {
+                            autoArrangeWindows();
+                            document.getElementById('gameWorkspace').classList.add('open');
+                        });
+                        toast(`Opening ${favorites.length} favorite game${favorites.length === 1 ? '' : 's'} in Auto Arrange`);
+                    };
+                    expand.addEventListener('click', event => { event.stopPropagation(); openFavorites(); });
+                    expand.addEventListener('keydown', event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            openFavorites();
+                        }
+                    });
+                    button.appendChild(expand);
+                }
+                expand.hidden = counts[index] === 0;
+            }
         });
     }
     let lastRenderedPage = null;
@@ -1205,12 +1228,6 @@
         updateSelectedGameTabTitle();
         void updateCatalogTabCounts().catch(error => console.warn('Unable to update catalog tab counts:', error));
         const filtered = visibleFilteredCards(), totalPages = catalogServerTotalPages;
-        const openFavoritesButton = document.getElementById('openAllFavorites');
-        if (openFavoritesButton) {
-            const favoriteCount = cards.filter(card => card.querySelector('.heart').classList.contains('saved')).length;
-            openFavoritesButton.hidden = activeFilter !== 'favorites' || favoriteCount === 0;
-            openFavoritesButton.textContent = '▦ Arrange Favorites';
-        }
         currentPage = Math.min(currentPage, totalPages);
         const grid = document.getElementById('gameGrid');
         const shouldSpin = lastRenderedPage !== null && lastRenderedPage !== currentPage;
