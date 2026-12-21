@@ -1371,8 +1371,48 @@
         win.setAttribute('role', 'dialog');
         win.setAttribute('aria-modal', 'false');
         win.setAttribute('aria-label', title);
+        const isMobile = innerWidth <= 700, offset = (windowCounter - 1) % 7;
         win.style.zIndex = ++zCounter;
-        win.innerHTML = '<div class="game-launch-frame" aria-label="Game loader"></div>';
+        if (!isMobile) {
+            win.style.left = Math.max(264, Math.min(innerWidth - 540, 280 + offset * 34)) + 'px';
+            win.style.top = Math.max(12, Math.min(innerHeight - 420, 80 + offset * 28)) + 'px';
+        }
+        win.innerHTML = `<div class="window-bar"><span>♛ ROYAL REELS <span class="window-count">· GAME ${windowCounter}</span></span><div class="window-controls"><button class="window-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><button class="window-collapse" type="button" aria-label="Collapse window" title="Collapse window" aria-expanded="true">−</button><button class="window-close" type="button" aria-label="Close game" title="Close game">×</button></div></div><div class="game-launch-frame" aria-label="Game loader"></div>`;
+
+        const collapseButton = win.querySelector('.window-collapse');
+        collapseButton.addEventListener('click', () => {
+            const collapsed = win.classList.toggle('modal-collapsed');
+            collapseButton.textContent = collapsed ? '+' : '−';
+            collapseButton.setAttribute('aria-expanded', String(!collapsed));
+            collapseButton.setAttribute('aria-label', collapsed ? 'Expand window' : 'Collapse window');
+            collapseButton.title = collapsed ? 'Expand window' : 'Collapse window';
+        });
+        win.querySelector('.window-close').addEventListener('click', () => closeWindow(title));
+        const fullscreenButton = win.querySelector('.window-fullscreen');
+        fullscreenButton.addEventListener('click', () => {
+            const entering = !win.classList.contains('modal-fullscreen');
+            if (entering) {
+                expandWindowIfCollapsed(win);
+                collapseOtherWindows(win);
+                win._preFullscreen = { left: win.style.left, top: win.style.top, width: win.style.width, height: win.style.height, maxHeight: win.style.maxHeight };
+                const toolbar = document.getElementById('workspaceToolbar');
+                const toolbarBottom = toolbar ? toolbar.getBoundingClientRect().bottom : 56;
+                win.style.setProperty('--fullscreen-top', Math.max(72, Math.ceil(toolbarBottom + 12)) + 'px');
+                win.classList.add('modal-fullscreen');
+                fullscreenButton.setAttribute('aria-label', 'Exit fullscreen');
+                fullscreenButton.title = 'Exit fullscreen';
+            } else {
+                restoreOtherWindowStates(win);
+                win.classList.remove('modal-fullscreen');
+                win.style.removeProperty('--fullscreen-top');
+                const prev = win._preFullscreen || {};
+                for (const key of ['left', 'top', 'width', 'height', 'maxHeight']) win.style[key] = prev[key] || '';
+                fullscreenButton.setAttribute('aria-label', 'Enter fullscreen');
+                fullscreenButton.title = 'Enter fullscreen';
+            }
+            focusWindow(win);
+        });
+
         function launchDemo() {
             const launchUrl = card.dataset.launchUrl;
             const frameHost = win.querySelector('.game-launch-frame');
@@ -1420,15 +1460,15 @@
             win.classList.add('launching-game'); win.classList.remove('demo-expanded', 'demo-compact');
             if (autoArrangeEnabled) requestAnimationFrame(autoArrangeWindows);
         }
+
         win.addEventListener('pointerdown', () => focusWindow(win));
+        makeDraggable(win, win.querySelector('.window-bar'));
         gameWorkspace.appendChild(win);
         openWindows.set(title, win);
         gameWorkspace.classList.add('open');
         updateOpenGameCount();
         focusWindow(win);
-        if (autoArrangeEnabled)
-            requestAnimationFrame(autoArrangeWindows);
-        // Start the demo launch immediately when the modal is opened.
+        if (autoArrangeEnabled) requestAnimationFrame(autoArrangeWindows);
         launchDemo();
     }
     function collapseOtherWindows(activeWindow) {
