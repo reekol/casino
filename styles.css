@@ -8348,3 +8348,41 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   color: #071d55 !important;
   opacity: .65;
 }
+
+
+/* Smooth ON/OFF movement and colour changes for both toolbar switches. */
+#filters .paging-toggle.arrange-switch {
+  transition:
+    background-color .24s ease,
+    border-color .24s ease,
+    box-shadow .24s ease,
+    color .24s ease;
+}
+#filters .paging-toggle .arrange-switch-label {
+  transition: color .24s ease;
+}
+#filters .paging-toggle .paging-toggle-state,
+#filters .paging-toggle .slim-view-toggle-state {
+  left: 3px;
+  right: auto;
+  transform: translateX(100px);
+  transition:
+    transform .28s cubic-bezier(.22,.75,.25,1),
+    background-color .24s ease,
+    color .24s ease,
+    box-shadow .24s ease;
+}
+#filters .paging-toggle:not(.is-enabled) .paging-toggle-state,
+#filters .paging-toggle:not(.is-enabled) .slim-view-toggle-state {
+  left: 3px;
+  right: auto;
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  #filters .paging-toggle.arrange-switch,
+  #filters .paging-toggle .arrange-switch-label,
+  #filters .paging-toggle .paging-toggle-state,
+  #filters .paging-toggle .slim-view-toggle-state {
+    transition-duration: .01ms !important;
+  }
+}
