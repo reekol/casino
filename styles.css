@@ -7685,3 +7685,58 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     margin-right: 27px;
   }
 }
+
+
+/* Compact mobile catalog heading with the menu attached to the right edge. */
+@media (max-width: 700px) {
+  #games { position: relative; }
+  #games > #filters {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 30;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    display: block;
+  }
+  #games > #filters .mobile-tools-menu-button {
+    width: 26px;
+    min-width: 26px;
+    height: 58px;
+    min-height: 58px;
+    padding: 0;
+    border-radius: 7px 0 0 7px;
+    border-right: 0;
+    background: linear-gradient(90deg, var(--theme-panel, #19383b), var(--theme-page, #10282b));
+    box-shadow: inset 1px 0 #ffffff35, 0 0 12px #8bd6d01a;
+    color: var(--theme-text, #eaf8f7);
+  }
+  #games > #filters .mobile-menu-button-icon {
+    width: 13px;
+    height: 13px;
+  }
+  #games > .selected-game-tab-title {
+    display: flex;
+    align-items: center;
+    min-height: 65px;
+    margin: 0 0 13px;
+    padding: 0 42px 0 0;
+    border-bottom: 1px solid var(--theme-line, #ffffff24);
+    color: var(--theme-text, #eef8f7);
+    font-size: 19px;
+    line-height: 1.2;
+    font-weight: 850;
+    letter-spacing: -.35px;
+  }
+  #games > .selected-game-tab-title::before {
+    content: "✦";
+    display: inline-block;
+    margin: 0 8px 1px 1px;
+    color: #e9ffff;
+    font-size: 19px;
+    line-height: 1;
+  }
+  #games > #gameGrid { margin-top: 0; }
+}
