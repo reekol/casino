@@ -40,6 +40,7 @@ type dockerContainerInspect struct {
 
 type discoveredGame struct {
 	Name        string
+	ConfigurationURL string
 	Description string
 	Icon        string
 	Href        string
@@ -64,6 +65,8 @@ type catalogGame struct {
 	ThumbnailURL      string            `json:"thumbnail_url"`
 	CatalogHref       string            `json:"catalog_href,omitempty"`
 	DefaultThumbnail  string            `json:"default_thumbnail_url"`
+	RTP               string            `json:"rtp,omitempty"`
+	MacRoundMultiplier string           `json:"mac_round_multiplier,omitempty"`
 }
 
 func (s *server) startCatalogDiscovery() {
@@ -145,6 +148,7 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 			Icon: strings.TrimSpace(labels[catalogLabelPrefix+"icon"]),
 			Href: strings.TrimSpace(labels[catalogLabelPrefix+"href"]),
 			DemoURL: strings.TrimSpace(labels[catalogLabelPrefix+"integUrlDemo"]),
+			ConfigurationURL: strings.TrimSpace(labels[catalogLabelPrefix+"configuration"]),
 			Running: strings.EqualFold(container.State, "running"),
 		}
 		if err := validateCatalogGame(game); err != nil {
@@ -241,6 +245,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		game.LaunchURL = "/g:"+game.ID
 		game.ThumbnailURL = source.Icon
 		game.CatalogHref = source.Href
+		game.RTP, game.MacRoundMultiplier = fetchGameConfiguration(source.ConfigurationURL, source.Href, name)
 		if game.DefaultThumbnail == "" { game.DefaultThumbnail = "/thumbnails/default.svg" }
 		if game.Description != "" { game.Description = source.Description } else if source.Description != "" { game.Description = source.Description }
 		tags := make([]string, 0, len(game.Tags)+1)
@@ -307,6 +312,62 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		if err := writeCatalogFile(s.root, fmt.Sprintf("random_(%d).json", layout+1), append(data, '\n')); err != nil { return err }
 	}
 	return nil
+}
+
+
+// fetchGameConfiguration reads the optional per-container configuration URL.
+// The URL must remain on the same HTTPS host and game path as the catalog href.
+func fetchGameConfiguration(raw, gameHref, gameName string) (string, string) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" { return "", "" }
+	cfgURL, err := url.Parse(raw)
+	if err != nil || cfgURL.Scheme != "https" || cfgURL.Host == "" || cfgURL.User != nil || cfgURL.Fragment != "" {
+		log.Printf("ignoring invalid configuration URL for %s", gameName)
+		return "", ""
+	}
+	hrefURL, err := url.Parse(gameHref)
+	if err != nil || !strings.EqualFold(cfgURL.Host, hrefURL.Host) || !strings.Contains(cfgURL.Path, "/fe/"+gameName+"/") {
+		log.Printf("ignoring configuration URL outside the game host/path for %s", gameName)
+		return "", ""
+	}
+	client := &http.Client{
+		Timeout: 5 * time.Second,
+		CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse },
+	}
+	resp, err := client.Get(cfgURL.String())
+	if err != nil { log.Printf("read configuration for %s: %v", gameName, err); return "", "" }
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 { return "", "" }
+	data, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20+1))
+	if err != nil || len(data) > 1<<20 { return "", "" }
+	decoder := json.NewDecoder(strings.NewReader(string(data)))
+	decoder.UseNumber()
+	var payload any
+	if decoder.Decode(&payload) != nil { return "", "" }
+	return findConfigurationMetric(payload, "rtp"), findConfigurationMetric(payload, "macroundmultiplier")
+}
+
+func findConfigurationMetric(value any, wanted string) string {
+	switch item := value.(type) {
+	case map[string]any:
+		for key, child := range item {
+			normalized := strings.ToLower(strings.NewReplacer("_", "", "-", "", " ", "").Replace(key))
+			if normalized == wanted {
+				switch v := child.(type) {
+				case json.Number: return v.String()
+				case string: return strings.TrimSpace(v)
+				}
+			}
+		}
+		for _, child := range item {
+			if found := findConfigurationMetric(child, wanted); found != "" { return found }
+		}
+	case []any:
+		for _, child := range item {
+			if found := findConfigurationMetric(child, wanted); found != "" { return found }
+		}
+	}
+	return ""
 }
 
 func newCatalogID(used map[string]bool) (string, error) {
