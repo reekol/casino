@@ -8579,3 +8579,19 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     transform: none !important;
   }
 }
+
+
+/* Anchor both toggle indicators to the same edge instead of using a fixed translate.
+   This keeps ON/OFF positions symmetrical even when the controls have different widths. */
+#filters .paging-toggle .paging-toggle-state,
+#filters .paging-toggle .slim-view-toggle-state {
+  left: auto !important;
+  right: 3px !important;
+  transform: none !important;
+}
+#filters .paging-toggle:not(.is-enabled) .paging-toggle-state,
+#filters .paging-toggle:not(.is-enabled) .slim-view-toggle-state {
+  left: 3px !important;
+  right: auto !important;
+  transform: none !important;
+}
