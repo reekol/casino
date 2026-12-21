@@ -7609,3 +7609,18 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     box-shadow: -4px 5px 18px #0009,inset 1px 0 #ffffff45,0 0 14px color-mix(in srgb,var(--theme-accent,#f7d27a) 32%,transparent);
   }
 }
+
+
+/* Keep the bookshelf tab high and dock it to the drawer's outer edge when open. */
+@media (max-width:700px) {
+  #filters .mobile-tools-menu-button {
+    top: 104px;
+    right: 0;
+    transition: right .26s ease, color .18s ease, box-shadow .18s ease;
+  }
+  #filters.mobile-tools-open .mobile-tools-menu-button {
+    right: min(320px,86vw);
+    border-right: 0;
+    border-radius: 10px 0 0 10px;
+  }
+}
