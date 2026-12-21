@@ -375,7 +375,24 @@
         socket.addEventListener('error', () => socket.close());
     }
     connectCatalogSocket();
+    // Comparison pins are stored by game name so the selection survives page reloads.
+    const COMPARISON_STORAGE_KEY = 'royalReelsComparison';
     const comparisonSelection = new Set();
+    try {
+        const storedComparison = JSON.parse(localStorage.getItem(COMPARISON_STORAGE_KEY) || '[]');
+        if (Array.isArray(storedComparison))
+            storedComparison.filter(name => typeof name === 'string').slice(0, 4).forEach(name => comparisonSelection.add(name));
+    } catch (error) {
+        console.warn('Unable to restore comparison selection:', error);
+    }
+    function persistComparisonSelection() {
+        try {
+            localStorage.setItem(COMPARISON_STORAGE_KEY, JSON.stringify([...comparisonSelection]));
+        } catch (error) {
+            console.warn('Unable to save comparison selection:', error);
+            toast('Comparison selection could not be saved in this browser');
+        }
+    }
     let comparisonHiddenByUser = false;
     const comparisonPanel = document.getElementById('gameComparison');
     const showComparisonButton = document.getElementById('showComparison');
@@ -469,6 +486,7 @@
             comparisonSelection.add(name);
             toast('Added to comparison');
         }
+        persistComparisonSelection();
         renderComparison();
     }
     document.getElementById('openComparedGames').addEventListener('click', () => {
@@ -504,13 +522,14 @@
         requestAnimationFrame(() => { autoArrangeWindows(); const workspace = document.getElementById('gameWorkspace'); workspace.classList.add('open'); });
         toast(`Opening ${favorites.length} favorite game${favorites.length === 1 ? '' : 's'} in Auto Arrange`);
     });
-    document.getElementById('clearComparison').addEventListener('click', () => { comparisonSelection.clear(); renderComparison(); toast('Comparison cleared'); });
+    document.getElementById('clearComparison').addEventListener('click', () => { comparisonSelection.clear(); persistComparisonSelection(); renderComparison(); toast('Comparison cleared'); });
     document.getElementById('closeComparison').addEventListener('click', () => { comparisonHiddenByUser = true; renderComparison(); });
     showComparisonButton.addEventListener('click', () => { comparisonHiddenByUser = false; renderComparison(); comparisonPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
     compareTable.addEventListener('click', e => {
         const removeButton = e.target.closest('[data-remove-compare]');
         if (removeButton) {
             comparisonSelection.delete(removeButton.dataset.removeCompare);
+            persistComparisonSelection();
             renderComparison();
             return;
         }
@@ -1252,7 +1271,14 @@
         favoriteButton.textContent = isFavorite ? '♥' : '♡';
         favoriteButton.setAttribute('aria-pressed', String(isFavorite));
         favoriteButton.setAttribute('aria-label', isFavorite ? 'Remove from favorites' : 'Add to favorites');
-        card.querySelector('.compare-pin').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggleComparison(card.dataset.gameName); });
+        const comparePin = card.querySelector('.compare-pin');
+        const isCompared = comparisonSelection.has(card.dataset.gameName);
+        comparePin.classList.toggle('selected', isCompared);
+        comparePin.setAttribute('aria-pressed', String(isCompared));
+        comparePin.setAttribute('aria-label', isCompared ? 'Remove from comparison' : 'Add to comparison');
+        comparePin.title = isCompared ? 'Remove from comparison' : 'Add to comparison';
+        card.classList.toggle('in-comparison', isCompared);
+        comparePin.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggleComparison(card.dataset.gameName); });
         card.querySelector('.heart').addEventListener('click', e => {
             e.preventDefault();
             e.stopPropagation();
