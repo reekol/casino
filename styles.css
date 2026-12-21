@@ -7134,3 +7134,16 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     border-bottom-right-radius: 12px !important;
   }
 }
+
+
+/* Slim View cards: reduce vertical footprint while retaining the same layout. */
+.slim-view #gameGrid .game {
+  height: 120px;
+  min-height: 120px;
+}
+@media (max-width:700px) {
+  .slim-view #gameGrid .game {
+    height: 106px;
+    min-height: 106px;
+  }
+}
