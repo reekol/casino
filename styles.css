@@ -7942,3 +7942,12 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     margin-top: 62px !important;
   }
 }
+
+
+/* Let the fixed catalog title bar span the full viewport beneath the menu button. */
+@media (max-width:700px) {
+  #games > .selected-game-tab-title {
+    right: 0 !important;
+    padding-right: 60px !important;
+  }
+}
