@@ -7753,3 +7753,12 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     top: 15px;
   }
 }
+
+
+/* Align the compact side tab vertically with the catalog title. */
+@media (max-width:700px) {
+  #games > #filters .mobile-tools-menu-button,
+  #games > #filters.mobile-tools-open .mobile-tools-menu-button {
+    top: 0;
+  }
+}
