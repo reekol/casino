@@ -39,6 +39,7 @@
     let catalogServerTotalPages = 1;
     let catalogServerTotal = 0;
     let catalogServerQuery = "";
+    let catalogServerFilter = "all";
     const gameGrid = document.getElementById('gameGrid');
     // Initialize shared window state before binding any game or custom-link handlers.
     const gameWorkspace = document.getElementById('gameWorkspace');
@@ -77,7 +78,7 @@
         if (!file)
             throw new Error(`Unknown game page ${index + 1}`);
 
-        const params = new URLSearchParams({ page: String(index + 1), page_size: String(pageSize), q: catalogServerQuery });
+        const params = new URLSearchParams({ page: String(index + 1), page_size: String(pageSize), q: catalogServerQuery, filter: catalogServerFilter, favorite_names: JSON.stringify([...favoriteGames]) });
         const response = await fetch('/api/catalog?' + params.toString(), { cache: 'no-store', credentials: 'same-origin' });
         if (!response.ok)
             throw new Error(`Catalog request failed (${response.status})`);
@@ -1096,7 +1097,7 @@
             return;
 
         const filtered = visibleFilteredCards();
-        const totalPages = catalogSearchQuery ? 1 : (pagingEnabled ? (activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(filtered.length / pageSize))) : 1);
+        const totalPages = catalogSearchQuery ? catalogServerTotalPages : (pagingEnabled ? catalogServerTotalPages : 1);
         numbers.replaceChildren();
         const navigation = document.querySelector('.workspace-page-navigation');
         if (navigation) navigation.hidden = !pagingEnabled || Boolean(catalogSearchQuery);
@@ -1137,11 +1138,11 @@
         const grid = document.getElementById('gameGrid');
         const shouldSpin = lastRenderedPage !== null && lastRenderedPage !== currentPage;
         cards.forEach(card => card.style.display = 'none');
-        const shown = randomMode ? randomCardIds.filter(card => filtered.includes(card)) : (catalogSearchQuery || !pagingEnabled ? filtered : (activeFilter === 'all' ? filtered.filter(card => Number(card.dataset.pageIndex) === currentPage - 1) : filtered.filter((card, i) => i >= (currentPage - 1) * pageSize && i < currentPage * pageSize)));
+        const shown = randomMode ? randomCardIds.filter(card => filtered.includes(card)) : filtered;
         shown.forEach(card => card.style.display = '');
         updateWorkspaceSidebar(shown);
         if (shouldSpin) {
-            const visible = activeFilter === 'all' ? filtered.filter(card => Number(card.dataset.pageIndex) === currentPage - 1) : filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+            const visible = filtered;
             visible.forEach((card, i) => card.style.setProperty('--spin-index', i));
             grid.classList.remove('page-spinning');
             void grid.offsetWidth;
@@ -1202,11 +1203,18 @@
         hideWinToast();
         lastColorMatchSignature = '';
         activeFilter = filter;
+        catalogServerFilter = filter;
         currentPage = 1;
         randomMode = false;
         lastRenderedPage = null;
         document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
-        renderPagination();
+        const requestId = ++catalogRequestSequence;
+        void ensureGamePageLoaded(1, requestId, pagingEnabled ? CATALOG_PAGE_SIZE : CATALOG_UNPAGED_SIZE).then(() => {
+            if (requestId === catalogRequestSequence) renderPagination();
+        }).catch(error => {
+            console.error('Unable to load selected catalog tab:', error);
+            toast('Unable to load this game tab');
+        });
     }
     document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
     renderPagination();
