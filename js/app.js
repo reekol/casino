@@ -659,12 +659,13 @@
         updateSlimView();
     });
     updateSlimView();
+    const supportedCatalogFilters = new Set(['all', 'new', 'favorites']);
     function visibleFilteredCards() {
         return cards.filter(card => {
             if (!randomMode && card.dataset.catalogLoaded !== 'true')
                 return false;
             const tags = card.dataset.tags.split(' '), saved = card.querySelector('.heart').classList.contains('saved');
-            return activeFilter === 'all' || (activeFilter === 'favorites' ? saved : tags.includes(activeFilter));
+            return activeFilter === 'all' || (activeFilter === 'favorites' ? saved : activeFilter === 'new' && tags.includes('new'));
         });
     }
     let lastRenderedPage = null;
@@ -1151,6 +1152,8 @@
         if (!randomMode && currentPage < total) spinToPage(currentPage + 1);
     });
     function applyFilter(filter) {
+        if (!supportedCatalogFilters.has(filter))
+            return;
         hideWinToast();
         lastColorMatchSignature = '';
         activeFilter = filter;
