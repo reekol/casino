@@ -8623,3 +8623,59 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Slim View: turn the existing Play action into a transparent thumbnail overlay. */
+.slim-view #gameGrid .game {
+  position: relative !important;
+}
+.slim-view #gameGrid .game-info .play {
+  position: absolute !important;
+  z-index: 8 !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 38% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 12px 0 0 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  opacity: 1 !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+}
+.slim-view #gameGrid .game-info .play::before {
+  content: "▶";
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding-left: 3px;
+  box-sizing: border-box;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: #080b12a6;
+  color: #ffffffed;
+  font-size: 17px;
+  line-height: 1;
+  text-shadow: 0 1px 3px #000;
+  box-shadow: 0 2px 12px #0005;
+  backdrop-filter: blur(3px);
+  transition: background .2s ease, transform .2s ease, opacity .2s ease;
+}
+.slim-view #gameGrid .game-info .play:hover::before,
+.slim-view #gameGrid .game-info .play:focus-visible::before {
+  background: #080b12d9;
+  transform: scale(1.08);
+}
+.slim-view #gameGrid .game-info .play:focus-visible {
+  outline: 2px solid #ffffffbb;
+  outline-offset: -4px;
+}
