@@ -7093,3 +7093,12 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   border-color: #ff5d9d66;
   box-shadow: 0 0 0 2px #ff5d9d44,0 0 14px #ff5d9d55;
 }
+
+
+/* Slim View play rail sits flush against the card on every edge. */
+.slim-view #gameGrid .game > .play {
+  margin: 0 !important;
+  border-radius: 0;
+  align-self: stretch;
+  justify-self: stretch;
+}
