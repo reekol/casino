@@ -8188,3 +8188,10 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     min-width: min(290px,calc(100vw - 130px)) !important;
   }
 }
+
+
+/* Reserve the search button's original in-flow width while its expanded field overlays it. */
+#filters .game-menu-controls.search-active {
+  padding-left: 42px !important;
+  box-sizing: content-box !important;
+}
