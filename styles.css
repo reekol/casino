@@ -7855,3 +7855,17 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     border-top-right-radius: 0 !important;
   }
 }
+
+
+/* Remove the shared seam line where the tab meets the drawer. */
+@media (max-width:700px) {
+  #games #filters #mobileGameMenuTools {
+    border-left: 0 !important;
+    box-shadow: -18px 0 48px #0009 !important;
+  }
+  #games #filters .mobile-tools-menu-button,
+  #games #filters .mobile-tools-menu-button[aria-expanded="true"] {
+    border-right: 0 !important;
+    box-shadow: -10px 0 28px #0005 !important;
+  }
+}
