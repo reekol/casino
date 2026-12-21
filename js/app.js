@@ -2,7 +2,13 @@
 
 (async () => {
     await (window.i18nReady || Promise.resolve());
+    function updateSelectedGameTabTitle() {
+        const activeTab = document.querySelector('.mobile-menu-navigation .filter.active');
+        const heading = document.getElementById('selectedGameTabTitle');
+        if (heading) heading.textContent = activeTab?.textContent.trim() || 'All Games';
+    }
     document.addEventListener('royalreels:languagechange', () => {
+        updateSelectedGameTabTitle();
         const tr = (key, fallback) => window.t ? window.t(key, fallback) : fallback;
         document.querySelectorAll('.game .play').forEach(button => { button.textContent = tr('play_demo', 'PLAY DEMO ↗'); });
         document.querySelectorAll('.game .heart').forEach(button => { button.setAttribute('aria-label', tr(button.getAttribute('aria-pressed') === 'true' ? 'remove_from_favorites' : 'add_to_favorites', button.getAttribute('aria-pressed') === 'true' ? 'Remove from favorites' : 'Add to favorites')); });
@@ -1065,6 +1071,7 @@
     }
 
     function renderPagination() {
+        updateSelectedGameTabTitle();
         const filtered = visibleFilteredCards(), totalPages = pagingEnabled ? (activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(filtered.length / pageSize))) : 1;
         const openFavoritesButton = document.getElementById('openAllFavorites');
         if (openFavoritesButton) {
