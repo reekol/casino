@@ -271,7 +271,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		activeIntegrations[game.ID] = integration
 	}
 	integrationData, _ := json.MarshalIndent(activeIntegrations, "", "  ")
-	if err := writeCatalogFile(s.root, "integrations.json", append(integrationData, '\\n')); err != nil { return err }
+	if err := writeCatalogFile(s.root, "integrations.json", append(integrationData, '\n')); err != nil { return err }
 
 	pageNames := make([]string, 0, (len(games)+8)/9)
 	for i := 0; i*9 < len(games); i++ {
