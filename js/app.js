@@ -436,7 +436,7 @@
             compareTable.innerHTML = '';
             return;
         }
-        const head = `<thead><tr><th scope="col">Game details</th>${selected.map(g => `<th scope="col"><div class="compare-game-head"><span class="compare-game-symbol">${escapeHtml(g.symbol)}</span><span class="compare-game-name">${escapeHtml(g.name)}</span><button class="compare-remove" type="button" data-remove-compare="${escapeHtml(g.name)}" aria-label="Remove ${escapeHtml(g.name)}" title="Remove">×</button></div></th>`).join('')}</tr></thead>`;
+        const head = `<thead><tr><th scope="col">Game details</th>${selected.map(g => { const thumbnail = g.thumbnail_url || g.default_thumbnail_url || '/thumbnails/default.svg'; return `<th scope="col"><div class="compare-game-head"><img class="compare-game-thumbnail" src="${escapeHtml(thumbnail)}" alt="${escapeHtml(g.name)} thumbnail" loading="lazy" onerror="this.onerror=null;this.src='/thumbnails/default.svg'"><span class="compare-game-name">${escapeHtml(g.name)}</span><button class="compare-remove" type="button" data-remove-compare="${escapeHtml(g.name)}" aria-label="Remove ${escapeHtml(g.name)}" title="Remove">×</button></div></th>`; }).join('')}</tr></thead>`;
         const rows = [
             ['Description', g => escapeHtml(g.descr)],
             ['Rating', g => `<span class="compare-stars" aria-label="${escapeHtml(g.stars)}">${escapeHtml(g.stars)}</span>`],
