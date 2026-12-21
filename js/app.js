@@ -324,10 +324,11 @@
     window.addEventListener('resize', scheduleColorMatchCheck);
     let activeFilter = 'all';
     let cards = [...document.querySelectorAll('.game')];
-    async function ensureGamePageLoaded(pageNumber) {
+    async function ensureGamePageLoaded(pageNumber, requestGuard = null) {
         const index = pageNumber - 1;
         if (index < 0 || index >= catalogServerTotalPages) return;
         const page = await loadGamePage(index);
+        if (requestGuard !== null && requestGuard !== catalogRequestSequence) return;
         // Replace the previous catalog page; paging and searching are server-owned.
         cards.filter(card => card.dataset.catalogLoaded === 'true').forEach(card => card.remove());
         gameData = page.map((game, order) => ({ ...game, __pageIndex: index, __pageOrder: order }));
@@ -654,10 +655,17 @@
             searchInput.value = '';
             catalogSearchQuery = '';
             if (hadQuery) {
+                catalogServerQuery = '';
                 currentPage = 1;
                 randomMode = false;
                 lastRenderedPage = null;
-                renderPagination();
+                const requestId = ++catalogRequestSequence;
+                void ensureGamePageLoaded(1, requestId).then(() => {
+                    if (requestId === catalogRequestSequence) renderPagination();
+                }).catch(error => {
+                    console.error('Unable to reset game search:', error);
+                    toast('Unable to reload games; please try again');
+                });
             }
         }
     });
@@ -668,7 +676,7 @@
         randomMode = false;
         lastRenderedPage = null;
         const requestId = ++catalogRequestSequence;
-        void ensureGamePageLoaded(1).then(() => {
+        void ensureGamePageLoaded(1, requestId).then(() => {
             if (requestId !== catalogRequestSequence) return;
             currentPage = 1;
             renderPagination();
