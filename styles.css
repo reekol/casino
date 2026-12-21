@@ -8165,3 +8165,26 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   z-index: 2;
   flex-shrink: 0;
 }
+
+
+/* Anchor expanded search to the original left edge of its toolbar slot. */
+#filters .game-menu-controls {
+  position: relative;
+}
+#filters .game-menu-controls.search-active .catalog-search-wrap {
+  position: absolute !important;
+  left: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 290px !important;
+  min-width: 290px !important;
+  max-width: min(290px, calc(100vw - 130px)) !important;
+  flex: none !important;
+  z-index: 5;
+}
+@media(max-width:700px) {
+  #filters .game-menu-controls.search-active .catalog-search-wrap {
+    width: min(290px,calc(100vw - 130px)) !important;
+    min-width: min(290px,calc(100vw - 130px)) !important;
+  }
+}
