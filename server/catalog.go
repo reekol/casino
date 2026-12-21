@@ -385,7 +385,7 @@ func (s *server) catalogPage(w http.ResponseWriter, r *http.Request) {
 	if err != nil || page < 1 { page = 1 }
 	pageSize, err := strconv.Atoi(r.URL.Query().Get("page_size"))
 	if err != nil || pageSize < 1 { pageSize = 9 }
-	if pageSize > 36 { pageSize = 36 }
+	if pageSize > 500 { pageSize = 500 }
 
 	s.mu.Lock()
 	defer s.mu.Unlock()
