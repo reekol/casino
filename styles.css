@@ -7558,3 +7558,54 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     justify-content: space-between;
   }
 }
+
+
+/* Mobile menu trigger: a slim, vertical bookshelf-style side label. */
+@media (max-width:700px) {
+  #filters .mobile-tools-menu-button {
+    position: fixed;
+    z-index: 1004;
+    top: 42%;
+    right: 0;
+    order: 20;
+    display: flex;
+    width: 34px;
+    min-width: 34px;
+    height: 112px;
+    min-height: 112px;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+    border: 1px solid color-mix(in srgb,var(--theme-accent,#f7d27a) 72%,#ffffff);
+    border-right: 0;
+    border-radius: 10px 0 0 10px;
+    background:
+      linear-gradient(90deg,#0005,transparent 18%,#ffffff12 48%,#0003),
+      linear-gradient(180deg,
+        color-mix(in srgb,var(--theme-accent,#f7d27a) 34%,var(--theme-panel,#211632)),
+        color-mix(in srgb,var(--theme-panel,#211632) 86%,var(--theme-page,#100b1b)));
+    color: var(--theme-text,#fff);
+    box-shadow: -4px 5px 16px #0008,inset 1px 0 #ffffff35,inset -2px 0 #0005;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: none;
+  }
+  #filters .mobile-tools-menu-button .mobile-menu-button-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: .14em;
+    line-height: 1;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  #filters .mobile-tools-menu-button[aria-expanded="true"] {
+    color: var(--theme-accent,#f7d27a);
+    border-color: var(--theme-accent,#f7d27a);
+    box-shadow: -4px 5px 18px #0009,inset 1px 0 #ffffff45,0 0 14px color-mix(in srgb,var(--theme-accent,#f7d27a) 32%,transparent);
+  }
+}
