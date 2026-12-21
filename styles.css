@@ -7877,3 +7877,26 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     margin-top: 34px;
   }
 }
+
+
+/* Detached menu control: fixed at the top-right, independent of drawer motion. */
+@media (max-width:700px) {
+  #games #filters .mobile-tools-menu-button,
+  #games #filters.mobile-tools-open .mobile-tools-menu-button {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    z-index: 1100;
+    width: 50px !important;
+    min-width: 50px !important;
+    flex-basis: 50px !important;
+    height: 48px;
+    min-height: 48px;
+    border: 1px solid var(--theme-line,#ffffff35) !important;
+    border-radius: 0 0 0 12px !important;
+    box-shadow: -4px 5px 16px #0008, inset 0 1px #ffffff18 !important;
+    transform: none !important;
+    transition: color .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+}
