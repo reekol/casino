@@ -7844,3 +7844,14 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     flex-basis: 50px !important;
   }
 }
+
+
+/* Remove the tab's top edge so it joins the screen edge cleanly. */
+@media (max-width:700px) {
+  #games #filters .mobile-tools-menu-button,
+  #games #filters .mobile-tools-menu-button[aria-expanded="true"] {
+    border-top: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+  }
+}
