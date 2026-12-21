@@ -8741,3 +8741,16 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 .slim-view #gameGrid .game-info .play {
   display: none !important;
 }
+
+/* Slim View: align game title, rating stars and description to the left. */
+.slim-view #gameGrid .game-title {
+  text-align: left !important;
+  justify-self: stretch !important;
+}
+.slim-view #gameGrid .game-meta {
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+.slim-view #gameGrid .game-meta span {
+  text-align: left !important;
+}
