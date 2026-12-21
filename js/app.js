@@ -770,17 +770,50 @@
                     expand.setAttribute('aria-label', 'Open all favorites in Auto Arrange');
                     expand.title = 'Open all favorites in Auto Arrange';
                     expand.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4M2 2l4 4m8-4-4 4m4 8-4-4m-8 4 4-4"/></svg>';
-                    const openFavorites = () => {
-                        const favorites = cards.filter(card => card.querySelector('.heart')?.classList.contains('saved'));
-                        if (!favorites.length) return;
-                        autoArrangeEnabled = true;
-                        updateAutoArrangeSwitch();
-                        favorites.forEach(card => openGame(card));
-                        requestAnimationFrame(() => {
-                            autoArrangeWindows();
-                            document.getElementById('gameWorkspace').classList.add('open');
-                        });
-                        toast(`Opening ${favorites.length} favorite game${favorites.length === 1 ? '' : 's'} in Auto Arrange`);
+                    const openFavorites = async () => {
+                        if (!favoriteGames.size) return;
+                        expand.setAttribute('aria-busy', 'true');
+                        try {
+                            // Load the complete favorites collection from the server,
+                            // independent of the currently displayed catalog page or search.
+                            const params = new URLSearchParams({
+                                page: '1',
+                                page_size: '500',
+                                q: '',
+                                filter: 'favorites',
+                                favorite_names: JSON.stringify([...favoriteGames])
+                            });
+                            const response = await fetch('/api/catalog?' + params.toString(), {
+                                cache: 'no-store',
+                                credentials: 'same-origin'
+                            });
+                            if (!response.ok) throw new Error(`Favorites request failed: ${response.status}`);
+                            const result = await response.json();
+                            if (!result || !Array.isArray(result.games)) throw new Error('Invalid favorites response');
+                            const favorites = result.games;
+                            if (!favorites.length) {
+                                toast('No favorite games found in the catalog');
+                                return;
+                            }
+                            autoArrangeEnabled = true;
+                            updateAutoArrangeSwitch();
+                            favorites.forEach(game => {
+                                const holder = document.createElement('div');
+                                holder.innerHTML = gameCardHTML(game);
+                                const card = holder.firstElementChild;
+                                if (card) openGame(card);
+                            });
+                            requestAnimationFrame(() => {
+                                autoArrangeWindows();
+                                document.getElementById('gameWorkspace').classList.add('open');
+                            });
+                            toast(`Opening ${favorites.length} favorite game${favorites.length === 1 ? '' : 's'} in Auto Arrange`);
+                        } catch (error) {
+                            console.error('Unable to open all favorite games:', error);
+                            toast('Unable to load all favorite games');
+                        } finally {
+                            expand.removeAttribute('aria-busy');
+                        }
                     };
                     expand.addEventListener('click', event => { event.stopPropagation(); openFavorites(); });
                     expand.addEventListener('keydown', event => {
