@@ -8130,3 +8130,25 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   height: 36px;
   padding: 9px;
 }
+
+
+/* Final size match: search bezel is scaled to the OFF indicator disc (34x32px). */
+#filters .catalog-search-wrap:not(.search-active) {
+  width: 42px !important;
+  min-width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  padding: 3px !important;
+  box-sizing: border-box !important;
+}
+#filters .catalog-search-wrap:not(.search-active) .catalog-search-trigger {
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  flex: 0 0 36px !important;
+}
+#filters .catalog-search-wrap:not(.search-active) .catalog-search-trigger svg {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 8px !important;
+}
