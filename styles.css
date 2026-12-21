@@ -9001,3 +9001,67 @@ body.slim-view #gameGrid.games .game-config-meta {
   margin: 0 10px 0 6px !important;
   transform: translateY(3px);
 }
+
+
+/* Slim View card details: keep title, description and RTP in one vertical stack.
+   Use a real grid container instead of display:contents so these lines cannot overlap. */
+body.slim-view #gameGrid.games .game-info {
+  display: grid !important;
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  align-content: center !important;
+  align-items: start !important;
+  justify-items: stretch !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 6px 10px 6px 12px !important;
+  overflow: hidden !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-title,
+body.slim-view #gameGrid.games .game-info > .game-meta,
+body.slim-view #gameGrid.games .game-info > .game-config-meta {
+  grid-column: 1 !important;
+  grid-row: auto !important;
+  align-self: auto !important;
+  justify-self: stretch !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  text-align: left !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-title {
+  font-size: 15px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-meta {
+  display: block !important;
+  line-height: 1.15 !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-meta span {
+  display: block !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-config-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 3px 8px !important;
+  margin-top: 2px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-config-meta b {
+  font-size: 10px !important;
+}
