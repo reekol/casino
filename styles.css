@@ -7833,3 +7833,14 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     flex-basis: 50px;
   }
 }
+
+
+/* Apply the doubled tab width consistently in both drawer states. */
+@media (max-width:700px) {
+  #games > #filters:not(.mobile-tools-open) .mobile-tools-menu-button,
+  #games > #filters.mobile-tools-open .mobile-tools-menu-button {
+    width: 50px !important;
+    min-width: 50px !important;
+    flex-basis: 50px !important;
+  }
+}
