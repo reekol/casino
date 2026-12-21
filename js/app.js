@@ -660,45 +660,6 @@
     });
     updateSlimView();
 
-    const searchTrigger = document.getElementById('catalogSearchTrigger');
-    const searchInput = document.getElementById('catalogSearchInput');
-    const menuControls = document.querySelector('#filters .game-menu-controls');
-    const searchWrap = document.getElementById('catalogSearchWrap');
-    let catalogSearchQuery = '';
-    searchTrigger?.addEventListener('click', async () => {
-        const opening = !searchWrap?.classList.contains('search-active');
-        searchWrap?.classList.toggle('search-active', opening);
-        menuControls?.classList.toggle('search-active', opening);
-        if (!searchInput || !searchTrigger) return;
-        searchInput.hidden = !opening;
-        searchTrigger.setAttribute('aria-label', opening ? 'Close game search' : 'Search games');
-        searchTrigger.title = opening ? 'Close search' : 'Search games';
-        searchTrigger.innerHTML = opening
-            ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>'
-            : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>';
-        if (opening) {
-            searchInput.focus();
-            try {
-                for (let page = 1; page <= gamePageFiles.length; page++) await ensureGamePageLoaded(page);
-                cards = [...document.querySelectorAll('.game')];
-                renderPagination();
-            } catch (error) { console.warn('Could not load every catalog page for search:', error); }
-        } else {
-            searchInput.value = '';
-            catalogSearchQuery = '';
-            renderPagination();
-        }
-    });
-    searchInput?.addEventListener('input', () => {
-        catalogSearchQuery = searchInput.value.trim().toLocaleLowerCase();
-        currentPage = 1;
-        randomMode = false;
-        lastRenderedPage = null;
-        renderPagination();
-    });
-    searchInput?.addEventListener('keydown', event => {
-        if (event.key === 'Escape') searchTrigger?.click();
-    });
     const supportedCatalogFilters = new Set(['all', 'new', 'favorites']);
     function visibleFilteredCards() {
         return cards.filter(card => {
@@ -706,8 +667,7 @@
                 return false;
             const tags = card.dataset.tags.split(' '), saved = card.querySelector('.heart').classList.contains('saved');
             const matchesCategory = activeFilter === 'all' || (activeFilter === 'favorites' ? saved : activeFilter === 'new' && tags.includes('new'));
-            const matchesSearch = !catalogSearchQuery || card.dataset.gameName.toLocaleLowerCase().includes(catalogSearchQuery);
-            return matchesCategory && matchesSearch;
+            return matchesCategory;
         });
     }
     let lastRenderedPage = null;
