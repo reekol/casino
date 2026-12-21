@@ -8226,7 +8226,7 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   position: absolute;
   left: 0;
   top: 0;
-  width: min(580px,calc(100vw - 130px));
+  width: min(350px,calc(100vw - 130px));
   height: 42px;
   box-sizing: border-box;
   border: 2px solid #596078;
@@ -8250,7 +8250,7 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   display: block !important;
   left: 44px;
   top: 3px;
-  width: min(526px,calc(100vw - 184px)) !important;
+  width: min(296px,calc(100vw - 184px)) !important;
   min-width: 0 !important;
   height: 36px !important;
   margin: 0 !important;
@@ -8273,9 +8273,9 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 }
 @media(max-width:700px) {
   #filters .game-menu-controls.search-active .catalog-search-wrap::before {
-    width: min(580px,calc(100vw - 110px));
+    width: min(350px,calc(100vw - 110px));
   }
   #filters .game-menu-controls.search-active .catalog-search-wrap .catalog-search-input {
-    width: min(526px,calc(100vw - 164px)) !important;
+    width: min(296px,calc(100vw - 164px)) !important;
   }
 }
