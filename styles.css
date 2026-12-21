@@ -7973,3 +7973,90 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   }
 }
 
+
+
+/* Compact search launcher; active state matches the supplied rounded search-bar reference. */
+#filters .catalog-search-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  transition: width .2s ease,background .2s,border-color .2s;
+}
+#filters .catalog-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #596078;
+  background: transparent;
+  cursor: pointer;
+}
+#filters .catalog-search-trigger svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 7px;
+  border-radius: 50%;
+  fill: none;
+  stroke: #596078;
+  stroke-width: 2;
+  stroke-linecap: round;
+  background: linear-gradient(145deg,#fff,#f0f0f4);
+  box-shadow: 0 1px 4px #0005,inset 0 1px 1px #fff;
+}
+#filters .catalog-search-input[hidden] { display: none !important; }
+#filters .catalog-search-wrap.search-active {
+  width: 290px;
+  min-width: 290px;
+  flex: 0 1 290px;
+  height: 40px;
+  padding: 3px;
+  border-color: #596078;
+  background: #596078;
+  box-shadow: inset 0 1px 3px #0003,0 1px 2px #ffffff12;
+}
+#filters .catalog-search-wrap.search-active .catalog-search-trigger {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+}
+#filters .catalog-search-input {
+  display: block;
+  width: 0;
+  min-width: 0;
+  height: 30px;
+  flex: 1 1 auto;
+  margin-left: 5px;
+  padding: 0 8px;
+  border: 0;
+  outline: 0;
+  color: #f4f4f7;
+  background: transparent;
+  box-shadow: none;
+}
+#filters .catalog-search-input::placeholder { color: #d0d2dc; }
+#filters .game-menu-controls.search-active .paging-toggle { display: none !important; }
+@media(max-width:700px) {
+  #filters .catalog-search-wrap.search-active {
+    width: min(290px,calc(100vw - 130px));
+    min-width: min(290px,calc(100vw - 130px));
+    flex-basis: min(290px,calc(100vw - 130px));
+  }
+}
