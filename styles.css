@@ -8754,3 +8754,10 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 .slim-view #gameGrid .game-meta span {
   text-align: left !important;
 }
+
+/* Catalog page layout: four columns on desktop, responsive two-column mobile. */
+@media (min-width: 701px) {
+  #gameGrid.games {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
