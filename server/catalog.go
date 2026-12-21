@@ -439,7 +439,7 @@ func (s *server) catalogPage(w http.ResponseWriter, r *http.Request) {
 	shuffle := r.URL.Query().Get("shuffle") == "1"
 	if shuffle {
 		// Cryptographically sourced Fisher-Yates shuffle; the category/search
-			// filters above are applied before selecting the random nine.
+		// filters above are applied before selecting the requested page size.
 		for i := len(filtered) - 1; i > 0; i-- {
 			j, randomErr := rand.Int(rand.Reader, big.NewInt(int64(i+1)))
 			if randomErr != nil {
@@ -449,7 +449,6 @@ func (s *server) catalogPage(w http.ResponseWriter, r *http.Request) {
 			swapIndex := int(j.Int64())
 			filtered[i], filtered[swapIndex] = filtered[swapIndex], filtered[i]
 		}
-		pageSize = 9
 		page = 1
 	}
 	totalPages := (total + pageSize - 1) / pageSize
