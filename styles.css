@@ -8679,3 +8679,59 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   outline: 2px solid #ffffffbb;
   outline-offset: -4px;
 }
+
+
+/* Slim view: replace the text launch action with a translucent play overlay on the artwork. */
+.slim-view #gameGrid .game {
+  position: relative;
+}
+.slim-view #gameGrid .game-info .play {
+  position: absolute !important;
+  z-index: 8 !important;
+  left: 19% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #ffffff80 !important;
+  border-radius: 50% !important;
+  background: #10101855 !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 2px 12px #0005 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  opacity: .82;
+  transition: opacity .2s ease, background-color .2s ease, transform .2s ease !important;
+}
+.slim-view #gameGrid .game-info .play::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 13px solid #fff;
+}
+.slim-view #gameGrid .game:hover .game-info .play,
+.slim-view #gameGrid .game-info .play:focus-visible {
+  opacity: 1;
+  background: #10101899 !important;
+  transform: translate(-50%, -50%) scale(1.08) !important;
+}
+@media (max-width:700px) {
+  .slim-view #gameGrid .game-info .play {
+    left: 59px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+  }
+}
