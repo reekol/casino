@@ -36,6 +36,9 @@
     });
     // Load game JSON pages on demand; each page contains up to nine games.
     let gameData = [], winTypes;
+    let catalogServerTotalPages = 1;
+    let catalogServerTotal = 0;
+    let catalogServerQuery = "";
     const gameGrid = document.getElementById('gameGrid');
     // Initialize shared window state before binding any game or custom-link handlers.
     const gameWorkspace = document.getElementById('gameWorkspace');
@@ -72,15 +75,16 @@
         if (!file)
             throw new Error(`Unknown game page ${index + 1}`);
 
-        const response = await fetch(file, { cache: 'no-store' });
+        const params = new URLSearchParams({ page: String(index + 1), page_size: '9', q: catalogServerQuery });
+        const response = await fetch('/api/catalog?' + params.toString(), { cache: 'no-store', credentials: 'same-origin' });
         if (!response.ok)
-            throw new Error(`${file} request failed (${response.status})`);
-
-        const page = await response.json();
-        if (!Array.isArray(page))
-            throw new Error(`${file} must contain a JSON array of games`);
-
-        return page;
+            throw new Error(`Catalog request failed (${response.status})`);
+        const result = await response.json();
+        if (!result || !Array.isArray(result.games) || !Number.isInteger(result.total_pages))
+            throw new Error('Catalog API returned an invalid response');
+        catalogServerTotalPages = result.total_pages;
+        catalogServerTotal = result.total;
+        return result.games;
     }
     try {
         const [firstPage, winResponse] = await Promise.all([gamePageFiles.length ? loadGamePage(0) : Promise.resolve([]), fetch('./win_types.json', { cache: 'no-store' })]);
@@ -322,50 +326,17 @@
     let cards = [...document.querySelectorAll('.game')];
     async function ensureGamePageLoaded(pageNumber) {
         const index = pageNumber - 1;
-        if (index < 0 || index >= gamePageFiles.length)
-            return;
-        // Load exactly the requested page. Numbered pages are independent; visiting page 3
-        // must not fetch page 2 merely because it has not been visited yet.
+        if (index < 0 || index >= catalogServerTotalPages) return;
         const page = await loadGamePage(index);
-        const existingNames = new Map(gameData.map(g => [g.name, g.id]));
-        for (const [order, game] of page.entries()) {
-            if (!game || typeof game.id !== 'string' || typeof game.name !== 'string' || !game.name.trim() || !Array.isArray(game.tags) || !game.colors || typeof game.colors !== 'object')
-                throw new Error(`Invalid game entry in page ${index + 1}`);
-            if (existingNames.has(game.name) && existingNames.get(game.name) !== game.id)
-                throw new Error(`Duplicate game name: ${game.name}`);
-            existingNames.set(game.name, game.id);
-        }
-        const pageIds = new Set(page.map(game => game.id));
-        cards.filter(card => card.dataset.catalogLoaded === 'true' && Number(card.dataset.pageIndex) === index && !pageIds.has(card.dataset.gameId)).forEach(card => {
-            card.remove();
-            const old = gameData.find(game => game.id === card.dataset.gameId);
-            if (old) comparisonSelection.delete(old.name);
-            gameData = gameData.filter(game => game.id !== card.dataset.gameId);
-        });
-        page.forEach((game, order) => {
-            game.__pageIndex = index;
-            game.__pageOrder = order;
-            const existing = gameData.find(g => g.id === game.id);
-            if (existing) Object.assign(existing, game);
-            else gameData.push(game);
-            const oldCard = cards.find(item => item.dataset.gameId === game.id);
-            const wasFavorite = !!oldCard?.querySelector('.heart')?.classList.contains('saved');
-            if (oldCard) oldCard.remove();
-            gameGrid.insertAdjacentHTML('beforeend', gameCardHTML(game));
-            const card = gameGrid.querySelector(`.game[data-game-id="${game.id}"]`);
-            if (card) {
-                card.dataset.catalogLoaded = 'true';
-                card.dataset.pageIndex = String(index);
-                card.dataset.pageOrder = String(order);
-                if (wasFavorite) {
-                    const heart = card.querySelector('.heart');
-                    heart.classList.add('saved');
-                    heart.textContent = '♥';
-                    heart.setAttribute('aria-pressed', 'true');
-                    heart.setAttribute('aria-label', 'Remove from favorites');
-                }
-                bindGameCard(card);
-            }
+        // Replace the previous catalog page; paging and searching are server-owned.
+        cards.filter(card => card.dataset.catalogLoaded === 'true').forEach(card => card.remove());
+        gameData = page.map((game, order) => ({ ...game, __pageIndex: index, __pageOrder: order }));
+        gameGrid.insertAdjacentHTML('beforeend', page.map(gameCardHTML).join(''));
+        [...gameGrid.querySelectorAll('.game')].forEach((card, order) => {
+            card.dataset.catalogLoaded = 'true';
+            card.dataset.pageIndex = String(index);
+            card.dataset.pageOrder = String(order);
+            bindGameCard(card);
         });
         cards = [...document.querySelectorAll('.game')];
     }
@@ -664,22 +635,7 @@
     const searchTrigger = document.getElementById('catalogSearchTrigger');
     const searchInput = document.getElementById('catalogSearchInput');
     let catalogSearchQuery = '';
-    let searchCatalogLoadPromise = null;
-    async function ensureCatalogLoadedForSearch() {
-        if (!searchCatalogLoadPromise) {
-            searchCatalogLoadPromise = (async () => {
-                // Keep normal browsing lazy-loaded. Fetch the remaining JSON pages only
-                // when the user actually searches, so results cover the complete catalog.
-                for (let page = 1; page <= gamePageFiles.length; page++) {
-                    await ensureGamePageLoaded(page);
-                }
-            })().catch(error => {
-                searchCatalogLoadPromise = null;
-                throw error;
-            });
-        }
-        return searchCatalogLoadPromise;
-    }
+    let catalogRequestSequence = 0;
     searchTrigger?.addEventListener('click', () => {
         const opening = !searchWrap.classList.contains('search-active');
         searchWrap.classList.toggle('search-active', opening);
@@ -706,23 +662,20 @@
         }
     });
     searchInput?.addEventListener('input', () => {
-        catalogSearchQuery = searchInput.value.trim().toLocaleLowerCase();
+        catalogSearchQuery = searchInput.value.trim();
+        catalogServerQuery = catalogSearchQuery;
         currentPage = 1;
         randomMode = false;
         lastRenderedPage = null;
-        renderPagination();
-
-        if (catalogSearchQuery) {
-            void ensureCatalogLoadedForSearch().then(() => {
-                // Use the latest query and selected tab after loading completes.
-                currentPage = 1;
-                lastRenderedPage = null;
-                renderPagination();
-            }).catch(error => {
-                console.error('Unable to load the full catalog for search:', error);
-                toast('Unable to search all games; please try again');
-            });
-        }
+        const requestId = ++catalogRequestSequence;
+        void ensureGamePageLoaded(1).then(() => {
+            if (requestId !== catalogRequestSequence) return;
+            currentPage = 1;
+            renderPagination();
+        }).catch(error => {
+            console.error('Unable to search game catalog:', error);
+            toast('Unable to search games; please try again');
+        });
     });
     searchInput?.addEventListener('keydown', event => {
         if (event.key === 'Escape') searchTrigger.click();
@@ -1151,7 +1104,7 @@
 
     function renderPagination() {
         updateSelectedGameTabTitle();
-        const filtered = visibleFilteredCards(), totalPages = pagingEnabled ? (activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(filtered.length / pageSize))) : 1;
+        const filtered = visibleFilteredCards(), totalPages = catalogServerTotalPages;
         const openFavoritesButton = document.getElementById('openAllFavorites');
         if (openFavoritesButton) {
             const favoriteCount = cards.filter(card => card.querySelector('.heart').classList.contains('saved')).length;
@@ -1206,7 +1159,7 @@
         }
     });
     document.getElementById('nextPage').addEventListener('click', () => {
-        const total = activeFilter === 'all' ? gamePageFiles.length : Math.ceil(visibleFilteredCards().length / pageSize);
+        const total = catalogServerTotalPages;
         if (currentPage < total) {
             spinToPage(currentPage + 1);
             document.getElementById('games').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1218,7 +1171,7 @@
         if (!randomMode && currentPage > 1) spinToPage(currentPage - 1);
     });
     document.getElementById('workspaceNextPage').addEventListener('click', () => {
-        const total = activeFilter === 'all' ? gamePageFiles.length : Math.max(1, Math.ceil(visibleFilteredCards().length / pageSize));
+        const total = catalogServerTotalPages;
         if (!randomMode && currentPage < total) spinToPage(currentPage + 1);
     });
     function applyFilter(filter) {
