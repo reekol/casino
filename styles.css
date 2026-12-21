@@ -8395,3 +8395,34 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 #filters .catalog-search-wrap.search-active .catalog-search-input {
   transition: opacity .16s ease .06s, visibility 0s linear 0s !important;
 }
+
+
+/* Slower, clearly visible search collapse and toolbar-control return. */
+#filters .catalog-search-wrap::before {
+  transition:
+    width .68s cubic-bezier(.4,0,.2,1),
+    opacity .42s ease,
+    border-color .3s ease,
+    background .3s ease,
+    box-shadow .3s ease !important;
+}
+#filters .catalog-search-wrap .catalog-search-input {
+  transition:
+    opacity .32s ease,
+    visibility 0s linear .68s !important;
+}
+#filters .catalog-search-wrap.search-active .catalog-search-input {
+  transition:
+    opacity .32s ease .12s,
+    visibility 0s linear 0s !important;
+}
+#filters .game-menu-controls .paging-toggle {
+  transition:
+    opacity .42s ease,
+    visibility 0s linear .42s !important;
+}
+#filters .game-menu-controls.search-active .paging-toggle {
+  transition:
+    opacity .42s ease,
+    visibility 0s linear .42s !important;
+}
