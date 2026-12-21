@@ -202,7 +202,7 @@
                 randomSpinButton.disabled = false;
                 randomSpinButton.classList.remove('win-countdown-active');
                 randomSpinButton.innerHTML = randomSpinButtonMarkup;
-                randomSpinButton.setAttribute('aria-label', 'Spin for nine random games');
+                randomSpinButton.setAttribute('aria-label', 'Spin for sixteen random games');
                 randomSpinButton.title = 'Spin for nine random games';
                 // Restart the pop animation after restoring the button markup.
                 randomSpinButton.classList.remove('spin-ready-pop');
@@ -811,9 +811,9 @@
             const result = await response.json();
             if (!result || !Array.isArray(result.games)) throw new Error('Random catalog response is invalid');
             randomGames = result.games;
-            if (randomGames.length !== 9) {
+            if (randomGames.length !== 16) {
                 toast(randomGames.length
-                    ? 'At least nine games are required in this category to shuffle'
+                    ? 'At least sixteen games are required in this category to shuffle'
                     : 'No games available in this category');
                 return;
             }
@@ -854,8 +854,8 @@
             }
         });
         randomCardIds = randomGames.map(game => byId.get(game.id)).filter(Boolean);
-        if (randomCardIds.length !== 9) {
-            toast('Random shuffle could not resolve all nine games');
+        if (randomCardIds.length !== 16) {
+            toast('Random shuffle could not resolve all sixteen games');
             return;
         }
         currentPage = 1;
@@ -863,7 +863,7 @@
         restoreGameGridOrder();
         const visible = randomCardIds;
         const columns = [];
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 4; i++) {
             const col = document.createElement('div');
             col.className = 'game-column';
             col.style.setProperty('--column-index', i);
@@ -871,7 +871,7 @@
             columns.push(col);
         }
         visible.forEach((card, i) => {
-            const col = columns[i % 3];
+            const col = columns[i % 4];
             if (!col.isConnected) grid.appendChild(col);
             col.appendChild(card);
         });
