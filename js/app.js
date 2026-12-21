@@ -732,6 +732,41 @@
             return matchesCategory && matchesSearch;
         });
     }
+
+    let tabCountRequest = 0;
+    async function updateCatalogTabCounts() {
+        const requestId = ++tabCountRequest;
+        const buttons = [...document.querySelectorAll('.filter[data-filter]')];
+        const favoriteNames = JSON.stringify([...favoriteGames]);
+        const filters = ['all', 'new', 'favorites'];
+        const counts = await Promise.all(filters.map(async filter => {
+            const params = new URLSearchParams({
+                page: '1',
+                page_size: '1',
+                q: catalogServerQuery,
+                filter,
+                favorite_names: favoriteNames
+            });
+            const response = await fetch('/api/catalog?' + params.toString(), {
+                cache: 'no-store',
+                credentials: 'same-origin'
+            });
+            if (!response.ok) throw new Error(`Tab count request failed (${filter}): ${response.status}`);
+            const result = await response.json();
+            if (!result || !Number.isFinite(Number(result.total))) throw new Error(`Invalid tab count for ${filter}`);
+            return Number(result.total);
+        }));
+        if (requestId !== tabCountRequest) return;
+        buttons.forEach(button => {
+            const index = filters.indexOf(button.dataset.filter);
+            if (index < 0) return;
+            const label = button.querySelector('.filter-count') || document.createElement('span');
+            label.className = 'filter-count';
+            label.textContent = String(counts[index]);
+            label.setAttribute('aria-label', `${counts[index]} games`);
+            if (!label.parentNode) button.appendChild(label);
+        });
+    }
     let lastRenderedPage = null;
     let pageSpinTimer = null;
     function restoreGameGridOrder() {
@@ -1168,6 +1203,7 @@
 
     function renderPagination() {
         updateSelectedGameTabTitle();
+        void updateCatalogTabCounts().catch(error => console.warn('Unable to update catalog tab counts:', error));
         const filtered = visibleFilteredCards(), totalPages = catalogServerTotalPages;
         const openFavoritesButton = document.getElementById('openAllFavorites');
         if (openFavoritesButton) {
