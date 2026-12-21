@@ -718,7 +718,7 @@
     let pageSpinTimer = null;
     function restoreGameGridOrder() {
         const grid = document.getElementById('gameGrid');
-        // Unwrap any interrupted reel animation. Random mode preserves the exact 3x3 order from its JSON config;
+        // Unwrap any interrupted reel animation. Random mode preserves the exact 4x4 order from its JSON config;
         // numbered pages return to canonical catalog order.
         grid.classList.remove('page-spinning');
         grid.querySelectorAll('.game-column').forEach(col => col.remove());
@@ -750,22 +750,22 @@
         renderPagination();
         const visible = [...grid.querySelectorAll('.game')].filter(card => card.style.display !== 'none');
         const columns = [];
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 4; i++) {
             const col = document.createElement('div');
             col.className = 'game-column';
             col.style.setProperty('--column-index', i);
             col.style.display = 'contents';
             columns.push(col);
         }
-        // Use CSS display:contents for the regular grid layout while each column gets a 3D transform wrapper.
+        // Use one animated reel per grid column; each reel holds four cards.
         visible.forEach((card, i) => {
-            const col = columns[i % 3];
+            const col = columns[i % 4];
             if (!col.isConnected)
                 grid.appendChild(col);
             col.appendChild(card);
         });
-        // Ensure columns are real grid items during the animation, with each column holding up to 3 cards.
-        grid.style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))';
+        // Ensure four real grid columns during the animation, with each column holding up to 4 cards.
+        grid.style.gridTemplateColumns = 'repeat(4,minmax(0,1fr))';
         columns.forEach((col, i) => {
             col.style.display = 'flex';
             col.style.flexDirection = 'column';
