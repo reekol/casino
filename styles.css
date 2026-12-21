@@ -7118,3 +7118,19 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   align-self: stretch !important;
   justify-self: stretch !important;
 }
+
+
+/* Keep the flush Play rail aligned with the card's rounded outer-right corners. */
+.slim-view #gameGrid .game .play {
+  margin: 0 !important;
+  border-radius: 0 12px 12px 0 !important;
+  box-sizing: border-box;
+  min-height: 0;
+  height: 100%;
+}
+@media (max-width:700px) {
+  .slim-view #gameGrid .game .play {
+    border-top-right-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+  }
+}
