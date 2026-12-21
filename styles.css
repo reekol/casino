@@ -8960,3 +8960,24 @@ body[data-theme="light"] .game-config-meta b {
 .slim-view #gameGrid .game-config-meta > span:first-child {
   flex: 0 0 100%;
 }
+
+
+/* Slim View uses display:contents for .game-info, so position metrics as
+   their own card-grid item beneath the description rather than inline. */
+body.slim-view #gameGrid.games .game-config-meta {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  align-self: end !important;
+  justify-self: stretch !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  margin: 0 10px 5px 12px !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+body.slim-view #gameGrid.games .game-config-meta > span:first-child {
+  flex: 0 0 auto !important;
+}
