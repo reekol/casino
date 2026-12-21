@@ -8813,3 +8813,18 @@ body[data-theme="waterfall"] {
   padding: 0 !important;
   overflow: hidden;
 }
+
+/* Show each selected game's artwork in the comparison table header. */
+.compare-game-thumbnail {
+  display: block;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--theme-line, #ffffff24);
+  background: var(--theme-panel, #13131e);
+}
+.compare-game-head {
+  align-items: center;
+}
