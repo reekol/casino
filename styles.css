@@ -7771,3 +7771,14 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     top: 0 !important;
   }
 }
+
+
+/* Closed state: lift the tab to the title's top edge. Keep open-state docking unchanged. */
+@media (max-width:700px) {
+  #games #filters:not(.mobile-tools-open) .mobile-tools-menu-button {
+    top: 0 !important;
+  }
+  #games #filters.mobile-tools-open .mobile-tools-menu-button {
+    top: 15px !important;
+  }
+}
