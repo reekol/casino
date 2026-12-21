@@ -8072,3 +8072,64 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     width: 150px;
   }
 }
+
+
+/* Match the reference proportions for the catalog search pill only. */
+#filters .catalog-search-trigger {
+  width: 247px;
+  min-width: 247px;
+  flex-basis: 247px;
+  height: 46px;
+  padding: 4px;
+}
+#filters .catalog-search-trigger svg {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+  padding: 9px;
+}
+#filters .game-menu-controls.search-active {
+  min-height: 46px;
+  padding: 4px;
+}
+#filters .game-menu-controls.search-active .catalog-search-trigger {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+}
+#filters .game-menu-controls.search-active .catalog-search-trigger svg {
+  width: 34px;
+  height: 34px;
+}
+#filters .game-menu-controls.search-active .catalog-search-input {
+  height: 34px;
+  width: 196px;
+}
+@media(max-width:700px) {
+  #filters .catalog-search-trigger {
+    width: min(247px,44vw);
+    min-width: min(247px,44vw);
+    flex-basis: min(247px,44vw);
+    height: 42px;
+  }
+  #filters .catalog-search-trigger svg {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    padding: 8px;
+  }
+  #filters .game-menu-controls.search-active {
+    min-height: 42px;
+  }
+  #filters .game-menu-controls.search-active .catalog-search-trigger {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+  #filters .game-menu-controls.search-active .catalog-search-trigger svg {
+    width: 32px;
+    height: 32px;
+  }
+}
