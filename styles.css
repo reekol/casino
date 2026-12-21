@@ -7028,3 +7028,51 @@ body[data-theme="default"] {
     box-shadow: 0 0 10px #ffffff22;
   }
 }
+
+
+/* Favorite and comparison pin share one identical visual treatment. */
+.game-actions-rail .heart,
+.game-actions-rail .compare-pin {
+  color: #fff;
+  background: #08071080;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  box-shadow: none;
+  font-size: 19px;
+  line-height: 1;
+  transform: none !important;
+  filter: none;
+  transition: background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.game-actions-rail .heart:hover,
+.game-actions-rail .compare-pin:hover {
+  transform: none !important;
+}
+.game-actions-rail .heart.saved,
+.game-actions-rail .compare-pin.selected {
+  color: #ff5d9d;
+  background: #40182d;
+  border-color: #ff5d9d66;
+  box-shadow: 0 0 0 2px #ff5d9d44,0 0 14px #ff5d9d55;
+}
+.game-actions-rail .heart:hover:not(.saved),
+.game-actions-rail .compare-pin:hover:not(.selected) {
+  color: #fff;
+  background: #08071080;
+  border-color: #ffffff55;
+}
+@media (hover: hover) and (pointer: fine) {
+  .game-actions-rail .heart:hover:not(.saved),
+  .game-actions-rail .compare-pin:hover:not(.selected) {
+    box-shadow: 0 0 10px #ffffff22;
+  }
+}
+.game-actions-rail .heart:active,
+.game-actions-rail .compare-pin:active {
+  transform: none !important;
+}
+.game-actions-rail .heart:focus-visible,
+.game-actions-rail .compare-pin:focus-visible {
+  outline: 2px solid #ff5d9d;
+  outline-offset: 3px;
+}
