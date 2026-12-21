@@ -664,7 +664,7 @@
     const searchTrigger = document.getElementById('catalogSearchTrigger');
     const searchInput = document.getElementById('catalogSearchInput');
     let catalogSearchQuery = '';
-    searchTrigger?.addEventListener('click', async () => {
+    searchTrigger?.addEventListener('click', () => {
         const opening = !searchWrap.classList.contains('search-active');
         searchWrap.classList.toggle('search-active', opening);
         document.querySelector('#filters .game-menu-controls')?.classList.toggle('search-active', opening);
@@ -675,19 +675,18 @@
             ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>'
             : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>';
         if (opening) {
+            // Opening the field is presentation-only: do not load catalog pages or rerender the grid.
             searchInput.focus();
-            try {
-                for (let page = 1; page <= gamePageFiles.length; page++) await ensureGamePageLoaded(page);
-                cards = [...document.querySelectorAll('.game')];
-                renderPagination();
-            } catch (error) { console.warn('Could not load every catalog page for search:', error); }
         } else {
+            const hadQuery = Boolean(catalogSearchQuery);
             searchInput.value = '';
             catalogSearchQuery = '';
-            currentPage = 1;
-            randomMode = false;
-            lastRenderedPage = null;
-            renderPagination();
+            if (hadQuery) {
+                currentPage = 1;
+                randomMode = false;
+                lastRenderedPage = null;
+                renderPagination();
+            }
         }
     });
     searchInput?.addEventListener('input', () => {
