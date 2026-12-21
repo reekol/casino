@@ -406,11 +406,33 @@ func (s *server) catalogPage(w http.ResponseWriter, r *http.Request) {
 		all = append(all, games...)
 	}
 	needle := strings.ToLower(query)
+	filter := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("filter")))
+	if filter == "" { filter = "all" }
+	if filter != "all" && filter != "new" && filter != "favorites" {
+		writeError(w, http.StatusBadRequest, "invalid catalog filter")
+		return
+	}
+	favoriteNames := map[string]bool{}
+	if raw := r.URL.Query().Get("favorite_names"); raw != "" {
+		var names []string
+		if len(raw) > 16000 || json.Unmarshal([]byte(raw), &names) != nil {
+			writeError(w, http.StatusBadRequest, "invalid favorite list")
+			return
+		}
+		for _, name := range names {
+			if len(name) <= 200 { favoriteNames[strings.ToLower(name)] = true }
+		}
+	}
 	filtered := make([]catalogGame, 0, len(all))
 	for _, game := range all {
-		if needle == "" || strings.Contains(strings.ToLower(game.Name), needle) {
-			filtered = append(filtered, game)
+		if needle != "" && !strings.Contains(strings.ToLower(game.Name), needle) { continue }
+		if filter == "new" {
+			isNew := false
+			for _, tag := range game.Tags { if strings.EqualFold(tag, "new") { isNew = true; break } }
+			if !isNew { continue }
 		}
+		if filter == "favorites" && !favoriteNames[strings.ToLower(game.Name)] { continue }
+		filtered = append(filtered, game)
 	}
 	total := len(filtered)
 	totalPages := (total + pageSize - 1) / pageSize
