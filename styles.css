@@ -8152,3 +8152,16 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   height: 32px !important;
   padding: 8px !important;
 }
+
+
+/* Keep the toolbar switch slots reserved so search expands from its original left edge. */
+#filters .game-menu-controls.search-active .paging-toggle {
+  display: inline-flex !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#filters .game-menu-controls.search-active .catalog-search-wrap {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
