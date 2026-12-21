@@ -7916,3 +7916,29 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     backdrop-filter: blur(14px);
   }
 }
+
+
+/* Pin the selected catalog tab name to the viewport like the menu button. */
+@media (max-width:700px) {
+  #games > .selected-game-tab-title {
+    position: fixed !important;
+    top: 0 !important;
+    left: 14px;
+    right: 60px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 50px;
+    min-height: 50px;
+    margin: 0 !important;
+    padding: 0 8px 7px 2px !important;
+    background: var(--theme-header, #0b252bd1);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--theme-line,#ffffff24);
+  }
+  #games > #gameGrid {
+    margin-top: 62px !important;
+  }
+}
