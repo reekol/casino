@@ -8195,3 +8195,87 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   padding-left: 42px !important;
   box-sizing: content-box !important;
 }
+
+
+/* Final search expansion: keep the launcher in its original flex slot and extend only its visual field to the right. */
+#filters .game-menu-controls.search-active {
+  padding-left: 0 !important;
+  box-sizing: border-box !important;
+}
+#filters .game-menu-controls.search-active .catalog-search-wrap {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 20;
+}
+#filters .game-menu-controls.search-active .catalog-search-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(580px,calc(100vw - 130px));
+  height: 42px;
+  box-sizing: border-box;
+  border: 2px solid #596078;
+  border-radius: 999px;
+  background: #596078;
+  box-shadow: inset 0 1px 3px #0003,0 1px 2px #ffffff12;
+  z-index: 0;
+}
+#filters .game-menu-controls.search-active .catalog-search-wrap .catalog-search-trigger {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  flex: 0 0 36px !important;
+  z-index: 2;
+}
+#filters .game-menu-controls.search-active .catalog-search-wrap .catalog-search-input {
+  position: absolute;
+  display: block !important;
+  left: 44px;
+  top: 3px;
+  width: min(526px,calc(100vw - 184px)) !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  box-sizing: border-box;
+  border: 0 !important;
+  outline: 0 !important;
+  color: #f4f4f7;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 2;
+}
+#filters .game-menu-controls.search-active .catalog-search-wrap .catalog-search-input[hidden] {
+  display: none !important;
+}
+#filters .game-menu-controls.search-active .paging-toggle {
+  visibility: hidden !important;
+  display: inline-flex !important;
+  pointer-events: none !important;
+}
+@media(max-width:700px) {
+  #filters .game-menu-controls.search-active .catalog-search-wrap::before {
+    width: min(580px,calc(100vw - 110px));
+  }
+  #filters .game-menu-controls.search-active .catalog-search-wrap .catalog-search-input {
+    width: min(526px,calc(100vw - 164px)) !important;
+  }
+}
