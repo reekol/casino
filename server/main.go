@@ -27,7 +27,6 @@ const (
 
 var gamePathPattern = regexp.MustCompile(`^/g:([A-Za-z0-9]{8})/?$`)
 var launchTargetPathPattern = regexp.MustCompile(`^/api/launch-target/([A-Za-z0-9]{8})/?$`)
-var integrationModesPathPattern = regexp.MustCompile(`^/api/integration-modes/([A-Za-z0-9]{8})/?$`)
 var validHTTPMethod = regexp.MustCompile(`^[A-Z!#$%&'*+.^_` + "`" + `|~-]+$`)
 
 type gameIntegration struct {
@@ -39,8 +38,6 @@ type gameIntegration struct {
 	Headers      []string `json:"headers"`
 	Body         string   `json:"body"`
 }
-
-type gameIntegrationModes map[string]gameIntegration
 
 type server struct {
 	root       string
@@ -78,7 +75,6 @@ func main() {
 	mux.HandleFunc("/api/catalog", s.catalogPage)
 	mux.HandleFunc("/api/json", s.apiJSON)
 	mux.HandleFunc("/api/json/", s.apiJSON)
-	mux.HandleFunc("/api/integration-modes/", s.integrationModes)
 	mux.Handle("/", s.route())
 
 	addr := env("RR_ADDR", ":8080")
@@ -116,96 +112,27 @@ func (s *server) route() http.Handler {
 			s.gameLaunchTarget(w, r)
 			return
 		}
-		if integrationModesPathPattern.MatchString(r.URL.Path) {
-			s.integrationModes(w, r)
-			return
-		}
 		static.ServeHTTP(w, r)
 	})
 }
 
-func requestedGameMode(r *http.Request) string {
-	return strings.TrimSpace(r.URL.Query().Get("mode"))
-}
-
-func (s *server) loadIntegrationModes(w http.ResponseWriter, gameID string) (gameIntegrationModes, bool) {
+func (s *server) loadGameIntegration(w http.ResponseWriter, gameID string) (gameIntegration, bool) {
 	configPath := filepath.Join(s.root, "integrations.json")
 	configData, err := os.ReadFile(configPath)
 	if err != nil {
 		log.Printf("read integrations.json: %v", err)
 		writeLaunchError(w, http.StatusInternalServerError, "integration configuration is unavailable")
-		return nil, false
+		return gameIntegration{}, false
 	}
-	var integrations map[string]gameIntegrationModes
+	var integrations map[string]gameIntegration
 	if err := json.Unmarshal(configData, &integrations); err != nil {
 		log.Printf("parse integrations.json: %v", err)
 		writeLaunchError(w, http.StatusInternalServerError, "integration configuration is invalid")
-		return nil, false
-	}
-	modes, ok := integrations[gameID]
-	if !ok || len(modes) == 0 {
-		writeLaunchError(w, http.StatusNotFound, "no integration configured for this game")
-		return nil, false
-	}
-	return modes, true
-}
-
-func (s *server) integrationModes(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		w.Header().Set("Allow", http.MethodGet)
-		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
-		return
-	}
-	matches := integrationModesPathPattern.FindStringSubmatch(r.URL.Path)
-	if len(matches) != 2 {
-		http.NotFound(w, r)
-		return
-	}
-	// This endpoint intentionally exposes only state names, never provider URLs, headers or bodies.
-	configPath := filepath.Join(s.root, "integrations.json")
-	data, err := os.ReadFile(configPath)
-	if err != nil {
-		writeError(w, http.StatusInternalServerError, "integration configuration is unavailable")
-		return
-	}
-	var integrations map[string]gameIntegrationModes
-	if err := json.Unmarshal(data, &integrations); err != nil {
-		writeError(w, http.StatusInternalServerError, "integration configuration is invalid")
-		return
-	}
-	modes, ok := integrations[matches[1]]
-	if !ok {
-		writeError(w, http.StatusNotFound, "no integration configured for this game")
-		return
-	}
-	names := make([]string, 0, len(modes))
-	for name := range modes {
-		names = append(names, name)
-	}
-	sort.Strings(names)
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.Header().Set("Cache-Control", "no-store")
-	_ = json.NewEncoder(w).Encode(map[string]any{"game_id": matches[1], "modes": names})
-}
-
-func (s *server) loadGameIntegration(w http.ResponseWriter, gameID, mode string) (gameIntegration, bool) {
-	modes, ok := s.loadIntegrationModes(w, gameID)
-	if !ok {
 		return gameIntegration{}, false
 	}
-	if mode == "" {
-		if _, exists := modes["real"]; exists {
-			mode = "real"
-		} else {
-			for name := range modes {
-				mode = name
-				break
-			}
-		}
-	}
-	cfg, exists := modes[mode]
-	if !exists {
-		writeLaunchError(w, http.StatusBadRequest, "unknown integration mode")
+	cfg, ok := integrations[gameID]
+	if !ok {
+		writeLaunchError(w, http.StatusNotFound, "no demo integration configured for this game")
 		return gameIntegration{}, false
 	}
 	if cfg.Handler == "" {
@@ -232,8 +159,7 @@ func (s *server) gameLaunch(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	mode := requestedGameMode(r)
-	cfg, ok := s.loadGameIntegration(w, matches[1], mode)
+	cfg, ok := s.loadGameIntegration(w, matches[1])
 	if !ok {
 		return
 	}
@@ -250,7 +176,7 @@ func (s *server) gameLaunch(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodHead {
 		return
 	}
-	_, _ = io.WriteString(w, launchCountdownHTML(matches[1], mode, launchTimer))
+	_, _ = io.WriteString(w, launchCountdownHTML(matches[1], launchTimer))
 }
 
 // /api/launch-target/{id} performs the provider integration asynchronously
@@ -266,8 +192,7 @@ func (s *server) gameLaunchTarget(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	mode := requestedGameMode(r)
-	cfg, ok := s.loadGameIntegration(w, matches[1], mode)
+	cfg, ok := s.loadGameIntegration(w, matches[1])
 	if !ok {
 		return
 	}
@@ -356,7 +281,7 @@ func (s *server) resolveGameLaunchURL(r *http.Request, gameID string, cfg gameIn
 	return launchURL, http.StatusOK, ""
 }
 
-func launchCountdownHTML(gameID, mode string, seconds int) string {
+func launchCountdownHTML(gameID string, seconds int) string {
 	// The countdown begins immediately. The provider integration is fetched in parallel.
 	return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -364,20 +289,20 @@ func launchCountdownHTML(gameID, mode string, seconds int) string {
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at center,#24202d 0%,#111018 65%,#09090d 100%);color:#fff;font:16px system-ui,sans-serif}.launch{width:min(92vw,440px);padding:42px 28px;text-align:center;border:1px solid #ffffff20;border-radius:24px;background:#ffffff09;box-shadow:0 24px 80px #0008;backdrop-filter:blur(12px)}h1{font-size:clamp(22px,5vw,30px);margin:0 0 10px}.sub{color:#bcb8c8;margin:0 0 28px}.timer{width:156px;height:156px;margin:0 auto 24px;position:relative;display:grid;place-items:center}.timer svg{position:absolute;inset:0;transform:rotate(-90deg)}.track,.progress{fill:none;stroke-width:7}.track{stroke:#ffffff20}.progress{stroke:#e8b95b;stroke-linecap:round;stroke-dasharray:408.4;stroke-dashoffset:0}.number{font-size:54px;font-weight:750;font-variant-numeric:tabular-nums}.status{color:#e8b95b;font-weight:650;letter-spacing:.08em;text-transform:uppercase;font-size:12px}.fallback{margin-top:22px;color:#aaa;font-size:13px}.fallback a{color:#f2ce83}
 </style></head>
-<body><main class="launch" id="launch" data-game-id="` + html.EscapeString(gameID) + `" data-mode="` + html.EscapeString(mode) + `" data-seconds="` + strconv.Itoa(seconds) + `">
+<body><main class="launch" id="launch" data-game-id="` + html.EscapeString(gameID) + `" data-seconds="` + strconv.Itoa(seconds) + `">
 <h1>Preparing your game</h1><p class="sub">Your game is almost ready</p>
 <div class="timer" aria-live="polite"><svg viewBox="0 0 150 150" aria-hidden="true"><circle class="track" cx="75" cy="75" r="65"></circle><circle class="progress" id="progress" cx="75" cy="75" r="65"></circle></svg><span class="number" id="number">` + strconv.Itoa(seconds) + `</span></div>
 <div class="status" id="status">Connecting to game provider</div><p class="fallback" id="fallback" hidden>If you are not redirected, <a id="manual" href="#">open the game</a>.</p>
 </main><script>
 (()=>{
- const root=document.getElementById('launch'),gameId=root.dataset.gameId,mode=root.dataset.mode,total=Math.max(0,Number(root.dataset.seconds)||0),number=document.getElementById('number'),progress=document.getElementById('progress'),status=document.getElementById('status'),fallback=document.getElementById('fallback'),manual=document.getElementById('manual'),circumference=408.4,started=performance.now(),embedded=window.parent!==window;
+ const root=document.getElementById('launch'),gameId=root.dataset.gameId,total=Math.max(0,Number(root.dataset.seconds)||0),number=document.getElementById('number'),progress=document.getElementById('progress'),status=document.getElementById('status'),fallback=document.getElementById('fallback'),manual=document.getElementById('manual'),circumference=408.4,started=performance.now(),embedded=window.parent!==window;
  let target='',targetReady=false,timerFinished=false,finished=false;
  function maybeFinish(){if(finished||!targetReady||!timerFinished)return;finished=true;status.textContent='Game ready';if(embedded){window.parent.postMessage({type:'rr-countdown-complete'},location.origin);}else{window.location.replace(target);}}
  function setTarget(value){let parsed;try{parsed=new URL(value);}catch{return;}if(!['http:','https:'].includes(parsed.protocol))return;target=parsed.href;targetReady=true;manual.href=target;fallback.hidden=false;if(embedded){window.parent.postMessage({type:'rr-game-preload',target},location.origin);}status.textContent=timerFinished?'Game ready':'Game is loading';maybeFinish();}
  // Start the timer before waiting for the integration endpoint.
  function tick(now){const remaining=Math.max(0,total-(now-started)/1000);number.textContent=String(Math.ceil(remaining));progress.style.strokeDashoffset=String(circumference*(1-remaining/Math.max(total,0.0001)));if(remaining<=0){timerFinished=true;status.textContent=targetReady?'Game ready':'Waiting for game response';maybeFinish();return;}requestAnimationFrame(tick);}
  if(total===0){number.textContent='0';timerFinished=true;}else{requestAnimationFrame(tick);}
- fetch('/api/launch-target/'+encodeURIComponent(gameId)+'?mode='+encodeURIComponent(mode),{cache:'no-store',credentials:'same-origin'}).then(async response=>{const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Provider request failed');if(typeof data.url!=='string')throw new Error('Provider response did not contain a launch URL');setTarget(data.url);}).catch(error=>{status.textContent='Unable to prepare game';const detail=document.createElement('div');detail.style.cssText='margin-top:12px;color:#f2a5a5;font-size:12px';detail.textContent=error.message;root.appendChild(detail);});
+ fetch('/api/launch-target/'+encodeURIComponent(gameId),{cache:'no-store',credentials:'same-origin'}).then(async response=>{const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Provider request failed');if(typeof data.url!=='string')throw new Error('Provider response did not contain a launch URL');setTarget(data.url);}).catch(error=>{status.textContent='Unable to prepare game';const detail=document.createElement('div');detail.style.cssText='margin-top:12px;color:#f2a5a5;font-size:12px';detail.textContent=error.message;root.appendChild(detail);});
  maybeFinish();
 })();
 </script></body></html>`
