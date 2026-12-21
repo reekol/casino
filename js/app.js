@@ -71,6 +71,24 @@
         }
         return config;
     }
+    // Favorites are stored by game name so they survive reloads and catalog page changes.
+    const FAVORITES_STORAGE_KEY = 'royalReelsFavorites';
+    const favoriteGames = new Set();
+    try {
+        const storedFavorites = JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY) || '[]');
+        if (Array.isArray(storedFavorites))
+            storedFavorites.filter(name => typeof name === 'string').forEach(name => favoriteGames.add(name));
+    } catch (error) {
+        console.warn('Unable to restore favorite games:', error);
+    }
+    function persistFavoriteGames() {
+        try {
+            localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...favoriteGames]));
+        } catch (error) {
+            console.warn('Unable to save favorite games:', error);
+            toast('Favorites could not be saved in this browser');
+        }
+    }
     const CATALOG_PAGE_SIZE = 9;
     const CATALOG_UNPAGED_SIZE = 500;
     async function loadGamePage(index, pageSize = CATALOG_PAGE_SIZE) {
@@ -120,24 +138,6 @@
     document.getElementById('maxColorPrize').textContent = `Maximum color prize: GC ${maxColorPrize.toLocaleString()}`;
     const colorPrizeByName = new Map(winTypes.colorPrizes.map(item => [String(item.name).toLowerCase(), Number(item.prize) || 0]));
     const lineTypeById = new Map(winTypes.lineTypes.map(item => [item.id, item]));
-    // Favorites are stored by game name so they survive reloads and catalog page changes.
-    const FAVORITES_STORAGE_KEY = 'royalReelsFavorites';
-    const favoriteGames = new Set();
-    try {
-        const storedFavorites = JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY) || '[]');
-        if (Array.isArray(storedFavorites))
-            storedFavorites.filter(name => typeof name === 'string').forEach(name => favoriteGames.add(name));
-    } catch (error) {
-        console.warn('Unable to restore favorite games:', error);
-    }
-    function persistFavoriteGames() {
-        try {
-            localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...favoriteGames]));
-        } catch (error) {
-            console.warn('Unable to save favorite games:', error);
-            toast('Favorites could not be saved in this browser');
-        }
-    }
     function gameCardHTML(g) { const tr = (key, fallback) => window.t ? window.t(key, fallback) : fallback; const maintenance = g.tags.some(tag => String(tag).toLowerCase() === "maintenance"); return `<article class="game${maintenance ? " game-maintenance" : ""}" data-game-id="${escapeHtml(g.id || '')}" data-launch-url="${escapeHtml(g.launch_url || '')}" data-game-name="${escapeHtml(g.name)}" data-tags="${g.tags.map(escapeHtml).join(' ')}" data-marker-color="${escapeHtml(g.markerColor)}" data-marker-name="${escapeHtml(g.markerColorName)}" style="--marker-color:${escapeHtml(g.markerColor)};${Object.entries(g.colors).map(([k, v]) => `${k}:${escapeHtml(v)}`).join(';')}"><span class="game-color-rail" aria-hidden="true" title="${escapeHtml(g.markerColorName)}"></span><div class="game-art">${maintenance ? '<span class="game-badge game-maintenance-badge">Maintenance</span>' : (g.badge ? `<span class="game-badge">${escapeHtml(g.badge)}</span>` : '')}<img class="game-symbol" src="${escapeHtml(g.thumbnail_url || g.default_thumbnail_url || '/thumbnails/default.svg')}" alt="${escapeHtml(g.name)} ${escapeHtml(tr('game_thumbnail', 'game thumbnail'))}" loading="lazy" onerror="this.onerror=null;this.src='/thumbnails/default.svg'"></div><div class="game-actions-rail"><button class="heart" type="button" aria-label="${escapeHtml(tr('add_to_favorites', 'Add to favorites'))}" aria-pressed="false">♡</button><button class="compare-pin" type="button" aria-label="Add to comparison" title="${escapeHtml(tr('add_to_comparison', 'Add to comparison'))}" aria-pressed="false">📌</button></div><div class="game-info"><div class="game-title">${escapeHtml(g.name)}</div><div class="game-meta"><span>${escapeHtml(g.descr)}</span><strong>${escapeHtml(g.stars)}</strong></div><button class="play">${escapeHtml(tr('play_demo', 'PLAY DEMO ↗'))}</button></div></article>`; }
     gameData.forEach((game, index) => { game.__pageIndex = 0; game.__pageOrder = index; });
     gameGrid.innerHTML = gameData.map(gameCardHTML).join('');
