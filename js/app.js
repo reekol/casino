@@ -1555,6 +1555,8 @@
         focusWindow(win);
         if (autoArrangeEnabled)
             requestAnimationFrame(autoArrangeWindows);
+        // Start the demo launch immediately when the modal is opened.
+        launchDemo();
     }
     function collapseOtherWindows(activeWindow) {
         activeWindow._otherWindowStates = [];
