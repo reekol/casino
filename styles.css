@@ -8735,3 +8735,9 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     min-height: 42px !important;
   }
 }
+
+
+/* Slim view uses the thumbnail itself as the launch surface; hide the old button. */
+.slim-view #gameGrid .game-info .play {
+  display: none !important;
+}
