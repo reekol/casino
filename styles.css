@@ -7430,3 +7430,37 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     transform: none;
   }
 }
+
+
+/* Keep navigation tabs on the left and collect all lobby controls on the right. */
+#filters .game-menu-tools {
+  width: 100%;
+  flex: 1 1 100%;
+  justify-content: flex-start;
+  margin-left: 0;
+  gap: 16px;
+}
+#filters .game-menu-navigation {
+  margin-right: auto;
+  flex: 0 1 auto;
+}
+#filters .game-menu-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+@media (max-width:700px) {
+  #filters .game-menu-tools {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  #filters .game-menu-navigation {
+    margin-right: 0;
+  }
+  #filters .game-menu-controls {
+    display: contents;
+  }
+}
