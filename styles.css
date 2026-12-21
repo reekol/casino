@@ -8766,3 +8766,22 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 #gameGrid.games.random-result-grid {
   grid-template-columns: repeat(var(--random-grid-columns, 4), minmax(0, 1fr)) !important;
 }
+
+/* Prevent theme backgrounds from tiling as the page grows or scrolls. */
+html, body {
+  min-height: 100%;
+}
+
+body,
+body[data-theme="light"],
+body[data-theme="neon"],
+body[data-theme="clear"],
+body[data-theme="granite"],
+body[data-theme="sunset"],
+body[data-theme="waterfall"] {
+  min-height: 100vh;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
