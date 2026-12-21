@@ -29,7 +29,7 @@
     }
   }
 
-  function applyTheme(name) {
+  function applyTheme(name, persist = true) {
     const theme = validThemes.has(name) ? name : 'neon';
     document.body.dataset.theme = theme;
     currentLabel.textContent = window.t ? window.t(theme, validThemes.get(theme)) : validThemes.get(theme);
@@ -42,7 +42,7 @@
     });
 
     try {
-      localStorage.setItem('royalReelsTheme', theme);
+      if (persist) localStorage.setItem('royalReelsTheme', theme);
     } catch (_error) {
       // Theme selection still works when storage is unavailable.
     }
@@ -56,7 +56,16 @@
   } catch (_error) {
     // Use the default theme when storage is unavailable.
   }
-  applyTheme(savedTheme);
+  applyTheme(savedTheme, false);
+
+  // Keep the visible selector and page theme synchronized after browser restore
+  // or when another open tab changes the saved theme.
+  window.addEventListener('pageshow', () => {
+    try { applyTheme(localStorage.getItem('royalReelsTheme') || 'neon', false); } catch (_error) {}
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'royalReelsTheme') applyTheme(event.newValue || 'neon', false);
+  });
 
   trigger.addEventListener('click', () => {
     setMenuOpen(menu.hidden);
