@@ -567,7 +567,13 @@
     // so the card cannot move out from under the cursor or interfere with its buttons.
     const pageSize = 9;
     let currentPage = 1;
+    const PAGING_STORAGE_KEY = 'royalReelsPaging';
     let pagingEnabled = true;
+    try {
+        const savedPaging = localStorage.getItem(PAGING_STORAGE_KEY);
+        if (savedPaging === 'false') pagingEnabled = false;
+        else if (savedPaging === 'true') pagingEnabled = true;
+    } catch (_error) {}
     const pagingToggle = document.getElementById('pagingToggle');
     function updatePagingToggle() {
         if (!pagingToggle) return;
@@ -588,6 +594,9 @@
             }
         }
         pagingEnabled = enabled;
+        try { localStorage.setItem(PAGING_STORAGE_KEY, String(pagingEnabled)); } catch (error) {
+            console.warn('Unable to save pagination preference:', error);
+        }
         randomMode = false;
         currentPage = 1;
         restoreGameGridOrder();
