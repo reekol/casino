@@ -1421,7 +1421,6 @@
             if (autoArrangeEnabled) requestAnimationFrame(autoArrangeWindows);
         }
         win.addEventListener('pointerdown', () => focusWindow(win));
-        makeDraggable(win, win.querySelector('.window-bar'));
         gameWorkspace.appendChild(win);
         openWindows.set(title, win);
         gameWorkspace.classList.add('open');
