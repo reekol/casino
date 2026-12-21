@@ -8446,3 +8446,43 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     display: block !important;
   }
 }
+
+
+/* Mobile sidebar: make the expanded search pill match the toggle rows exactly. */
+@media (max-width:700px) {
+  #filters #mobileGameMenuTools .catalog-search-wrap.search-active {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    flex: 0 0 40px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  #filters #mobileGameMenuTools .catalog-search-wrap.search-active::before {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 40px !important;
+  }
+  #filters #mobileGameMenuTools .catalog-search-wrap.search-active .catalog-search-trigger {
+    top: 3px !important;
+    left: 3px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+  }
+  #filters #mobileGameMenuTools .catalog-search-wrap.search-active .catalog-search-input {
+    left: 43px !important;
+    top: 3px !important;
+    width: calc(100% - 50px) !important;
+    max-width: none !important;
+    height: 34px !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle {
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+}
