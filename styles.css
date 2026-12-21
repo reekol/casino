@@ -8954,3 +8954,9 @@ body[data-theme="light"] .game-config-meta b {
 .slim-view #gameGrid .game-config-meta b {
   font-size: 8px;
 }
+
+
+/* In Slim View, keep RTP on its own line below the game description. */
+.slim-view #gameGrid .game-config-meta > span:first-child {
+  flex: 0 0 100%;
+}
