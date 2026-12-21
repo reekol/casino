@@ -67,6 +67,11 @@
     if (event.key === 'royalReelsTheme') applyTheme(event.newValue || 'neon', false);
   });
 
+  document.addEventListener('royalreels:languagechange', () => {
+    const theme = validThemes.has(document.body.dataset.theme) ? document.body.dataset.theme : 'neon';
+    currentLabel.textContent = window.t ? window.t(theme, validThemes.get(theme)) : validThemes.get(theme);
+  });
+
   trigger.addEventListener('click', () => {
     setMenuOpen(menu.hidden);
   });
