@@ -75,6 +75,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", s.health)
 	mux.HandleFunc("/ws/catalog", s.catalogWebSocket)
+	mux.HandleFunc("/api/catalog", s.catalogPage)
 	mux.HandleFunc("/api/json", s.apiJSON)
 	mux.HandleFunc("/api/json/", s.apiJSON)
 	mux.HandleFunc("/api/integration-modes/", s.integrationModes)
