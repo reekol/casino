@@ -2732,11 +2732,6 @@ body[data-theme] .game-art .compare-pin.selected {
   color: #ff6f8f;
   border-color: #ff6f8f;
 }
-.compare-stars {
-  color: var(--theme-accent,#f7d27a);
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
 .compare-tag {
   display: inline-block;
   margin: 2px 3px 2px 0;
@@ -7149,7 +7144,7 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
 }
 
 
-/* Slim View: bring the rating/category block closer to the game title. */
+/* Slim View: bring the description block closer to the game title. */
 .slim-view #gameGrid .game-meta {
   transform: translateY(-14px);
 }
@@ -8742,7 +8737,7 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
   display: none !important;
 }
 
-/* Slim View: align game title, rating stars and description to the left. */
+/* Slim View: align game title and description to the left. */
 .slim-view #gameGrid .game-title {
   text-align: left !important;
   justify-self: stretch !important;
