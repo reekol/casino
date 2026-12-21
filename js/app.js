@@ -881,8 +881,9 @@
         renderPagination();
         restoreGameGridOrder();
         const visible = randomCardIds;
-        const maxColumns = window.matchMedia('(max-width: 700px)').matches ? 2 : 4;
-        const columnCount = Math.min(maxColumns, Math.ceil(Math.sqrt(visible.length)));
+        // Keep Random on the same catalog grid: 4 columns on desktop, 2 on mobile,
+        // regardless of how many cards the selected category returns.
+        const columnCount = window.matchMedia('(max-width: 700px)').matches ? 2 : 4;
         grid.style.setProperty('--random-grid-columns', String(columnCount));
         grid.classList.add('random-result-grid');
         const columns = [];
@@ -894,7 +895,7 @@
             columns.push(col);
         }
         visible.forEach((card, i) => {
-            const col = columns[i % 4];
+            const col = columns[i % columnCount];
             if (!col.isConnected) grid.appendChild(col);
             col.appendChild(card);
         });
