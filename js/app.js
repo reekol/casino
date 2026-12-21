@@ -555,7 +555,7 @@
         if (pagingEnabled === enabled) return;
         if (!enabled) {
             try {
-                for (let page = 1; page <= gamePageFiles.length; page++) await ensureGamePageLoaded(page);
+                await ensureGamePageLoaded(1, null, 500);
             } catch (error) {
                 console.error('Unable to load all catalog pages:', error);
                 toast('Unable to load all games; paging remains enabled');
@@ -574,15 +574,12 @@
     }
     pagingToggle?.addEventListener('click', () => { void setPagingEnabled(!pagingEnabled); });
 
-    // When paging was disabled in the previous session, load every catalog page
-    // during startup so the saved preference affects the actual game grid as well
-    // as the toggle's displayed state.
+    // Restore the unpaged preference with one larger server request, not one
+    // request per catalog page.
     if (!pagingEnabled) {
         void (async () => {
             try {
-                for (let page = 1; page <= gamePageFiles.length; page++) {
-                    await ensureGamePageLoaded(page);
-                }
+                await ensureGamePageLoaded(1, null, 500);
                 restoreGameGridOrder();
                 renderPagination();
             } catch (error) {
