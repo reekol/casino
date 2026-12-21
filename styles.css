@@ -7624,3 +7624,42 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     border-radius: 10px 0 0 10px;
   }
 }
+
+
+/* Mobile menu tab uses a compact icon; the selected catalog tab gets the freed header area. */
+.mobile-menu-button-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.selected-game-tab-title {
+  display: none;
+}
+@media (max-width:700px) {
+  #filters .mobile-tools-menu-button {
+    height: 112px;
+    min-height: 112px;
+    padding: 10px 0;
+  }
+  #filters .mobile-tools-menu-button .mobile-menu-button-icon {
+    width: 17px;
+    height: 17px;
+    transform: rotate(90deg);
+  }
+  .selected-game-tab-title {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    margin: 8px 0 12px;
+    padding: 0 2px 8px;
+    border-bottom: 1px solid var(--theme-line,#ffffff24);
+    color: var(--theme-text,#fff);
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: .01em;
+  }
+}
