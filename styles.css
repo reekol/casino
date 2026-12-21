@@ -8847,3 +8847,32 @@ body.slim-view #gameGrid.games .game .game-info {
     max-height: 62px !important;
   }
 }
+
+
+/* Compact result counts on the All / New / Favorites tabs. */
+#filters .mobile-menu-navigation .filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#filters .mobile-menu-navigation .filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #ffffff18;
+  color: inherit;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#filters .mobile-menu-navigation .filter.active .filter-count {
+  background: #00e5a02b;
+  color: #baffdf;
+}
