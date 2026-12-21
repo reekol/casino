@@ -8981,3 +8981,16 @@ body.slim-view #gameGrid.games .game-config-meta {
 body.slim-view #gameGrid.games .game-config-meta > span:first-child {
   flex: 0 0 auto !important;
 }
+
+
+/* Slim View: bring RTP closer to the title/description stack and improve legibility. */
+body.slim-view #gameGrid.games .game-config-meta {
+  align-self: center !important;
+  margin: 15px 10px 0 12px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  gap: 3px 8px !important;
+}
+body.slim-view #gameGrid.games .game-config-meta b {
+  font-size: 10px !important;
+}
