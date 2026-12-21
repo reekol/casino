@@ -7663,3 +7663,25 @@ body[data-theme] .game-actions-rail .compare-pin.selected {
     letter-spacing: .01em;
   }
 }
+
+
+/* Compact the bookshelf tab and reserve a narrow gutter so it never covers game cards. */
+@media (max-width:700px) {
+  #filters .mobile-tools-menu-button {
+    width: 25px;
+    min-width: 25px;
+    height: 72px;
+    min-height: 72px;
+    flex-basis: 25px;
+    padding: 7px 0;
+    border-radius: 8px 0 0 8px;
+  }
+  #filters .mobile-tools-menu-button .mobile-menu-button-icon {
+    width: 14px;
+    height: 14px;
+  }
+  #gameGrid {
+    width: calc(100% - 27px);
+    margin-right: 27px;
+  }
+}
