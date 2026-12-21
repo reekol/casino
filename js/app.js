@@ -161,6 +161,14 @@
     function showWinToast(message, prize) { clearTimeout(toastTimer); toastTimer = null; winToastActive = true; winMessageInlineText.textContent = message; winMessageInlinePrize.textContent = `GC ${prize}`; winMessageInline.hidden = false; }
     // A detected win temporarily locks the Random/Spin button and displays a visible 3-2-1 countdown.
     const randomSpinButton = document.getElementById('randomGames');
+    // Keep the colored-prize information visible only while the Spin control is on screen.
+    const linePrizesPanel = document.getElementById('linePrizes');
+    if (linePrizesPanel && randomSpinButton && 'IntersectionObserver' in window) {
+        const spinVisibilityObserver = new IntersectionObserver(([entry]) => {
+            linePrizesPanel.hidden = !(entry && entry.isIntersecting && entry.intersectionRatio > 0);
+        }, { threshold: [0, 0.01] });
+        spinVisibilityObserver.observe(randomSpinButton);
+    }
     const randomSpinButtonMarkup = randomSpinButton.innerHTML;
     let winCooldownInterval = null, winCooldownTimeout = null;
     function startWinCooldown() {
