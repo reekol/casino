@@ -8828,9 +8828,9 @@ body[data-theme="waterfall"] {
 /* Slim view: compact the actual card box, overriding earlier legacy dimensions. */
 body.slim-view #gameGrid.games > .game {
   box-sizing: border-box !important;
-  height: 88px !important;
-  min-height: 88px !important;
-  max-height: 88px !important;
+  height: 78px !important;
+  min-height: 78px !important;
+  max-height: 78px !important;
   align-self: start !important;
   overflow: hidden !important;
 }
@@ -8842,8 +8842,8 @@ body.slim-view #gameGrid.games > .game .game-info {
 }
 @media (max-width:700px) {
   body.slim-view #gameGrid.games > .game {
-    height: 72px !important;
-    min-height: 72px !important;
-    max-height: 72px !important;
+    height: 62px !important;
+    min-height: 62px !important;
+    max-height: 62px !important;
   }
 }
