@@ -232,6 +232,25 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 	for name := range discovered { names = append(names, name) }
 	sort.Strings(names)
 	games := make([]catalogGame, 0, len(names))
+	type gameMetrics struct { RTP, MacRoundMultiplier string }
+	metricsByName := make(map[string]gameMetrics, len(names))
+	var metricsMu sync.Mutex
+	var metricsWG sync.WaitGroup
+	metricsSlots := make(chan struct{}, 8)
+	for _, name := range names {
+		source := discovered[name]
+		metricsWG.Add(1)
+		go func(gameName string, gameSource discoveredGame) {
+			defer metricsWG.Done()
+			metricsSlots <- struct{}{}
+			defer func() { <-metricsSlots }()
+			rtp, multiplier := fetchGameConfiguration(gameSource.ConfigurationURL, gameSource.Href, gameName)
+			metricsMu.Lock()
+			metricsByName[gameName] = gameMetrics{RTP: rtp, MacRoundMultiplier: multiplier}
+			metricsMu.Unlock()
+		}(name, source)
+	}
+	metricsWG.Wait()
 	for _, name := range names {
 		source := discovered[name]
 		game, ok := existing[name]
@@ -245,7 +264,8 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		game.LaunchURL = "/g:"+game.ID
 		game.ThumbnailURL = source.Icon
 		game.CatalogHref = source.Href
-		game.RTP, game.MacRoundMultiplier = fetchGameConfiguration(source.ConfigurationURL, source.Href, name)
+		metrics := metricsByName[name]
+		game.RTP, game.MacRoundMultiplier = metrics.RTP, metrics.MacRoundMultiplier
 		if game.DefaultThumbnail == "" { game.DefaultThumbnail = "/thumbnails/default.svg" }
 		if game.Description != "" { game.Description = source.Description } else if source.Description != "" { game.Description = source.Description }
 		tags := make([]string, 0, len(game.Tags)+1)
