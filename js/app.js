@@ -324,7 +324,7 @@
     window.addEventListener('resize', scheduleColorMatchCheck);
     let activeFilter = 'all';
     let cards = [...document.querySelectorAll('.game')];
-    async function ensureGamePageLoaded(pageNumber, requestGuard = null, pageSize = pagingEnabled ? 9 : 500) {
+    async function ensureGamePageLoaded(pageNumber, requestGuard = null, pageSize = 9) {
         const index = pageNumber - 1;
         if (index < 0 || (pagingEnabled && index >= catalogServerTotalPages)) return;
         const page = await loadGamePage(index, pageSize);
