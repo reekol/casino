@@ -254,27 +254,24 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 	if err := writeCatalogFile(filepath.Dir(registryPath), filepath.Base(registryPath), append(registryData, '\n')); err != nil { return err }
 
 	integrationsPath := filepath.Join(s.root, "integrations.json")
-	integrations := map[string]gameIntegrationModes{}
+	integrations := map[string]gameIntegration{}
 	if data, err := os.ReadFile(integrationsPath); err == nil {
 		if err := json.Unmarshal(data, &integrations); err != nil { return fmt.Errorf("parse integrations.json: %w", err) }
 	} else if !os.IsNotExist(err) { return err }
-	activeIntegrations := make(map[string]gameIntegrationModes, len(games))
+	activeIntegrations := make(map[string]gameIntegration, len(games))
 	for _, game := range games {
-		modes, ok := integrations[game.ID]
-		if !ok { modes = gameIntegrationModes{} }
-		if _, ok := modes["demo"]; !ok {
+		integration, ok := integrations[game.ID]
+		if !ok {
 			timer := 5
-			modes["demo"] = gameIntegration{Handler:"handler_json", HandlerParam:".url", LaunchTimer:&timer, Method:"POST", Endpoint:discovered[game.Name].DemoURL, Headers:[]string{"Content-Type: application/json"}, Body:""}
+			integration = gameIntegration{Handler:"handler_json", HandlerParam:".url", LaunchTimer:&timer, Method:"POST", Endpoint:discovered[game.Name].DemoURL, Headers:[]string{"Content-Type: application/json"}, Body:""}
 		} else {
 			// The provider's label is authoritative for the demo integration URL.
-			demo := modes["demo"]
-			demo.Endpoint = discovered[game.Name].DemoURL
-			modes["demo"] = demo
+			integration.Endpoint = discovered[game.Name].DemoURL
 		}
-		activeIntegrations[game.ID] = modes
+		activeIntegrations[game.ID] = integration
 	}
 	integrationData, _ := json.MarshalIndent(activeIntegrations, "", "  ")
-	if err := writeCatalogFile(s.root, "integrations.json", append(integrationData, '\n')); err != nil { return err }
+	if err := writeCatalogFile(s.root, "integrations.json", append(integrationData, '\\n')); err != nil { return err }
 
 	pageNames := make([]string, 0, (len(games)+8)/9)
 	for i := 0; i*9 < len(games); i++ {
