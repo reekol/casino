@@ -10069,3 +10069,12 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
   background-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* Mobile Slim View: give each compact card a little more vertical height. */
+@media (max-width: 700px) {
+  body.slim-view #gameGrid.games .game {
+    height: 70px !important;
+    min-height: 70px !important;
+    max-height: 70px !important;
+  }
+}
