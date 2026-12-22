@@ -10178,3 +10178,36 @@ body.slim-view #gameGrid.games .game-info > .game-config-meta {
   #gameWorkspace .game-modal-tabs { padding: 6px 7px 0; gap: 3px; }
   #gameWorkspace .game-modal-tab { padding: 8px 10px; font-size: 11px; }
 }
+
+/* Keep the modal tab strip and content visible in the launched-game layout. */
+#gameWorkspace .game-modal.launching-game > .game-modal-tabs {
+  display: flex !important;
+  flex: 0 0 auto !important;
+}
+#gameWorkspace .game-modal.launching-game > .game-modal-content {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  position: relative;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: hidden;
+}
+#gameWorkspace .game-modal.launching-game .game-modal-content > .game-modal-panel {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
+#gameWorkspace .game-modal.launching-game .game-modal-content > .game-launch-frame {
+  display: block !important;
+}
+#gameWorkspace .game-modal.launching-game .game-modal-content > .game-modal-external-frame {
+  display: block !important;
+}
+#gameWorkspace .game-modal.launching-game .game-modal-content > .game-modal-panel[hidden] {
+  display: none !important;
+}
+#gameWorkspace .game-modal.launching-game.modal-collapsed > .game-modal-tabs,
+#gameWorkspace .game-modal.launching-game.modal-collapsed > .game-modal-content {
+  display: none !important;
+}
