@@ -9873,3 +9873,35 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
 .win-message-inline[hidden] {
   display: none !important;
 }
+
+/* Match the win banner's glow to the winning marker color from win_types.json. */
+.win-message-inline {
+  border-color: color-mix(in srgb, var(--win-glow-color, #ffc45e) 88%, #ffffff) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--win-glow-color, #ffc45e) 24%, transparent), transparent 76%),
+    linear-gradient(135deg, color-mix(in srgb, var(--win-glow-color, #ffc45e) 13%, #20132a), #20132a 75%) !important;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--win-glow-color, #ffc45e) 30%, transparent),
+    0 0 24px color-mix(in srgb, var(--win-glow-color, #ffc45e) 58%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--win-glow-color, #ffc45e) 14%, transparent) !important;
+  animation: winInlineColorPulse 1.7s ease-in-out infinite alternate !important;
+}
+@keyframes winInlineColorPulse {
+  from {
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--win-glow-color, #ffc45e) 26%, transparent),
+      0 0 18px color-mix(in srgb, var(--win-glow-color, #ffc45e) 44%, transparent),
+      inset 0 0 12px color-mix(in srgb, var(--win-glow-color, #ffc45e) 10%, transparent);
+  }
+  to {
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--win-glow-color, #ffc45e) 52%, transparent),
+      0 0 32px color-mix(in srgb, var(--win-glow-color, #ffc45e) 78%, transparent),
+      inset 0 0 22px color-mix(in srgb, var(--win-glow-color, #ffc45e) 20%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .win-message-inline {
+    animation: none !important;
+  }
+}
