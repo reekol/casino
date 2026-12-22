@@ -1585,7 +1585,7 @@ footer strong {
     gap: 11px;
   }
   .game-art {
-    height: 140px;
+    height: 70px;
   }
   .game-symbol {
     font-size: 62px;
@@ -5849,7 +5849,7 @@ body[data-theme="default"] {
     min-height: 150px !important;
     margin: 0;
   }
-  #gameWorkspace .game-modal .modal-thumbnail { width: min(54vw, 190px) !important; height: 140px !important; }
+  #gameWorkspace .game-modal .modal-thumbnail { width: min(54vw, 190px) !important; height: 70px !important; }
   #gameWorkspace .game-modal .modal-copy { min-height: 0; padding: 14px; }
   #gameWorkspace .game-modal .modal-copy h2 { font-size: 21px; }
   #gameWorkspace .game-modal .modal-actions,
@@ -6023,8 +6023,8 @@ body[data-theme="default"] {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  width: 140px;
-  min-width: 140px;
+  width: 70px;
+  min-width: 70px;
   height: 40px;
   min-height: 40px;
   box-sizing: border-box;
@@ -6092,8 +6092,8 @@ body[data-theme="default"] {
 }
 @media(max-width:520px) {
   .paging-toggle.arrange-switch {
-    width: 140px;
-    min-width: 140px;
+    width: 70px;
+    min-width: 70px;
     height: 38px;
     min-height: 38px;
     padding-left: 11px;
@@ -6239,7 +6239,7 @@ body[data-theme="default"] {
 
 /* Slim view refinements: compact horizontal game tile matching the reference layout. */
 .slim-view #gameGrid .game {
-  grid-template-columns: 140px minmax(0,1fr);
+  grid-template-columns: 70px minmax(0,1fr);
   min-height: 150px;
   height: 150px;
   border: 1px solid color-mix(in srgb,var(--theme-accent,#00e5a0) 38%,#ffffff22);
@@ -9442,8 +9442,8 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
   position: relative !important;
   display: inline-flex !important;
   align-items: center !important;
-  width: 140px !important;
-  min-width: 140px !important;
+  width: 70px !important;
+  min-width: 70px !important;
   height: 40px !important;
   min-height: 40px !important;
   box-sizing: border-box !important;
