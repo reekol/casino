@@ -9741,3 +9741,19 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     right: auto !important;
   }
 }
+
+/* Mobile drawer: both switches span the same full width as the search field. */
+@media (max-width: 700px) {
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch {
+    display: inline-flex !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    box-sizing: border-box !important;
+    border-radius: 999px !important;
+  }
+}
