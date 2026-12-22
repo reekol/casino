@@ -9811,3 +9811,27 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
 #mobileGameMenuTools .theme-picker-menu {
   z-index: 1401 !important;
 }
+
+/* Mobile dropdown stacking: elevate the entire open selector above its sibling row. */
+@media (max-width: 700px) {
+  #filters #mobileGameMenuTools {
+    position: absolute !important;
+    isolation: isolate !important;
+  }
+  #filters #mobileGameMenuTools .language-picker-wrap,
+  #filters #mobileGameMenuTools .theme-picker-wrap {
+    position: relative !important;
+    z-index: 1 !important;
+    overflow: visible !important;
+  }
+  #filters #mobileGameMenuTools .language-picker-wrap.is-open,
+  #filters #mobileGameMenuTools .theme-picker-wrap.is-open {
+    z-index: 10000 !important;
+  }
+  #filters #mobileGameMenuTools .language-picker-menu,
+  #filters #mobileGameMenuTools .theme-picker-menu {
+    position: absolute !important;
+    z-index: 10001 !important;
+    isolation: isolate !important;
+  }
+}
