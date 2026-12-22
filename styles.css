@@ -9344,3 +9344,94 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     left: 3px !important;
   }
 }
+
+/* Definitive switch layout: keep both glyphs in normal flex flow.
+   This replaces the legacy absolute-positioned state badge rules. */
+#filters .paging-toggle.arrange-switch {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 10px 0 12px !important;
+  overflow: hidden !important;
+}
+#filters .paging-toggle .arrange-switch-label {
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+}
+#filters .paging-toggle .control-label-icon {
+  position: static !important;
+  display: block !important;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+#filters .paging-toggle .paging-toggle-state,
+#filters .paging-toggle .slim-view-toggle-state {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+#filters .paging-toggle .state-icon {
+  display: none !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+#filters .paging-toggle.is-enabled .state-icon-on,
+#filters .paging-toggle:not(.is-enabled) .state-icon-off {
+  display: block !important;
+}
+@media (max-width: 700px) {
+  #filters #mobileGameMenuTools .paging-toggle.arrange-switch {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 10px 0 12px !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle .arrange-switch-label {
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle .paging-toggle-state,
+  #filters #mobileGameMenuTools .paging-toggle .slim-view-toggle-state {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+  }
+}
