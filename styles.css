@@ -10119,3 +10119,62 @@ body.slim-view #gameGrid.games .game-info > .game-config-meta {
     grid-template-columns: 104px 40px minmax(0, 1fr) !important;
   }
 }
+
+/* Per-game modal views: Demo plus the optional container-label destinations. */
+#gameWorkspace .game-modal-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 5px;
+  padding: 8px 12px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border, rgba(255,255,255,.12));
+  background: var(--panel, rgba(10,14,24,.94));
+}
+#gameWorkspace .game-modal-tab {
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 9px 14px;
+  color: var(--muted, #aab3c5);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#gameWorkspace .game-modal-tab:hover { color: var(--text, #fff); background: rgba(255,255,255,.06); }
+#gameWorkspace .game-modal-tab.active {
+  color: var(--accent, #ffc45e);
+  border-color: var(--border, rgba(255,255,255,.16));
+  background: rgba(255,255,255,.06);
+  box-shadow: inset 0 2px 0 var(--accent, #ffc45e);
+}
+#gameWorkspace .game-modal-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+#gameWorkspace .game-modal-content > .game-modal-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+}
+#gameWorkspace .game-modal-external-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  background: #080b12;
+}
+#gameWorkspace .game-modal-panel[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  #gameWorkspace .game-modal-tabs { padding: 6px 7px 0; gap: 3px; }
+  #gameWorkspace .game-modal-tab { padding: 8px 10px; font-size: 11px; }
+}
