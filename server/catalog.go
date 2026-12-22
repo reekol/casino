@@ -158,6 +158,16 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 			BroadcastReceiverURL: strings.TrimSpace(labels[catalogLabelPrefix+"broadcastReceiver"]),
 			Running: strings.EqualFold(container.State, "running"),
 		}
+		// Optional modal destinations must never make an otherwise valid game disappear.
+		// Their frontend template path may differ from the Docker container name.
+		if game.ConfigurationURL != "" && !validOptionalCatalogURL(game.ConfigurationURL, "/configuration") {
+			log.Printf("ignoring invalid optional configuration URL for %s", name)
+			game.ConfigurationURL = ""
+		}
+		if game.BroadcastReceiverURL != "" && !validOptionalCatalogURL(game.BroadcastReceiverURL, "/broadcastReceiver") {
+			log.Printf("ignoring invalid optional broadcast receiver URL for %s", name)
+			game.BroadcastReceiverURL = ""
+		}
 		if err := validateCatalogGame(game); err != nil {
 			log.Printf("ignoring catalog labels for %s: %v (required labels: %sname, %sicon, %shref, %sintegUrlDemo)", name, err, catalogLabelPrefix, catalogLabelPrefix, catalogLabelPrefix, catalogLabelPrefix)
 			continue
@@ -184,6 +194,15 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 	return err
 }
 
+func validOptionalCatalogURL(raw, suffix string) bool {
+	u, err := url.Parse(strings.TrimSpace(raw))
+	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
+		return false
+	}
+	path := strings.TrimRight(u.Path, "/")
+	return strings.HasSuffix(path, suffix)
+}
+
 func validateCatalogGame(g discoveredGame) error {
 	check := func(raw, suffix string) error {
 		u, err := url.Parse(raw)
@@ -198,12 +217,6 @@ func validateCatalogGame(g discoveredGame) error {
 	if err := check(g.Icon, "/ui/build/assets/thumbnail.avif"); err != nil { return fmt.Errorf("icon: %w", err) }
 	if err := check(g.Href, "/demoInteg"); err != nil { return fmt.Errorf("href: %w", err) }
 	if err := check(g.DemoURL, "/demoPlayApi"); err != nil { return fmt.Errorf("integUrlDemo: %w", err) }
-	if g.ConfigurationURL != "" {
-		if err := check(g.ConfigurationURL, "/configuration"); err != nil { return fmt.Errorf("configuration: %w", err) }
-	}
-	if g.BroadcastReceiverURL != "" {
-		if err := check(g.BroadcastReceiverURL, "/broadcastReceiver"); err != nil { return fmt.Errorf("broadcastReceiver: %w", err) }
-	}
 	return nil
 }
 
