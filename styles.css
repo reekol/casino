@@ -9065,3 +9065,21 @@ body.slim-view #gameGrid.games .game-info > .game-config-meta {
 body.slim-view #gameGrid.games .game-info > .game-config-meta b {
   font-size: 10px !important;
 }
+
+
+/* Mobile drawer tabs: selected and unselected states share identical styling. */
+@media (max-width:700px) {
+  #filters #mobileGameMenuTools .mobile-menu-navigation .filter,
+  #filters #mobileGameMenuTools .mobile-menu-navigation .filter.active,
+  #filters #mobileGameMenuTools .mobile-menu-navigation .filter:hover {
+    color: color-mix(in srgb,var(--theme-text,#f7edf5) 66%,transparent) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #filters #mobileGameMenuTools .mobile-menu-navigation .filter::after,
+  #filters #mobileGameMenuTools .mobile-menu-navigation .filter.active::after {
+    opacity: 0 !important;
+    transform: none !important;
+  }
+}
