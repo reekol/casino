@@ -9262,3 +9262,85 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
 .paging-toggle:not(.is-enabled) .state-icon-off {
   display: block;
 }
+
+/* Final toolbar switch layout: center both icons and keep the state badge
+   anchored symmetrically at the end opposite the main control icon. */
+#filters .paging-toggle.arrange-switch {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+#filters .paging-toggle .arrange-switch-label {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 44px 0 13px !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+#filters .paging-toggle .control-label-icon {
+  display: block !important;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+}
+#filters .paging-toggle .paging-toggle-state,
+#filters .paging-toggle .slim-view-toggle-state {
+  position: absolute !important;
+  top: 50% !important;
+  right: 3px !important;
+  left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  flex: 0 0 32px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translateY(-50%) !important;
+  border-radius: 50% !important;
+  line-height: 1 !important;
+}
+#filters .paging-toggle:not(.is-enabled) .paging-toggle-state,
+#filters .paging-toggle:not(.is-enabled) .slim-view-toggle-state {
+  right: auto !important;
+  left: 3px !important;
+}
+#filters .paging-toggle .state-icon {
+  display: none !important;
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 18px !important;
+  margin: 0 !important;
+}
+#filters .paging-toggle.is-enabled .state-icon-on,
+#filters .paging-toggle:not(.is-enabled) .state-icon-off {
+  display: block !important;
+}
+@media (max-width: 700px) {
+  #filters #mobileGameMenuTools .paging-toggle .arrange-switch-label {
+    padding-right: 44px !important;
+    padding-left: 13px !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle .paging-toggle-state,
+  #filters #mobileGameMenuTools .paging-toggle .slim-view-toggle-state {
+    top: 50% !important;
+    right: 3px !important;
+    left: auto !important;
+    transform: translateY(-50%) !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle:not(.is-enabled) .paging-toggle-state,
+  #filters #mobileGameMenuTools .paging-toggle:not(.is-enabled) .slim-view-toggle-state {
+    right: auto !important;
+    left: 3px !important;
+  }
+}
