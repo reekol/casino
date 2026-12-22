@@ -372,14 +372,41 @@ func fetchGameConfiguration(raw, gameHref, gameName string) (string, string, str
 }
 
 func findConfigurationMetric(value any, wanted string) string {
+	normalize := func(key string) string {
+		return strings.ToLower(strings.NewReplacer("_", "", "-", "", " ", "").Replace(key))
+	}
+	readScalar := func(value any) string {
+		switch v := value.(type) {
+		case json.Number:
+			return v.String()
+		case string:
+			return strings.TrimSpace(v)
+		}
+		return ""
+	}
 	switch item := value.(type) {
 	case map[string]any:
 		for key, child := range item {
-			normalized := strings.ToLower(strings.NewReplacer("_", "", "-", "", " ", "").Replace(key))
+			normalized := normalize(key)
 			if normalized == wanted {
-				switch v := child.(type) {
-				case json.Number: return v.String()
-				case string: return strings.TrimSpace(v)
+				if result := readScalar(child); result != "" { return result }
+			}
+			// Support dimensions nested under a Config object, e.g.
+			// "Config": {"Height": 3, "number of reels": 5}.
+			if normalized == "config" {
+				if config, ok := child.(map[string]any); ok {
+					nestedKey := ""
+					switch wanted {
+					case "configheight":
+						nestedKey = "height"
+					case "confignumberofreels":
+						nestedKey = "numberofreels"
+					}
+					for configKey, configValue := range config {
+						if normalize(configKey) == nestedKey {
+							if result := readScalar(configValue); result != "" { return result }
+						}
+					}
 				}
 			}
 		}
