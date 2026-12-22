@@ -160,10 +160,7 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 		}
 		// Optional modal destinations are taken verbatim from the Docker labels.
 		// The operator-provided URLs are not validated or rewritten.
-		if err := validateCatalogGame(game); err != nil {
-			log.Printf("ignoring catalog labels for %s: %v (required labels: %sname, %sicon, %shref, %sintegUrlDemo)", name, err, catalogLabelPrefix, catalogLabelPrefix, catalogLabelPrefix, catalogLabelPrefix)
-			continue
-		}
+
 		if game.Running { runningGames++ } else { stoppedGames++ }
 		if previous, ok := discovered[name]; !ok || game.Running { discovered[name] = game } else { _ = previous }
 	}
@@ -186,22 +183,7 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 	return err
 }
 
-func validateCatalogGame(g discoveredGame) error {
-	check := func(raw, suffix string) error {
-		u, err := url.Parse(raw)
-		if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
-			return fmt.Errorf("label URL must be an absolute HTTPS URL")
-		}
-		if !strings.HasSuffix(u.Path, suffix) || !strings.Contains(u.Path, "/fe/"+g.Name+"/") {
-			return fmt.Errorf("label URL has an unexpected path")
-		}
-		return nil
-	}
-	if err := check(g.Icon, "/ui/build/assets/thumbnail.avif"); err != nil { return fmt.Errorf("icon: %w", err) }
-	if err := check(g.Href, "/demoInteg"); err != nil { return fmt.Errorf("href: %w", err) }
-	if err := check(g.DemoURL, "/demoPlayApi"); err != nil { return fmt.Errorf("integUrlDemo: %w", err) }
-	return nil
-}
+
 
 func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) error {
 	registryPath := env("RR_CATALOG_REGISTRY", filepath.Join(s.root, "game_registry.json"))
