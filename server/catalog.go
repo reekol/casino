@@ -358,16 +358,24 @@ func fetchGameConfiguration(raw, href string, gameName string) (string, string, 
 		Timeout: 5 * time.Second,
 	}
 	resp, err := client.Get(requestURL)
-	if err != nil { log.Printf("read configuration for %s: %v", gameName, err); return "", "", "", "" }
+	if err != nil { log.Printf("read configuration for %s from %q: %v", gameName, requestURL, err); return "", "", "", "" }
 	defer resp.Body.Close()
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 { return "", "", "", "" }
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		log.Printf("read configuration for %s from %q: HTTP %d", gameName, requestURL, resp.StatusCode)
+		return "", "", "", ""
+	}
 	data, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20+1))
 	if err != nil || len(data) > 1<<20 { return "", "", "", "" }
 	decoder := json.NewDecoder(strings.NewReader(string(data)))
 	decoder.UseNumber()
 	var payload any
 	if decoder.Decode(&payload) != nil { return "", "", "", "" }
-	return findConfigurationMetric(payload, "rtp"), findConfigurationMetric(payload, "macroundmultiplier"), findEngineGridMetric(payload, "height"), findEngineGridMetric(payload, "reels")
+	rtp := findConfigurationMetric(payload, "rtp")
+	multiplier := findConfigurationMetric(payload, "macroundmultiplier")
+	height := findEngineGridMetric(payload, "height")
+	reels := findEngineGridMetric(payload, "reels")
+	log.Printf("configuration metrics for %s: RTP=%q reels=%q height=%q", gameName, rtp, reels, height)
+	return rtp, multiplier, height, reels
 }
 
 
