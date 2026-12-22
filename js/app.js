@@ -698,6 +698,9 @@
     const mobileSearchMedia = window.matchMedia('(max-width: 700px)');
     function syncMobileSearchState() {
         const mobile = mobileSearchMedia.matches;
+        // The header title is visible only in mobile layout. Populate it when
+        // crossing the breakpoint, even if the user has not selected a tab.
+        updateSelectedGameTabTitle();
         searchWrap?.classList.toggle('search-active', mobile || searchWrap.dataset.desktopExpanded === 'true');
         document.querySelector('#filters .game-menu-controls')?.classList.toggle('search-active', mobile || searchWrap?.dataset.desktopExpanded === 'true');
         if (searchInput) searchInput.hidden = false;
@@ -843,6 +846,9 @@
                 expand.hidden = counts[index] === 0;
             }
         });
+        // Counts are populated asynchronously; refresh the fixed mobile header
+        // only after the active tab's count has been inserted.
+        updateSelectedGameTabTitle();
     }
     let lastRenderedPage = null;
     let pageSpinTimer = null;
