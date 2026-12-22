@@ -106,18 +106,32 @@
     }
     const CATALOG_PAGE_SIZE = 16;
     const CATALOG_UNPAGED_SIZE = 500;
-    async function loadGamePage(index, pageSize = CATALOG_PAGE_SIZE) {
-        const file = gamePageFiles[index];
-        if (!file)
-            throw new Error(`Unknown game page ${index + 1}`);
+    async function loadGamePage(index, pageSize = CATALOG_PAGE_SIZE, requestGuard = null) {
+        if (index < 0)
+            throw new Error('Invalid catalog page');
 
-        const params = new URLSearchParams({ page: String(index + 1), page_size: String(pageSize), q: catalogServerQuery, filter: catalogServerFilter, favorite_names: JSON.stringify([...favoriteGames]) });
-        const response = await fetch('/api/catalog?' + params.toString(), { cache: 'no-store', credentials: 'same-origin' });
+        const params = new URLSearchParams({
+            page: String(index + 1),
+            page_size: String(pageSize),
+            q: catalogServerQuery,
+            filter: catalogServerFilter,
+            favorite_names: JSON.stringify([...favoriteGames])
+        });
+        const response = await fetch('/api/catalog?' + params.toString(), {
+            cache: 'no-store',
+            credentials: 'same-origin'
+        });
         if (!response.ok)
             throw new Error(`Catalog request failed (${response.status})`);
         const result = await response.json();
-        if (!result || !Array.isArray(result.games) || !Number.isInteger(result.total_pages))
+        if (!result || !Array.isArray(result.games) || !Number.isInteger(result.total_pages) ||
+            !Number.isInteger(result.total) || !Number.isInteger(result.page_size))
             throw new Error('Catalog API returned an invalid response');
+
+        // Ignore stale responses completely; they must not overwrite the page
+        // count belonging to a newer search, tab, or paging-mode request.
+        if (requestGuard !== null && requestGuard !== catalogRequestSequence)
+            return null;
         catalogServerTotalPages = result.total_pages;
         catalogServerTotal = result.total;
         return result.games;
@@ -352,8 +366,8 @@
         const index = pageNumber - 1;
         if (index < 0) return;
 
-        const page = await loadGamePage(index, pageSize);
-        if (requestGuard !== null && requestGuard !== catalogRequestSequence) return;
+        const page = await loadGamePage(index, pageSize, requestGuard);
+        if (page === null || (requestGuard !== null && requestGuard !== catalogRequestSequence)) return;
 
         // A catalog response is a replacement, never an append. Remove cards
         // from the grid itself so stale card arrays or animation wrappers
