@@ -10026,3 +10026,18 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     background: color-mix(in srgb, var(--theme-accent, #55f7ff) 13%, var(--theme-panel, #211326)) !important;
   }
 }
+
+/* Mobile selected-tab header displays the active tab's icon, not its text label. */
+@media (max-width: 700px) {
+  #games > .selected-game-tab-title .selected-game-tab-icon {
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+    flex: 0 0 22px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+}
