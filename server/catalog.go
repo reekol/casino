@@ -372,56 +372,56 @@ func fetchGameConfiguration(raw, href string, gameName string) (string, string, 
 	if decoder.Decode(&payload) != nil { return "", "", "", "" }
 	rtp := findConfigurationMetric(payload, "rtp")
 	multiplier := findConfigurationMetric(payload, "macroundmultiplier")
-	height := findEngineGridMetric(payload, "height")
-	reels := findEngineGridMetric(payload, "reels")
+	height, reels := extractEngineGridMetrics(data)
 	log.Printf("configuration metrics for %s: RTP=%q reels=%q height=%q", gameName, rtp, reels, height)
 	return rtp, multiplier, height, reels
 }
 
+// extractEngineGridMetrics reads the grid dimensions from the engine object
+// returned by the configuration label, e.g. engine.Height and len(engine.Reels).
+// RawMessage keeps extraction independent of JSON number decoding settings.
+func extractEngineGridMetrics(data []byte) (height, reels string) {
+	var root map[string]json.RawMessage
+	if err := json.Unmarshal(data, &root); err != nil {
+		return "", ""
+	}
 
-func findEngineGridMetric(value any, wanted string) string {
-	switch item := value.(type) {
-	case map[string]any:
-		for key, child := range item {
-			if strings.EqualFold(key, "engine") {
-				if engine, ok := child.(map[string]any); ok {
-					switch wanted {
-					case "height":
-						for engineKey, engineValue := range engine {
-							if strings.EqualFold(engineKey, "height") {
-								switch v := engineValue.(type) {
-								case json.Number:
-									return v.String()
-								case string:
-									return strings.TrimSpace(v)
-								}
-							}
-						}
-					case "reels":
-						for engineKey, engineValue := range engine {
-							if strings.EqualFold(engineKey, "reels") {
-								if reels, ok := engineValue.([]any); ok {
-									return strconv.Itoa(len(reels))
-								}
-							}
-						}
-					}
+	var engineJSON json.RawMessage
+	for key, value := range root {
+		if strings.EqualFold(strings.TrimSpace(key), "engine") {
+			engineJSON = value
+			break
+		}
+	}
+	if len(engineJSON) == 0 {
+		return "", ""
+	}
+
+	var engine map[string]json.RawMessage
+	if err := json.Unmarshal(engineJSON, &engine); err != nil {
+		return "", ""
+	}
+	for key, value := range engine {
+		switch strings.ToLower(strings.TrimSpace(key)) {
+		case "height":
+			var textValue string
+			if json.Unmarshal(value, &textValue) == nil {
+				height = strings.TrimSpace(textValue)
+			} else {
+				// Numeric JSON values are already valid display strings.
+				height = strings.TrimSpace(string(value))
+				if height == "null" {
+					height = ""
 				}
 			}
-		}
-		for _, child := range item {
-			if found := findEngineGridMetric(child, wanted); found != "" {
-				return found
-			}
-		}
-	case []any:
-		for _, child := range item {
-			if found := findEngineGridMetric(child, wanted); found != "" {
-				return found
+		case "reels":
+			var entries []json.RawMessage
+			if json.Unmarshal(value, &entries) == nil {
+				reels = strconv.Itoa(len(entries))
 			}
 		}
 	}
-	return ""
+	return height, reels
 }
 
 func findConfigurationMetric(value any, wanted string) string {
