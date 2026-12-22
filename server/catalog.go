@@ -329,18 +329,32 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 }
 
 
+func resolveCatalogConfigurationURL(raw, href string) string {
+	parsedURL, parseErr := url.Parse(raw)
+	if parseErr != nil || parsedURL.IsAbs() || href == "" {
+		return raw
+	}
+	baseURL, baseErr := url.Parse(href)
+	if baseErr != nil {
+		return raw
+	}
+	return baseURL.ResolveReference(parsedURL).String()
+}
+
 // fetchGameConfiguration reads the optional per-container configuration URL.
 // The URL must remain on the same HTTPS host and game path as the catalog href.
-func fetchGameConfiguration(raw, _ string, gameName string) (string, string, string, string) {
+func fetchGameConfiguration(raw, href string, gameName string) (string, string, string, string) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" { return "", "", "", "" }
-	// Use the label value as supplied. URL parsing, scheme support, and reachability
-	// are left to the HTTP client; there is no catalog-specific URL policy.
+
+	// Resolve relative label values against the game's catalog page. Absolute
+	// URLs are passed through unchanged; no scheme, host, or path allowlist is applied.
+	requestURL := resolveCatalogConfigurationURL(raw, href)
 	client := &http.Client{
 		Timeout: 5 * time.Second,
 		CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse },
 	}
-	resp, err := client.Get(raw)
+	resp, err := client.Get(requestURL)
 	if err != nil { log.Printf("read configuration for %s: %v", gameName, err); return "", "", "", "" }
 	defer resp.Body.Close()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 { return "", "", "", "" }
