@@ -9067,19 +9067,34 @@ body.slim-view #gameGrid.games .game-info > .game-config-meta b {
 }
 
 
-/* Mobile drawer tabs: selected and unselected states share identical styling. */
+
+/* Mobile header tab title: consistent label and count badge presentation. */
 @media (max-width:700px) {
-  #filters #mobileGameMenuTools .mobile-menu-navigation .filter,
-  #filters #mobileGameMenuTools .mobile-menu-navigation .filter.active,
-  #filters #mobileGameMenuTools .mobile-menu-navigation .filter:hover {
-    color: color-mix(in srgb,var(--theme-text,#f7edf5) 66%,transparent) !important;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
+  #games > .selected-game-tab-title {
+    gap: 9px;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: .015em;
   }
-  #filters #mobileGameMenuTools .mobile-menu-navigation .filter::after,
-  #filters #mobileGameMenuTools .mobile-menu-navigation .filter.active::after {
-    opacity: 0 !important;
-    transform: none !important;
+  #games > .selected-game-tab-title .selected-game-tab-label {
+    display: inline-block;
+    line-height: 1.2;
+  }
+  #games > .selected-game-tab-title .selected-game-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border: 1px solid var(--theme-line,#ffffff30);
+    border-radius: 999px;
+    background: color-mix(in srgb,var(--theme-accent,#ffd18b) 14%,transparent);
+    color: var(--theme-text,#fff);
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 }
