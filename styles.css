@@ -9951,3 +9951,52 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     padding: 9px 13px !important;
   }
 }
+
+/* Give each icon-only catalog tab its own subtle surface and clear separation. */
+@media (min-width: 701px) {
+  #filters .mobile-menu-navigation {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+  }
+  #filters .mobile-menu-navigation > .filter {
+    position: relative !important;
+    width: auto !important;
+    min-width: 54px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 10px !important;
+    gap: 7px !important;
+    border: 1px solid color-mix(in srgb, var(--theme-line, #ffffff35) 78%, transparent) !important;
+    border-radius: 12px !important;
+    background: color-mix(in srgb, var(--theme-panel, #211326) 76%, transparent) !important;
+    box-shadow: inset 0 1px 0 #ffffff0b, 0 3px 10px #00000020 !important;
+    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease !important;
+  }
+  #filters .mobile-menu-navigation > .filter::after {
+    display: none !important;
+  }
+  #filters .mobile-menu-navigation > .filter:hover {
+    border-color: color-mix(in srgb, var(--theme-accent, #55f7ff) 55%, var(--theme-line, #ffffff35)) !important;
+    background: color-mix(in srgb, var(--theme-accent, #55f7ff) 9%, var(--theme-panel, #211326)) !important;
+    transform: translateY(-1px);
+  }
+  #filters .mobile-menu-navigation > .filter.active {
+    border-color: color-mix(in srgb, var(--theme-accent, #55f7ff) 75%, white 10%) !important;
+    background: color-mix(in srgb, var(--theme-accent, #55f7ff) 13%, var(--theme-panel, #211326)) !important;
+    color: var(--theme-text, #fff) !important;
+    box-shadow: inset 0 1px 0 #ffffff14, 0 0 12px color-mix(in srgb, var(--theme-accent, #55f7ff) 18%, transparent) !important;
+  }
+}
+@media (max-width: 700px) {
+  #mobileGameMenuTools .mobile-menu-navigation > .filter {
+    border: 1px solid color-mix(in srgb, var(--theme-line, #ffffff35) 72%, transparent) !important;
+    border-radius: 10px !important;
+    background: color-mix(in srgb, var(--theme-panel, #211326) 70%, transparent) !important;
+    margin: 0 !important;
+  }
+  #mobileGameMenuTools .mobile-menu-navigation > .filter.active {
+    border-color: color-mix(in srgb, var(--theme-accent, #55f7ff) 72%, white 8%) !important;
+    background: color-mix(in srgb, var(--theme-accent, #55f7ff) 13%, var(--theme-panel, #211326)) !important;
+  }
+}
