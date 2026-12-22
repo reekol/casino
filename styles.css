@@ -9116,3 +9116,17 @@ body.slim-view #gameGrid.games .game-info > .game-config-meta b {
     box-sizing: border-box !important;
   }
 }
+
+/* Mobile lobby: display one game card per row in every grid mode. */
+@media (max-width:700px) {
+  #gameGrid.games,
+  #gameGrid.games.random-result-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #gameGrid.games > .game,
+  #gameGrid.games > .game-column,
+  #gameGrid.games .game-column {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
