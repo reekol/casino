@@ -343,7 +343,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 // The URL must remain on the same HTTPS host and game path as the catalog href.
 func fetchGameConfiguration(raw, gameHref, gameName string) (string, string, string, string) {
 	raw = strings.TrimSpace(raw)
-	if raw == "" { return "", "", "", "", "", "" }
+	if raw == "" { return "", "", "", "" }
 	cfgURL, err := url.Parse(raw)
 	if err != nil || cfgURL.Scheme != "https" || cfgURL.Host == "" || cfgURL.User != nil || cfgURL.Fragment != "" {
 		log.Printf("ignoring invalid configuration URL for %s", gameName)
