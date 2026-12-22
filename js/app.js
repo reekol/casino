@@ -1204,6 +1204,14 @@
         return renderCustomLinks('homepageCustomLinkList', 'homepage-custom');
     }
 
+    function configureGameFrame(frame, title) {
+        frame.title = title;
+        frame.allow = 'fullscreen; autoplay; gamepad; encrypted-media; picture-in-picture';
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-downloads allow-top-navigation-by-user-activation allow-same-origin');
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    }
+
     function openCustomLinkModal(link) {
         // Custom pages always use the shared Auto Arrange workspace layout.
         // Enable it before checking for an existing window so reopening a link
@@ -1235,7 +1243,7 @@
         if (frameUrl.origin === location.origin) {
             frameUrl.searchParams.set('rr_lang', window.currentLanguage || 'en');
         }
-        frame.title = link.name;
+        configureGameFrame(frame, link.name);
         // Escape pressed while a same-origin custom page has focus must close
         // its parent workspace window (iframe keyboard events do not bubble up).
         frame.addEventListener('load', () => {
@@ -1254,10 +1262,6 @@
             }
         });
         frame.src = frameUrl.href;
-        frame.allow = 'fullscreen; autoplay; gamepad';
-        frame.setAttribute('allowfullscreen', '');
-        frame.setAttribute('sandbox', 'allow-scripts allow-downloads allow-top-navigation-by-user-activation allow-same-origin');
-        frame.referrerPolicy = 'strict-origin-when-cross-origin';
         win.querySelector('.game-launch-frame').appendChild(frame);
         win.querySelector('.window-close').addEventListener('click', () => closeWindow(key));
         const fullscreenButton = win.querySelector('.window-fullscreen');
@@ -1576,11 +1580,7 @@
             if (!externalFrame || externalFrame.dataset.modalTab !== selected) {
                 externalFrame = document.createElement('iframe');
                 externalFrame.dataset.modalTab = selected;
-                externalFrame.title = `${title} ${tab.textContent.trim()}`;
-                externalFrame.allow = 'fullscreen';
-                externalFrame.setAttribute('allowfullscreen', '');
-                externalFrame.setAttribute('sandbox', 'allow-scripts allow-forms allow-same-origin allow-downloads');
-                externalFrame.referrerPolicy = 'strict-origin-when-cross-origin';
+                configureGameFrame(externalFrame, `${title} ${tab.textContent.trim()}`);
                 externalPanel.replaceChildren(externalFrame);
                 externalFrame.src = url;
             }
@@ -1628,11 +1628,7 @@
                 return;
             }
             const countdownFrame = document.createElement('iframe');
-            countdownFrame.title = `${title} demo launch countdown`;
-            countdownFrame.allow = 'fullscreen; autoplay; gamepad';
-            countdownFrame.setAttribute('allowfullscreen', '');
-            countdownFrame.setAttribute('sandbox', 'allow-scripts allow-downloads allow-top-navigation-by-user-activation allow-same-origin');
-            countdownFrame.referrerPolicy = 'strict-origin-when-cross-origin';
+            configureGameFrame(countdownFrame, `${title} demo launch countdown`);
 
             let gameFrame = null, gameLoaded = false, countdownFinished = false, swapped = false;
             const cleanup = () => window.removeEventListener('message', onLaunchMessage);
@@ -1651,11 +1647,7 @@
                     let target; try { target = new URL(event.data.target); } catch { return; }
                     if (!['http:', 'https:'].includes(target.protocol) || gameFrame) return;
                     gameFrame = document.createElement('iframe');
-                    gameFrame.title = `${title} demo game (preloading)`;
-                    gameFrame.allow = 'fullscreen; autoplay; gamepad';
-                    gameFrame.setAttribute('allowfullscreen', '');
-                    gameFrame.setAttribute('sandbox', 'allow-scripts allow-downloads allow-top-navigation-by-user-activation allow-same-origin');
-                    gameFrame.referrerPolicy = 'strict-origin-when-cross-origin';
+                    configureGameFrame(gameFrame, `${title} demo game (preloading)`);
                     gameFrame.className = 'rr-game-preload'; fitLaunchFrames();
                     gameFrame.addEventListener('load', () => { gameLoaded = true; swapToGame(); }, { once: true });
                     frameHost.appendChild(gameFrame); gameFrame.src = target.href;
