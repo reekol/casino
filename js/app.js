@@ -1540,7 +1540,7 @@
             win.style.left = Math.max(264, Math.min(innerWidth - 540, 280 + offset * 34)) + 'px';
             win.style.top = Math.max(12, Math.min(innerHeight - 420, 80 + offset * 28)) + 'px';
         }
-        win.innerHTML = `<div class="window-bar"><div class="game-modal-tabs" role="tablist" aria-label="${escapeHtml(title)} views"><div class="game-modal-tab-item"><button class="game-modal-tab active" type="button" role="tab" aria-selected="true" data-modal-tab="demo">Demo</button><button class="game-modal-tab-open" type="button" data-modal-open-url="${escapeHtml(card.dataset.launchUrl || '')}" data-modal-open-label="Demo" aria-label="Open Demo in a separate window" title="Open Demo in a separate window">↗</button></div>${card.dataset.integrationUrl ? '<div class="game-modal-tab-item"><button class="game-modal-tab" type="button" role="tab" aria-selected="false" data-modal-tab="integration">Integration</button><button class="game-modal-tab-open" type="button" data-modal-open-url="' + escapeHtml(card.dataset.integrationUrl) + '" data-modal-open-label="Integration" aria-label="Open Integration in a separate window" title="Open Integration in a separate window">↗</button></div>' : ''}${card.dataset.configurationUrl ? '<div class="game-modal-tab-item"><button class="game-modal-tab" type="button" role="tab" aria-selected="false" data-modal-tab="configuration">Configuration</button><button class="game-modal-tab-open" type="button" data-modal-open-url="' + escapeHtml(card.dataset.configurationUrl) + '" data-modal-open-label="Configuration" aria-label="Open Configuration in a separate window" title="Open Configuration in a separate window">↗</button></div>' : ''}${card.dataset.broadcastReceiverUrl ? '<div class="game-modal-tab-item"><button class="game-modal-tab" type="button" role="tab" aria-selected="false" data-modal-tab="broadcast">Broadcast Receiver</button><button class="game-modal-tab-open" type="button" data-modal-open-url="' + escapeHtml(card.dataset.broadcastReceiverUrl) + '" data-modal-open-label="Broadcast Receiver" aria-label="Open Broadcast Receiver in a separate window" title="Open Broadcast Receiver in a separate window">↗</button></div>' : ''}</div><div class="window-controls"><button class="window-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><button class="window-collapse" type="button" aria-label="Collapse window" title="Collapse window" aria-expanded="true">−</button><button class="window-close" type="button" aria-label="Close game" title="Close game">×</button></div></div><div class="game-modal-content"><div class="game-launch-frame game-modal-panel" data-modal-panel="demo" role="tabpanel" aria-label="Demo"></div><div class="game-modal-external-frame game-modal-panel" data-modal-panel="external" role="tabpanel" hidden></div></div>`;
+        win.innerHTML = `<div class="window-bar"><div class="game-modal-tabs" role="tablist" aria-label="${escapeHtml(title)} views"><div class="game-modal-tab-item"><button class="game-modal-tab active" type="button" role="tab" aria-selected="true" data-modal-tab="demo">Demo</button><button class="game-modal-tab-reload" type="button" data-modal-reload="demo" aria-label="Reload Demo" title="Reload Demo">↻</button><button class="game-modal-tab-open" type="button" data-modal-open-url="${escapeHtml(card.dataset.launchUrl || '')}" data-modal-open-label="Demo" aria-label="Open Demo in a separate window" title="Open Demo in a separate window">↗</button></div>${card.dataset.integrationUrl ? '<div class="game-modal-tab-item"><button class="game-modal-tab" type="button" role="tab" aria-selected="false" data-modal-tab="integration">Integration</button><button class="game-modal-tab-reload" type="button" data-modal-reload="integration" aria-label="Reload Integration" title="Reload Integration">↻</button><button class="game-modal-tab-open" type="button" data-modal-open-url="' + escapeHtml(card.dataset.integrationUrl) + '" data-modal-open-label="Integration" aria-label="Open Integration in a separate window" title="Open Integration in a separate window">↗</button></div>' : ''}${card.dataset.configurationUrl ? '<div class="game-modal-tab-item"><button class="game-modal-tab" type="button" role="tab" aria-selected="false" data-modal-tab="configuration">Configuration</button><button class="game-modal-tab-reload" type="button" data-modal-reload="configuration" aria-label="Reload Configuration" title="Reload Configuration">↻</button><button class="game-modal-tab-open" type="button" data-modal-open-url="' + escapeHtml(card.dataset.configurationUrl) + '" data-modal-open-label="Configuration" aria-label="Open Configuration in a separate window" title="Open Configuration in a separate window">↗</button></div>' : ''}${card.dataset.broadcastReceiverUrl ? '<div class="game-modal-tab-item"><button class="game-modal-tab" type="button" role="tab" aria-selected="false" data-modal-tab="broadcast">Broadcast Receiver</button><button class="game-modal-tab-reload" type="button" data-modal-reload="broadcast" aria-label="Reload Broadcast Receiver" title="Reload Broadcast Receiver">↻</button><button class="game-modal-tab-open" type="button" data-modal-open-url="' + escapeHtml(card.dataset.broadcastReceiverUrl) + '" data-modal-open-label="Broadcast Receiver" aria-label="Open Broadcast Receiver in a separate window" title="Open Broadcast Receiver in a separate window">↗</button></div>' : ''}</div><div class="window-controls"><button class="window-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><button class="window-collapse" type="button" aria-label="Collapse window" title="Collapse window" aria-expanded="true">−</button><button class="window-close" type="button" aria-label="Close game" title="Close game">×</button></div></div><div class="game-modal-content"><div class="game-launch-frame game-modal-panel" data-modal-panel="demo" role="tabpanel" aria-label="Demo"></div><div class="game-modal-external-frame game-modal-panel" data-modal-panel="external" role="tabpanel" hidden></div></div>`;
 
         win.querySelectorAll('.game-modal-tab-open').forEach(button => {
             button.addEventListener('click', event => {
@@ -1558,24 +1558,28 @@
 
         const modalTabs = [...win.querySelectorAll('.game-modal-tab')];
         const externalPanel = win.querySelector('.game-modal-external-frame');
+        const demoPanel = win.querySelector('[data-modal-panel="demo"]');
+        const modalTabURLs = {
+            integration: card.dataset.integrationUrl,
+            configuration: card.dataset.configurationUrl,
+            broadcast: card.dataset.broadcastReceiverUrl
+        };
         let externalFrame = null;
-        modalTabs.forEach(tab => tab.addEventListener('click', () => {
-            const selected = tab.dataset.modalTab;
+        function selectModalTab(selected, forceReload = false) {
+            const tab = modalTabs.find(item => item.dataset.modalTab === selected);
+            if (!tab) return;
             modalTabs.forEach(item => {
                 const active = item === tab;
                 item.classList.toggle('active', active);
                 item.setAttribute('aria-selected', String(active));
             });
-            const demoPanel = win.querySelector('[data-modal-panel="demo"]');
             demoPanel.hidden = selected !== 'demo';
             externalPanel.hidden = selected === 'demo';
-            if (selected === 'demo') return;
-            const urls = {
-                integration: card.dataset.integrationUrl,
-                configuration: card.dataset.configurationUrl,
-                broadcast: card.dataset.broadcastReceiverUrl
-            };
-            const url = urls[selected];
+            if (selected === 'demo') {
+                if (forceReload) launchDemo();
+                return;
+            }
+            const url = modalTabURLs[selected];
             if (!url) return;
             if (!externalFrame || externalFrame.dataset.modalTab !== selected) {
                 externalFrame = document.createElement('iframe');
@@ -1583,8 +1587,18 @@
                 configureGameFrame(externalFrame, `${title} ${tab.textContent.trim()}`);
                 externalPanel.replaceChildren(externalFrame);
                 externalFrame.src = url;
+            } else if (forceReload) {
+                externalFrame.src = url;
             }
-        }));
+        }
+        modalTabs.forEach(tab => tab.addEventListener('click', () => selectModalTab(tab.dataset.modalTab)));
+        win.querySelectorAll('.game-modal-tab-reload').forEach(button => {
+            button.addEventListener('click', event => {
+                event.preventDefault();
+                event.stopPropagation();
+                selectModalTab(button.dataset.modalReload, true);
+            });
+        });
 
         const collapseButton = win.querySelector('.window-collapse');
         collapseButton.addEventListener('click', () => {
