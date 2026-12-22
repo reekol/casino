@@ -10056,3 +10056,66 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     backdrop-filter: none !important;
   }
 }
+
+
+/* Slim cards: artwork | favorite/compare controls | full-width game details.
+   The removed Play button must not leave an empty action column on the right. */
+body.slim-view #gameGrid.games .game {
+  grid-template-columns: minmax(92px, 31%) 52px minmax(0, 1fr) !important;
+}
+body.slim-view #gameGrid.games .game-art {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+body.slim-view #gameGrid.games .game-actions-rail {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 0 !important;
+}
+body.slim-view #gameGrid.games .game-actions-rail .heart,
+body.slim-view #gameGrid.games .game-actions-rail .compare-pin {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  font-size: 15px !important;
+}
+body.slim-view #gameGrid.games .game-info {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  min-width: 0 !important;
+  padding: 6px 10px 6px 8px !important;
+  overflow: hidden !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-title,
+body.slim-view #gameGrid.games .game-info > .game-meta,
+body.slim-view #gameGrid.games .game-info > .game-config-meta {
+  grid-column: 1 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-title {
+  grid-row: 1 !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-meta {
+  grid-row: 2 !important;
+}
+body.slim-view #gameGrid.games .game-info > .game-config-meta {
+  grid-row: 3 !important;
+}
+@media (max-width: 700px) {
+  body.slim-view #gameGrid.games .game {
+    grid-template-columns: 104px 40px minmax(0, 1fr) !important;
+  }
+}
