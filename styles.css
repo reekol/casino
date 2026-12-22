@@ -3521,6 +3521,32 @@ body[data-theme] .game-art .compare-pin.selected {
   gap: 7px;
   flex: 0 0 auto;
 }
+#gameWorkspace .window-reload {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0;
+  border: 1px solid #f7d27a45;
+  border-radius: 9px;
+  background: linear-gradient(145deg,#30223b,#17111f);
+  color: #f7d27a;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .16s,border-color .16s,transform .16s;
+}
+#gameWorkspace .window-reload:hover {
+  background: linear-gradient(145deg,#59406a,#2a1c35);
+  border-color: #f7d27a;
+  transform: translateY(-1px);
+}
+#gameWorkspace .window-reload:active { transform: scale(.95); }
+#gameWorkspace .window-reload:focus-visible { outline: 2px solid #f7d27a; outline-offset: 2px; }
+
 #gameWorkspace .window-fullscreen {
   box-sizing: border-box;
   display: flex;
