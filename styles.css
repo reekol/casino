@@ -9564,3 +9564,10 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
 #filters .paging-toggle:not(.is-enabled) .state-icon-off {
   display: block !important;
 }
+
+/* Give the ON badge a little more right-side clearance inside the narrow pill. */
+#filters .paging-toggle.is-enabled .paging-toggle-state,
+#filters .paging-toggle.is-enabled .slim-view-toggle-state {
+  right: 6px !important;
+  left: auto !important;
+}
