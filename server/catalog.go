@@ -358,7 +358,7 @@ func fetchGameConfiguration(raw, _ string, gameName string) (string, string, str
 		Timeout: 5 * time.Second,
 		CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse },
 	}
-	resp, err := client.Get(cfgURL.String())
+	resp, err := client.Get(raw)
 	if err != nil { log.Printf("read configuration for %s: %v", gameName, err); return "", "", "", "" }
 	defer resp.Body.Close()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 { return "", "", "", "" }
