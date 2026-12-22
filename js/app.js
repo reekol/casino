@@ -6,7 +6,7 @@
         const activeTab = document.querySelector('.mobile-menu-navigation .filter.active');
         const heading = document.getElementById('selectedGameTabTitle');
         if (!heading) return;
-        const icon = activeTab?.querySelector('.catalog-tab-icon');
+        const icon = activeTab?.querySelector('.catalog-tab-icon') || document.querySelector('#allGamesFilter .catalog-tab-icon');
         const count = activeTab?.querySelector('.filter-count')?.textContent.trim() || '';
         heading.replaceChildren();
         if (icon) {
@@ -14,11 +14,6 @@
             titleIcon.classList.add('selected-game-tab-icon');
             titleIcon.setAttribute('aria-hidden', 'true');
             heading.appendChild(titleIcon);
-        } else {
-            const title = document.createElement('span');
-            title.className = 'selected-game-tab-label';
-            title.textContent = 'All Games';
-            heading.appendChild(title);
         }
         if (count) {
             const badge = document.createElement('span');
