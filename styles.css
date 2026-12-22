@@ -10041,3 +10041,17 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     stroke-linejoin: round !important;
   }
 }
+
+/* Burger/menu trigger: remove every border and border-like outline in all states. */
+#filters .mobile-tools-menu-button,
+#filters .mobile-tools-menu-button:hover,
+#filters .mobile-tools-menu-button:focus,
+#filters .mobile-tools-menu-button:focus-visible,
+#filters .mobile-tools-menu-button:active,
+#filters .mobile-tools-menu-button[aria-expanded="true"],
+#games #filters .mobile-tools-menu-button,
+#games #filters .mobile-tools-menu-button[aria-expanded="true"] {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
