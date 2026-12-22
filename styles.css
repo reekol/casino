@@ -9583,3 +9583,23 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
   left: auto !important;
   right: 9px !important;
 }
+
+/* Fine-tune the two end positions and reserve non-overlapping space for each icon. */
+#filters .paging-toggle.is-enabled .arrange-switch-label {
+  padding-left: 9px !important;
+  padding-right: 40px !important;
+}
+#filters .paging-toggle:not(.is-enabled) .arrange-switch-label {
+  padding-left: 40px !important;
+  padding-right: 9px !important;
+}
+#filters .paging-toggle.is-enabled .paging-toggle-state,
+#filters .paging-toggle.is-enabled .slim-view-toggle-state {
+  right: 2px !important;
+  left: auto !important;
+}
+#filters .paging-toggle:not(.is-enabled) .paging-toggle-state,
+#filters .paging-toggle:not(.is-enabled) .slim-view-toggle-state {
+  left: 2px !important;
+  right: auto !important;
+}
