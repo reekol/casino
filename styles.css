@@ -9603,3 +9603,21 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
   left: 2px !important;
   right: auto !important;
 }
+
+/* Keep language and theme selectors above the expanded search pill. */
+#filters .game-menu-controls #languagePickerWrap,
+#filters .game-menu-controls #themePickerWrap {
+  position: relative !important;
+  z-index: 8 !important;
+  isolation: isolate;
+}
+#filters .game-menu-controls #languagePickerTrigger,
+#filters .game-menu-controls #themePickerTrigger {
+  position: relative !important;
+  z-index: 9 !important;
+}
+#filters .game-menu-controls #languagePickerMenu,
+#filters .game-menu-controls #themePickerMenu {
+  position: absolute !important;
+  z-index: 20 !important;
+}
