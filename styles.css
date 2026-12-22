@@ -9528,3 +9528,11 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     min-width: 100% !important;
   }
 }
+
+/* Enlarge only the check/minus glyph inside the circular switch badge. */
+#filters .paging-toggle .state-icon {
+  width: 25px !important;
+  height: 25px !important;
+  flex: 0 0 25px !important;
+  stroke-width: 2.2 !important;
+}
