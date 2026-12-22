@@ -9868,3 +9868,8 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     margin-left: 0 !important;
   }
 }
+
+/* Preserve the hidden state: the compact display rule must never reveal an inactive win banner. */
+.win-message-inline[hidden] {
+  display: none !important;
+}
