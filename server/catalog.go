@@ -40,13 +40,14 @@ type dockerContainerInspect struct {
 }
 
 type discoveredGame struct {
-	Name        string
-	ConfigurationURL string
-	Description string
-	Icon        string
-	Href        string
-	DemoURL     string
-	Running     bool
+	Name                 string
+	ConfigurationURL     string
+	BroadcastReceiverURL string
+	Description          string
+	Icon                 string
+	Href                 string
+	DemoURL              string
+	Running              bool
 }
 
 type catalogRegistry map[string]string
@@ -64,8 +65,10 @@ type catalogGame struct {
 	ID                string            `json:"id"`
 	LaunchURL         string            `json:"launch_url"`
 	ThumbnailURL      string            `json:"thumbnail_url"`
-	CatalogHref       string            `json:"catalog_href,omitempty"`
-	DefaultThumbnail  string            `json:"default_thumbnail_url"`
+	CatalogHref          string            `json:"catalog_href,omitempty"`
+	ConfigurationURL     string            `json:"configuration_url,omitempty"`
+	BroadcastReceiverURL string            `json:"broadcast_receiver_url,omitempty"`
+	DefaultThumbnail     string            `json:"default_thumbnail_url"`
 	RTP               string            `json:"rtp,omitempty"`
 	MacRoundMultiplier string           `json:"mac_round_multiplier,omitempty"`
 	ConfigHeight      string            `json:"config_height,omitempty"`
@@ -152,6 +155,7 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 			Href: strings.TrimSpace(labels[catalogLabelPrefix+"href"]),
 			DemoURL: strings.TrimSpace(labels[catalogLabelPrefix+"integUrlDemo"]),
 			ConfigurationURL: strings.TrimSpace(labels[catalogLabelPrefix+"configuration"]),
+			BroadcastReceiverURL: strings.TrimSpace(labels[catalogLabelPrefix+"broadcastReceiver"]),
 			Running: strings.EqualFold(container.State, "running"),
 		}
 		if err := validateCatalogGame(game); err != nil {
@@ -194,6 +198,12 @@ func validateCatalogGame(g discoveredGame) error {
 	if err := check(g.Icon, "/ui/build/assets/thumbnail.avif"); err != nil { return fmt.Errorf("icon: %w", err) }
 	if err := check(g.Href, "/demoInteg"); err != nil { return fmt.Errorf("href: %w", err) }
 	if err := check(g.DemoURL, "/demoPlayApi"); err != nil { return fmt.Errorf("integUrlDemo: %w", err) }
+	if g.ConfigurationURL != "" {
+		if err := check(g.ConfigurationURL, "/configuration"); err != nil { return fmt.Errorf("configuration: %w", err) }
+	}
+	if g.BroadcastReceiverURL != "" {
+		if err := check(g.BroadcastReceiverURL, "/broadcastReceiver"); err != nil { return fmt.Errorf("broadcastReceiver: %w", err) }
+	}
 	return nil
 }
 
@@ -267,6 +277,8 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		game.LaunchURL = "/g:"+game.ID
 		game.ThumbnailURL = source.Icon
 		game.CatalogHref = source.Href
+		game.ConfigurationURL = source.ConfigurationURL
+		game.BroadcastReceiverURL = source.BroadcastReceiverURL
 		metrics := metricsByName[name]
 		game.RTP, game.MacRoundMultiplier = metrics.RTP, metrics.MacRoundMultiplier
 		game.ConfigHeight, game.ConfigNumberOfReels = metrics.ConfigHeight, metrics.ConfigNumberOfReels
