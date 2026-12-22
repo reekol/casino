@@ -8747,7 +8747,7 @@ body[data-theme="waterfall"] {
 }
 
 /* Keep the floating game-window chrome and controls; strip only the modal's inner game details. */
-#gameWorkspace .game-modal.launching-game > :not(.window-bar):not(.game-launch-frame) {
+#gameWorkspace .game-modal.launching-game > :not(.window-bar):not(.game-launch-frame):not(.game-modal-tabs):not(.game-modal-content) {
   display: none !important;
 }
 #gameWorkspace .game-modal.launching-game {
