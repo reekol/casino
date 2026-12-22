@@ -9757,3 +9757,42 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     border-radius: 999px !important;
   }
 }
+
+/* Unified glowing outline for both custom dropdowns, desktop and mobile. */
+.language-picker-wrap,
+.theme-picker-wrap {
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 58%, var(--theme-line)) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff12,
+    0 0 8px color-mix(in srgb, var(--theme-accent) 16%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--theme-accent) 10%, transparent) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease !important;
+}
+.language-picker-wrap:hover,
+.theme-picker-wrap:hover,
+.language-picker-wrap.is-open,
+.theme-picker-wrap.is-open {
+  border-color: color-mix(in srgb, var(--theme-accent) 82%, #ffffff) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff18,
+    0 0 10px color-mix(in srgb, var(--theme-accent) 28%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--theme-accent) 18%, transparent) !important;
+}
+.language-picker-wrap:focus-within,
+.theme-picker-wrap:focus-within {
+  border-color: var(--theme-accent) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff18,
+    0 0 12px color-mix(in srgb, var(--theme-accent) 34%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--theme-accent) 20%, transparent) !important;
+}
+@media (max-width: 700px) {
+  #mobileGameMenuTools .language-picker-wrap,
+  #mobileGameMenuTools .theme-picker-wrap {
+    border: 1px solid color-mix(in srgb, var(--theme-accent) 58%, var(--theme-line)) !important;
+    box-shadow:
+      inset 0 1px 0 #ffffff12,
+      0 0 8px color-mix(in srgb, var(--theme-accent) 16%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--theme-accent) 10%, transparent) !important;
+  }
+}
