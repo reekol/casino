@@ -68,6 +68,8 @@ type catalogGame struct {
 	DefaultThumbnail  string            `json:"default_thumbnail_url"`
 	RTP               string            `json:"rtp,omitempty"`
 	MacRoundMultiplier string           `json:"mac_round_multiplier,omitempty"`
+	ConfigHeight      string            `json:"config_height,omitempty"`
+	ConfigNumberOfReels string          `json:"config_number_of_reels,omitempty"`
 }
 
 func (s *server) startCatalogDiscovery() {
@@ -233,7 +235,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 	for name := range discovered { names = append(names, name) }
 	sort.Strings(names)
 	games := make([]catalogGame, 0, len(names))
-	type gameMetrics struct { RTP, MacRoundMultiplier string }
+	type gameMetrics struct { RTP, MacRoundMultiplier, ConfigHeight, ConfigNumberOfReels string }
 	metricsByName := make(map[string]gameMetrics, len(names))
 	var metricsMu sync.Mutex
 	var metricsWG sync.WaitGroup
@@ -245,9 +247,9 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 			defer metricsWG.Done()
 			metricsSlots <- struct{}{}
 			defer func() { <-metricsSlots }()
-			rtp, multiplier := fetchGameConfiguration(gameSource.ConfigurationURL, gameSource.Href, gameName)
+			rtp, multiplier, height, reels := fetchGameConfiguration(gameSource.ConfigurationURL, gameSource.Href, gameName)
 			metricsMu.Lock()
-			metricsByName[gameName] = gameMetrics{RTP: rtp, MacRoundMultiplier: multiplier}
+			metricsByName[gameName] = gameMetrics{RTP: rtp, MacRoundMultiplier: multiplier, ConfigHeight: height, ConfigNumberOfReels: reels}
 			metricsMu.Unlock()
 		}(name, source)
 	}
@@ -267,6 +269,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		game.CatalogHref = source.Href
 		metrics := metricsByName[name]
 		game.RTP, game.MacRoundMultiplier = metrics.RTP, metrics.MacRoundMultiplier
+		game.ConfigHeight, game.ConfigNumberOfReels = metrics.ConfigHeight, metrics.ConfigNumberOfReels
 		if game.DefaultThumbnail == "" { game.DefaultThumbnail = "/thumbnails/default.svg" }
 		if game.Description != "" { game.Description = source.Description } else if source.Description != "" { game.Description = source.Description }
 		tags := make([]string, 0, len(game.Tags)+1)
@@ -338,9 +341,9 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 
 // fetchGameConfiguration reads the optional per-container configuration URL.
 // The URL must remain on the same HTTPS host and game path as the catalog href.
-func fetchGameConfiguration(raw, gameHref, gameName string) (string, string) {
+func fetchGameConfiguration(raw, gameHref, gameName string) (string, string, string, string) {
 	raw = strings.TrimSpace(raw)
-	if raw == "" { return "", "" }
+	if raw == "" { return "", "", "", "" }
 	cfgURL, err := url.Parse(raw)
 	if err != nil || cfgURL.Scheme != "https" || cfgURL.Host == "" || cfgURL.User != nil || cfgURL.Fragment != "" {
 		log.Printf("ignoring invalid configuration URL for %s", gameName)
@@ -365,7 +368,7 @@ func fetchGameConfiguration(raw, gameHref, gameName string) (string, string) {
 	decoder.UseNumber()
 	var payload any
 	if decoder.Decode(&payload) != nil { return "", "" }
-	return findConfigurationMetric(payload, "rtp"), findConfigurationMetric(payload, "macroundmultiplier")
+	return findConfigurationMetric(payload, "rtp"), findConfigurationMetric(payload, "macroundmultiplier"), findConfigurationMetric(payload, "configheight"), findConfigurationMetric(payload, "confignumberofreels")
 }
 
 func findConfigurationMetric(value any, wanted string) string {
