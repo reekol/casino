@@ -9634,3 +9634,46 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     max-width: 168px !important;
   }
 }
+
+/* Mobile menu toggles use the same compact width and geometry as desktop. */
+@media (max-width: 700px) {
+  #filters #mobileGameMenuTools .paging-toggle.arrange-switch {
+    width: 70px !important;
+    min-width: 70px !important;
+    max-width: 70px !important;
+    flex: 0 0 70px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle .arrange-switch-label {
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 40px 0 9px !important;
+    margin: 0 !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle:not(.is-enabled) .arrange-switch-label {
+    padding: 0 9px 0 40px !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle .paging-toggle-state,
+  #filters #mobileGameMenuTools .paging-toggle .slim-view-toggle-state {
+    top: 3px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle.is-enabled .paging-toggle-state,
+  #filters #mobileGameMenuTools .paging-toggle.is-enabled .slim-view-toggle-state {
+    left: auto !important;
+    right: 2px !important;
+  }
+  #filters #mobileGameMenuTools .paging-toggle:not(.is-enabled) .paging-toggle-state,
+  #filters #mobileGameMenuTools .paging-toggle:not(.is-enabled) .slim-view-toggle-state {
+    left: 2px !important;
+    right: auto !important;
+  }
+}
