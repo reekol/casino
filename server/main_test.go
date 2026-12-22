@@ -23,6 +23,23 @@ func testServer(t *testing.T) (*server, string) {
 	return &server{root: root, token: []byte("test-token-with-at-least-24-chars")}, root
 }
 
+func TestResolveCatalogConfigurationURL(t *testing.T) {
+	tests := []struct {
+		name, raw, href, want string
+	}{
+		{"relative parent path", "../../engineConfiguration", "https://games.example/fe/Example/demoInteg", "https://games.example/engineConfiguration"},
+		{"relative game path", "engineConfiguration", "https://games.example/fe/Example/demoInteg", "https://games.example/fe/Example/engineConfiguration"},
+		{"absolute URL unchanged", "http://config.example/config.json", "https://games.example/fe/Example/demoInteg", "http://config.example/config.json"},
+		{"no base leaves relative value untouched", "../../engineConfiguration", "", "../../engineConfiguration"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got := resolveCatalogConfigurationURL(tc.raw, tc.href)
+			if got != tc.want { t.Fatalf("got %q, want %q", got, tc.want) }
+		})
+	}
+}
+
 func TestJSONUpdateRequiresTokenAndValidJSON(t *testing.T) {
 	s, root := testServer(t)
 	h := http.HandlerFunc(s.apiJSON)
