@@ -9239,3 +9239,26 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
 #filters .paging-toggle:not(.is-enabled) .state-icon-off {
   display: block;
 }
+
+/* Use clear check/minus icons for the enabled and disabled switch states. */
+.paging-toggle .paging-toggle-state,
+.paging-toggle .slim-view-toggle-state {
+  width: 34px;
+  height: 32px;
+  font-size: 0;
+  line-height: 0;
+}
+.paging-toggle .state-icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.paging-toggle.is-enabled .state-icon-on,
+.paging-toggle:not(.is-enabled) .state-icon-off {
+  display: block;
+}
