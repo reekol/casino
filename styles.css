@@ -9177,3 +9177,39 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
   color: #24202b;
   text-shadow: none;
 }
+
+/* Icon-only names for Pagination and Slim View toolbar switches. */
+#filters .paging-toggle .arrange-switch-label {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 24px;
+  height: 100%;
+}
+#filters .paging-toggle .control-label-icon {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#filters .paging-toggle .pagination-icon {
+  width: 20px;
+  height: 20px;
+}
+#filters .paging-toggle .slim-view-icon {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width:700px) {
+  #filters #mobileGameMenuTools .paging-toggle .arrange-switch-label {
+    padding-left: 0;
+  }
+  #filters #mobileGameMenuTools .paging-toggle .control-label-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
