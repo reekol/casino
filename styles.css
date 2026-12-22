@@ -9626,8 +9626,8 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
    Keep the language and theme selectors outside its painted background. */
 @media (min-width: 701px) {
   #filters .game-menu-controls.search-active .catalog-search-wrap::before {
-    width: 212px !important;
-    max-width: 212px !important;
+    width: 200px !important;
+    max-width: 200px !important;
   }
   #filters .game-menu-controls.search-active .catalog-search-wrap .catalog-search-input {
     width: 168px !important;
