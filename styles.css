@@ -5640,12 +5640,10 @@ body[data-theme="default"] {
 }
 
 
-/* Adaptive mobile lobby, responsive workspace modals and bottom navigation. */
-.mobile-bottom-nav { display: none; }
+/* Adaptive mobile lobby and responsive workspace modals. */
 
 @media (max-width: 700px) {
-  html { scroll-padding-top: 72px; scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-top: 72px; }
   header {
     height: auto;
     min-height: 62px;
@@ -5724,39 +5722,6 @@ body[data-theme="default"] {
   .promo { align-items: flex-start; flex-direction: column; gap: 14px; }
   .promo > button { width: 100%; min-height: 44px; }
   footer { padding: 22px 14px calc(18px + env(safe-area-inset-bottom)); gap: 10px; flex-direction: column; }
-  .mobile-bottom-nav {
-    position: fixed;
-    z-index: 90;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2px;
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-    border-top: 1px solid rgba(247,210,122,.24);
-    background: rgba(12,10,18,.94);
-    backdrop-filter: blur(18px) saturate(1.15);
-    -webkit-backdrop-filter: blur(18px) saturate(1.15);
-  }
-  .mobile-nav-item {
-    display: flex;
-    min-width: 0;
-    min-height: 48px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    border-radius: 11px;
-    color: #aaa5b6;
-    text-decoration: none;
-    font-size: 10px;
-    font-weight: 800;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .mobile-nav-item > span:first-child { font-size: 20px; line-height: 1.1; }
-  .mobile-nav-item.active { color: var(--gold); background: rgba(247,210,122,.09); }
-  body:has(#gameWorkspace.open) .mobile-bottom-nav { display: none; }
 
   /* The multi-window workspace becomes a full-screen, vertically scrollable mobile stack. */
   #gameWorkspace.modal-backdrop,
