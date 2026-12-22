@@ -9536,3 +9536,31 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
   flex: 0 0 25px !important;
   stroke-width: 2.2 !important;
 }
+
+/* Center and size the state glyph itself; the badge supplies the outer circle. */
+#filters .paging-toggle .paging-toggle-state,
+#filters .paging-toggle .slim-view-toggle-state {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#filters .paging-toggle .state-icon {
+  display: none !important;
+  width: 25px !important;
+  height: 25px !important;
+  min-width: 25px !important;
+  min-height: 25px !important;
+  flex: 0 0 25px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2.4 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#filters .paging-toggle.is-enabled .state-icon-on,
+#filters .paging-toggle:not(.is-enabled) .state-icon-off {
+  display: block !important;
+}
