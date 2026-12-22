@@ -350,14 +350,27 @@
     let cards = [...document.querySelectorAll('.game')];
     async function ensureGamePageLoaded(pageNumber, requestGuard = null, pageSize = CATALOG_PAGE_SIZE) {
         const index = pageNumber - 1;
-        if (index < 0 || (pagingEnabled && index >= catalogServerTotalPages)) return;
+        if (index < 0) return;
+
         const page = await loadGamePage(index, pageSize);
         if (requestGuard !== null && requestGuard !== catalogRequestSequence) return;
-        // Replace the previous catalog page; paging and searching are server-owned.
-        cards.filter(card => card.dataset.catalogLoaded === 'true').forEach(card => card.remove());
+
+        // A catalog response is a replacement, never an append. Remove cards
+        // from the grid itself so stale card arrays or animation wrappers
+        // cannot leave previous pages behind.
+        if (pageSpinTimer) {
+            clearTimeout(pageSpinTimer);
+            pageSpinTimer = null;
+        }
+        gameGrid.classList.remove('page-spinning', 'random-result-grid');
+        gameGrid.style.removeProperty('--random-grid-columns');
+        gameGrid.querySelectorAll('.game-column').forEach(column => column.remove());
+        gameGrid.querySelectorAll('.game[data-catalog-loaded="true"]').forEach(card => card.remove());
+
         gameData = page.map((game, order) => ({ ...game, __pageIndex: index, __pageOrder: order }));
         gameGrid.insertAdjacentHTML('beforeend', page.map(gameCardHTML).join(''));
-        [...gameGrid.querySelectorAll('.game')].forEach((card, order) => {
+        const loadedCards = [...gameGrid.querySelectorAll('.game:not([data-catalog-loaded="true"])')];
+        loadedCards.forEach((card, order) => {
             card.dataset.catalogLoaded = 'true';
             card.dataset.pageIndex = String(index);
             card.dataset.pageOrder = String(order);
@@ -587,11 +600,15 @@
         
         pagingToggle.title = `Paging ${pagingEnabled ? 'on' : 'off'}`;
     }
+    let pagingChangeInProgress = false;
     async function setPagingEnabled(enabled) {
-        if (pagingEnabled === enabled) return;
+        if (pagingChangeInProgress || pagingEnabled === enabled) return;
+        pagingChangeInProgress = true;
+        if (pagingToggle) {
+            pagingToggle.disabled = true;
+            pagingToggle.setAttribute('aria-busy', 'true');
+        }
 
-        // Always refetch page 1 using the target mode's page size. Otherwise,
-        // switching back on leaves the 500-game unpaged response in the grid.
         const requestId = ++catalogRequestSequence;
         try {
             await ensureGamePageLoaded(
@@ -600,26 +617,32 @@
                 enabled ? CATALOG_PAGE_SIZE : CATALOG_UNPAGED_SIZE
             );
             if (requestId !== catalogRequestSequence) return;
+
+            pagingEnabled = enabled;
+            try {
+                localStorage.setItem(PAGING_STORAGE_KEY, String(enabled));
+            } catch (error) {
+                console.warn('Unable to save pagination preference:', error);
+            }
+            randomMode = false;
+            randomCardIds = [];
+            currentPage = 1;
+            lastRenderedPage = null;
+            restoreGameGridOrder();
+            updatePagingToggle();
+            renderPagination();
         } catch (error) {
             console.error('Unable to change catalog paging mode:', error);
             toast(enabled
                 ? 'Unable to load the first page; paging remains off'
                 : 'Unable to load all games; paging remains on');
-            return;
+        } finally {
+            pagingChangeInProgress = false;
+            if (pagingToggle) {
+                pagingToggle.disabled = false;
+                pagingToggle.removeAttribute('aria-busy');
+            }
         }
-
-        pagingEnabled = enabled;
-        try {
-            localStorage.setItem(PAGING_STORAGE_KEY, String(pagingEnabled));
-        } catch (error) {
-            console.warn('Unable to save pagination preference:', error);
-        }
-        randomMode = false;
-        currentPage = 1;
-        lastRenderedPage = null;
-        restoreGameGridOrder();
-        updatePagingToggle();
-        renderPagination();
     }
     pagingToggle?.addEventListener('click', () => { void setPagingEnabled(!pagingEnabled); });
 
@@ -871,8 +894,10 @@
         order.forEach(card => grid.appendChild(card));
     }
     async function spinToPage(nextPage) {
+        const requestId = ++catalogRequestSequence;
         try {
-            await ensureGamePageLoaded(nextPage);
+            await ensureGamePageLoaded(nextPage, requestId, CATALOG_PAGE_SIZE);
+            if (requestId !== catalogRequestSequence) return;
         }
         catch (error) {
             console.error('Unable to load selected game page:', error);
