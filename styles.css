@@ -9796,3 +9796,18 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
       0 0 0 1px color-mix(in srgb, var(--theme-accent) 10%, transparent) !important;
   }
 }
+
+/* Open dropdowns must stack above neighboring controls, including each other. */
+#filters .game-menu-controls .language-picker-wrap.is-open,
+#filters .game-menu-controls .theme-picker-wrap.is-open,
+#mobileGameMenuTools .language-picker-wrap.is-open,
+#mobileGameMenuTools .theme-picker-wrap.is-open {
+  position: relative !important;
+  z-index: 1400 !important;
+}
+#filters .game-menu-controls .language-picker-menu,
+#filters .game-menu-controls .theme-picker-menu,
+#mobileGameMenuTools .language-picker-menu,
+#mobileGameMenuTools .theme-picker-menu {
+  z-index: 1401 !important;
+}
