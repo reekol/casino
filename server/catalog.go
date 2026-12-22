@@ -42,6 +42,7 @@ type dockerContainerInspect struct {
 type discoveredGame struct {
 	Name                 string
 	ConfigurationURL     string
+	ConfigurationUIURL   string
 	BroadcastReceiverURL string
 	Description          string
 	Icon                 string
@@ -67,6 +68,7 @@ type catalogGame struct {
 	ThumbnailURL      string            `json:"thumbnail_url"`
 	CatalogHref          string            `json:"catalog_href,omitempty"`
 	ConfigurationURL     string            `json:"configuration_url,omitempty"`
+	ConfigurationUIURL   string            `json:"configuration_ui_url,omitempty"`
 	BroadcastReceiverURL string            `json:"broadcast_receiver_url,omitempty"`
 	DefaultThumbnail     string            `json:"default_thumbnail_url"`
 	RTP               string            `json:"rtp,omitempty"`
@@ -155,6 +157,7 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 			Href: strings.TrimSpace(labels[catalogLabelPrefix+"href"]),
 			DemoURL: strings.TrimSpace(labels[catalogLabelPrefix+"integUrlDemo"]),
 			ConfigurationURL: strings.TrimSpace(labels[catalogLabelPrefix+"configuration"]),
+			ConfigurationUIURL: strings.TrimSpace(labels[catalogLabelPrefix+"configurationUi"]),
 			BroadcastReceiverURL: strings.TrimSpace(labels[catalogLabelPrefix+"broadcastReceiver"]),
 			Running: strings.EqualFold(container.State, "running"),
 		}
@@ -256,6 +259,7 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 		game.ThumbnailURL = source.Icon
 		game.CatalogHref = source.Href
 		game.ConfigurationURL = source.ConfigurationURL
+		game.ConfigurationUIURL = source.ConfigurationUIURL
 		game.BroadcastReceiverURL = source.BroadcastReceiverURL
 		metrics := metricsByName[name]
 		game.RTP, game.MacRoundMultiplier = metrics.RTP, metrics.MacRoundMultiplier
