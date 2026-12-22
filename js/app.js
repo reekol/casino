@@ -5,7 +5,22 @@
     function updateSelectedGameTabTitle() {
         const activeTab = document.querySelector('.mobile-menu-navigation .filter.active');
         const heading = document.getElementById('selectedGameTabTitle');
-        if (heading) heading.textContent = activeTab?.textContent.trim() || 'All Games';
+        if (!heading) return;
+        const label = activeTab ? [...activeTab.childNodes]
+            .filter(node => node.nodeType === Node.TEXT_NODE)
+            .map(node => node.textContent.trim()).filter(Boolean).join(' ') : 'All Games';
+        const count = activeTab?.querySelector('.filter-count')?.textContent.trim() || '';
+        heading.replaceChildren();
+        const title = document.createElement('span');
+        title.className = 'selected-game-tab-label';
+        title.textContent = label || 'All Games';
+        heading.appendChild(title);
+        if (count) {
+            const badge = document.createElement('span');
+            badge.className = 'selected-game-tab-count';
+            badge.textContent = count;
+            heading.appendChild(badge);
+        }
     }
     document.addEventListener('royalreels:languagechange', () => {
         updateSelectedGameTabTitle();
