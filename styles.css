@@ -10211,3 +10211,50 @@ body.slim-view #gameGrid.games .game-info > .game-config-meta {
 #gameWorkspace .game-modal.launching-game.modal-collapsed > .game-modal-content {
   display: none !important;
 }
+
+/* Game view tabs sit inline in the modal title bar. */
+#gameWorkspace .game-modal.launching-game > .window-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px;
+  min-width: 0;
+  overflow: hidden;
+}
+#gameWorkspace .game-modal.launching-game .window-brand {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+#gameWorkspace .game-modal.launching-game .game-modal-tabs {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-self: stretch;
+  align-items: stretch;
+  min-width: 0;
+  gap: 4px;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 0;
+  background: transparent;
+  scrollbar-width: none;
+}
+#gameWorkspace .game-modal.launching-game .game-modal-tabs::-webkit-scrollbar { display: none; }
+#gameWorkspace .game-modal.launching-game .game-modal-tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  font-size: 12px;
+}
+#gameWorkspace .game-modal.launching-game .window-controls {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+@media (max-width: 700px) {
+  #gameWorkspace .game-modal.launching-game > .window-bar { gap: 6px; }
+  #gameWorkspace .game-modal.launching-game .window-brand { font-size: 10px; }
+  #gameWorkspace .game-modal.launching-game .game-modal-tab { padding: 0 8px; font-size: 10px; }
+}
