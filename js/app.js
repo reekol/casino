@@ -6,15 +6,20 @@
         const activeTab = document.querySelector('.mobile-menu-navigation .filter.active');
         const heading = document.getElementById('selectedGameTabTitle');
         if (!heading) return;
-        const label = activeTab ? [...activeTab.childNodes]
-            .filter(node => node.nodeType === Node.TEXT_NODE)
-            .map(node => node.textContent.trim()).filter(Boolean).join(' ') : 'All Games';
+        const icon = activeTab?.querySelector('.catalog-tab-icon');
         const count = activeTab?.querySelector('.filter-count')?.textContent.trim() || '';
         heading.replaceChildren();
-        const title = document.createElement('span');
-        title.className = 'selected-game-tab-label';
-        title.textContent = label || 'All Games';
-        heading.appendChild(title);
+        if (icon) {
+            const titleIcon = icon.cloneNode(true);
+            titleIcon.classList.add('selected-game-tab-icon');
+            titleIcon.setAttribute('aria-hidden', 'true');
+            heading.appendChild(titleIcon);
+        } else {
+            const title = document.createElement('span');
+            title.className = 'selected-game-tab-label';
+            title.textContent = 'All Games';
+            heading.appendChild(title);
+        }
         if (count) {
             const badge = document.createElement('span');
             badge.className = 'selected-game-tab-count';
