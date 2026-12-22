@@ -160,11 +160,11 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 		}
 		// Optional modal destinations must never make an otherwise valid game disappear.
 		// Their frontend template path may differ from the Docker container name.
-		if game.ConfigurationURL != "" && !validOptionalCatalogURL(game.ConfigurationURL, "/static/games.html") {
+		if game.ConfigurationURL != "" && !validOptionalCatalogURL(game.ConfigurationURL) {
 			log.Printf("ignoring invalid optional configuration URL for %s", name)
 			game.ConfigurationURL = ""
 		}
-		if game.BroadcastReceiverURL != "" && !validOptionalCatalogURL(game.BroadcastReceiverURL, "/broadcastReceiver") {
+		if game.BroadcastReceiverURL != "" && !validOptionalCatalogURL(game.BroadcastReceiverURL) {
 			log.Printf("ignoring invalid optional broadcast receiver URL for %s", name)
 			game.BroadcastReceiverURL = ""
 		}
@@ -194,13 +194,9 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 	return err
 }
 
-func validOptionalCatalogURL(raw, suffix string) bool {
+func validOptionalCatalogURL(raw string) bool {
 	u, err := url.Parse(strings.TrimSpace(raw))
-	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
-		return false
-	}
-	path := strings.TrimRight(u.Path, "/")
-	return strings.HasSuffix(path, suffix)
+	return err == nil && u.Scheme == "https" && u.Host != "" && u.User == nil && u.RawQuery == "" && u.Fragment == ""
 }
 
 func validateCatalogGame(g discoveredGame) error {
