@@ -158,16 +158,8 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 			BroadcastReceiverURL: strings.TrimSpace(labels[catalogLabelPrefix+"broadcastReceiver"]),
 			Running: strings.EqualFold(container.State, "running"),
 		}
-		// Optional modal destinations must never make an otherwise valid game disappear.
-		// Their frontend template path may differ from the Docker container name.
-		if game.ConfigurationURL != "" && !validOptionalCatalogURL(game.ConfigurationURL) {
-			log.Printf("ignoring invalid optional configuration URL for %s", name)
-			game.ConfigurationURL = ""
-		}
-		if game.BroadcastReceiverURL != "" && !validOptionalCatalogURL(game.BroadcastReceiverURL) {
-			log.Printf("ignoring invalid optional broadcast receiver URL for %s", name)
-			game.BroadcastReceiverURL = ""
-		}
+		// Optional modal destinations are taken verbatim from the Docker labels.
+		// The operator-provided URLs are not validated or rewritten.
 		if err := validateCatalogGame(game); err != nil {
 			log.Printf("ignoring catalog labels for %s: %v (required labels: %sname, %sicon, %shref, %sintegUrlDemo)", name, err, catalogLabelPrefix, catalogLabelPrefix, catalogLabelPrefix, catalogLabelPrefix)
 			continue
@@ -192,11 +184,6 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 	}
 	s.mu.Unlock()
 	return err
-}
-
-func validOptionalCatalogURL(raw string) bool {
-	u, err := url.Parse(strings.TrimSpace(raw))
-	return err == nil && u.Scheme == "https" && u.Host != "" && u.User == nil && u.RawQuery == "" && u.Fragment == ""
 }
 
 func validateCatalogGame(g discoveredGame) error {
@@ -362,19 +349,11 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 
 // fetchGameConfiguration reads the optional per-container configuration URL.
 // The URL must remain on the same HTTPS host and game path as the catalog href.
-func fetchGameConfiguration(raw, gameHref, gameName string) (string, string, string, string) {
+func fetchGameConfiguration(raw, _ string, gameName string) (string, string, string, string) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" { return "", "", "", "" }
-	cfgURL, err := url.Parse(raw)
-	if err != nil || cfgURL.Scheme != "https" || cfgURL.Host == "" || cfgURL.User != nil || cfgURL.Fragment != "" {
-		log.Printf("ignoring invalid configuration URL for %s", gameName)
-		return "", "", "", ""
-	}
-	hrefURL, err := url.Parse(gameHref)
-	if err != nil || !strings.EqualFold(cfgURL.Host, hrefURL.Host) || !strings.Contains(cfgURL.Path, "/fe/"+gameName+"/") {
-		log.Printf("ignoring configuration URL outside the game host/path for %s", gameName)
-		return "", "", "", ""
-	}
+	// Use the label value as supplied. URL parsing, scheme support, and reachability
+	// are left to the HTTP client; there is no catalog-specific URL policy.
 	client := &http.Client{
 		Timeout: 5 * time.Second,
 		CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse },
