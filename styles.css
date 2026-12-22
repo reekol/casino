@@ -9213,3 +9213,29 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     height: 22px;
   }
 }
+
+
+/* Icon-only on/off state indicators for the catalog switches. */
+#filters .paging-toggle .paging-toggle-state,
+#filters .paging-toggle .slim-view-toggle-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
+#filters .paging-toggle .state-icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#filters .paging-toggle.is-enabled .state-icon-on,
+#filters .paging-toggle:not(.is-enabled) .state-icon-off {
+  display: block;
+}
