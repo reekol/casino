@@ -173,7 +173,7 @@
         if (!Number.isFinite(numeric)) return raw;
         return (Math.floor(numeric * 100) / 100).toFixed(2);
     }
-    function gameCardHTML(g) { const tr = (key, fallback) => window.t ? window.t(key, fallback) : fallback; const maintenance = g.tags.some(tag => String(tag).toLowerCase() === "maintenance"); return `<article class="game${maintenance ? " game-maintenance" : ""}" data-game-id="${escapeHtml(g.id || '')}" data-launch-url="${escapeHtml(g.launch_url || '')}" data-game-name="${escapeHtml(g.name)}" data-tags="${g.tags.map(escapeHtml).join(' ')}" data-marker-color="${escapeHtml(g.markerColor)}" data-marker-name="${escapeHtml(g.markerColorName)}" style="--marker-color:${escapeHtml(g.markerColor)};${Object.entries(g.colors).map(([k, v]) => `${k}:${escapeHtml(v)}`).join(';')}"><span class="game-color-rail" aria-hidden="true" title="${escapeHtml(g.markerColorName)}"></span><div class="game-art">${maintenance ? '<span class="game-badge game-maintenance-badge">Maintenance</span>' : (g.badge ? `<span class="game-badge">${escapeHtml(g.badge)}</span>` : '')}<img class="game-symbol" src="${escapeHtml(g.thumbnail_url || g.default_thumbnail_url || '/thumbnails/default.svg')}" alt="${escapeHtml(g.name)} ${escapeHtml(tr('game_thumbnail', 'game thumbnail'))}" loading="lazy" onerror="this.onerror=null;this.src='/thumbnails/default.svg'"></div><div class="game-actions-rail"><button class="heart" type="button" aria-label="${escapeHtml(tr('add_to_favorites', 'Add to favorites'))}" aria-pressed="false">♡</button><button class="compare-pin" type="button" aria-label="Add to comparison" title="${escapeHtml(tr('add_to_comparison', 'Add to comparison'))}" aria-pressed="false">📌</button></div><div class="game-info"><div class="game-title">${escapeHtml(g.name)}</div><div class="game-meta"><span>${escapeHtml(g.descr)}</span></div>${(g.rtp || g.mac_round_multiplier || (g.config_number_of_reels && g.config_height)) ? `<div class="game-config-meta">${g.rtp ? `<span class="rtp-metric"><b>RTP</b> <strong class="rtp-value">${escapeHtml(formatRTP(g.rtp))}</strong></span>` : ""}${g.config_number_of_reels && g.config_height ? `<span class="grid-size-metric">${escapeHtml(g.config_number_of_reels)} × ${escapeHtml(g.config_height)}</span>` : ""}${g.mac_round_multiplier ? `<span><b>Max round</b> ${escapeHtml(g.mac_round_multiplier)}${/[×x]$/i.test(String(g.mac_round_multiplier)) ? "" : "×"}</span>` : ""}</div>` : ""}</div></article>`; }
+    function gameCardHTML(g) { const tr = (key, fallback) => window.t ? window.t(key, fallback) : fallback; const maintenance = g.tags.some(tag => String(tag).toLowerCase() === "maintenance"); return `<article class="game${maintenance ? " game-maintenance" : ""}" data-game-id="${escapeHtml(g.id || '')}" data-launch-url="${escapeHtml(g.launch_url || '')}" data-integration-url="${escapeHtml(g.catalog_href || '')}" data-configuration-url="${escapeHtml(g.configuration_url || '')}" data-broadcast-receiver-url="${escapeHtml(g.broadcast_receiver_url || '')}" data-game-name="${escapeHtml(g.name)}" data-tags="${g.tags.map(escapeHtml).join(' ')}" data-marker-color="${escapeHtml(g.markerColor)}" data-marker-name="${escapeHtml(g.markerColorName)}" style="--marker-color:${escapeHtml(g.markerColor)};${Object.entries(g.colors).map(([k, v]) => `${k}:${escapeHtml(v)}`).join(';')}"><span class="game-color-rail" aria-hidden="true" title="${escapeHtml(g.markerColorName)}"></span><div class="game-art">${maintenance ? '<span class="game-badge game-maintenance-badge">Maintenance</span>' : (g.badge ? `<span class="game-badge">${escapeHtml(g.badge)}</span>` : '')}<img class="game-symbol" src="${escapeHtml(g.thumbnail_url || g.default_thumbnail_url || '/thumbnails/default.svg')}" alt="${escapeHtml(g.name)} ${escapeHtml(tr('game_thumbnail', 'game thumbnail'))}" loading="lazy" onerror="this.onerror=null;this.src='/thumbnails/default.svg'"></div><div class="game-actions-rail"><button class="heart" type="button" aria-label="${escapeHtml(tr('add_to_favorites', 'Add to favorites'))}" aria-pressed="false">♡</button><button class="compare-pin" type="button" aria-label="Add to comparison" title="${escapeHtml(tr('add_to_comparison', 'Add to comparison'))}" aria-pressed="false">📌</button></div><div class="game-info"><div class="game-title">${escapeHtml(g.name)}</div><div class="game-meta"><span>${escapeHtml(g.descr)}</span></div>${(g.rtp || g.mac_round_multiplier || (g.config_number_of_reels && g.config_height)) ? `<div class="game-config-meta">${g.rtp ? `<span class="rtp-metric"><b>RTP</b> <strong class="rtp-value">${escapeHtml(formatRTP(g.rtp))}</strong></span>` : ""}${g.config_number_of_reels && g.config_height ? `<span class="grid-size-metric">${escapeHtml(g.config_number_of_reels)} × ${escapeHtml(g.config_height)}</span>` : ""}${g.mac_round_multiplier ? `<span><b>Max round</b> ${escapeHtml(g.mac_round_multiplier)}${/[×x]$/i.test(String(g.mac_round_multiplier)) ? "" : "×"}</span>` : ""}</div>` : ""}</div></article>`; }
     gameData.forEach((game, index) => { game.__pageIndex = 0; game.__pageOrder = index; });
     gameGrid.innerHTML = gameData.map(gameCardHTML).join('');
     [...gameGrid.querySelectorAll('.game')].forEach(card => { card.dataset.catalogLoaded = 'true'; card.dataset.pageIndex = '0'; card.dataset.pageOrder = String(gameData.findIndex(game => game.id === card.dataset.gameId)); });
@@ -1536,7 +1536,41 @@
             win.style.left = Math.max(264, Math.min(innerWidth - 540, 280 + offset * 34)) + 'px';
             win.style.top = Math.max(12, Math.min(innerHeight - 420, 80 + offset * 28)) + 'px';
         }
-        win.innerHTML = `<div class="window-bar"><span>♛ ROYAL REELS <span class="window-count">· GAME ${windowCounter}</span></span><div class="window-controls"><button class="window-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><button class="window-collapse" type="button" aria-label="Collapse window" title="Collapse window" aria-expanded="true">−</button><button class="window-close" type="button" aria-label="Close game" title="Close game">×</button></div></div><div class="game-launch-frame" aria-label="Game loader"></div>`;
+        win.innerHTML = `<div class="window-bar"><span>♛ ROYAL REELS <span class="window-count">· GAME ${windowCounter}</span></span><div class="window-controls"><button class="window-fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">⛶</button><button class="window-collapse" type="button" aria-label="Collapse window" title="Collapse window" aria-expanded="true">−</button><button class="window-close" type="button" aria-label="Close game" title="Close game">×</button></div></div><div class="game-modal-tabs" role="tablist" aria-label="${escapeHtml(title)} views"><button class="game-modal-tab active" type="button" role="tab" aria-selected="true" data-modal-tab="demo">Demo</button>${card.dataset.integrationUrl ? '<button class="game-modal-tab" type="button" role="tab" aria-selected="false" data-modal-tab="integration">Integration</button>' : ''}${card.dataset.configurationUrl ? '<button class="game-modal-tab" type="button" role="tab" aria-selected="false" data-modal-tab="configuration">Configuration</button>' : ''}${card.dataset.broadcastReceiverUrl ? '<button class="game-modal-tab" type="button" role="tab" aria-selected="false" data-modal-tab="broadcast">Broadcast Receiver</button>' : ''}</div><div class="game-modal-content"><div class="game-launch-frame game-modal-panel" data-modal-panel="demo" role="tabpanel" aria-label="Demo"></div><div class="game-modal-external-frame game-modal-panel" data-modal-panel="external" role="tabpanel" hidden></div></div>`;
+
+        const modalTabs = [...win.querySelectorAll('.game-modal-tab')];
+        const externalPanel = win.querySelector('.game-modal-external-frame');
+        let externalFrame = null;
+        modalTabs.forEach(tab => tab.addEventListener('click', () => {
+            const selected = tab.dataset.modalTab;
+            modalTabs.forEach(item => {
+                const active = item === tab;
+                item.classList.toggle('active', active);
+                item.setAttribute('aria-selected', String(active));
+            });
+            const demoPanel = win.querySelector('[data-modal-panel="demo"]');
+            demoPanel.hidden = selected !== 'demo';
+            externalPanel.hidden = selected === 'demo';
+            if (selected === 'demo') return;
+            const urls = {
+                integration: card.dataset.integrationUrl,
+                configuration: card.dataset.configurationUrl,
+                broadcast: card.dataset.broadcastReceiverUrl
+            };
+            const url = urls[selected];
+            if (!url) return;
+            if (!externalFrame || externalFrame.dataset.modalTab !== selected) {
+                externalFrame = document.createElement('iframe');
+                externalFrame.dataset.modalTab = selected;
+                externalFrame.title = `${title} ${tab.textContent.trim()}`;
+                externalFrame.allow = 'fullscreen';
+                externalFrame.setAttribute('allowfullscreen', '');
+                externalFrame.setAttribute('sandbox', 'allow-scripts allow-forms allow-same-origin allow-downloads');
+                externalFrame.referrerPolicy = 'strict-origin-when-cross-origin';
+                externalPanel.replaceChildren(externalFrame);
+                externalFrame.src = url;
+            }
+        }));
 
         const collapseButton = win.querySelector('.window-collapse');
         collapseButton.addEventListener('click', () => {
