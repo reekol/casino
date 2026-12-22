@@ -9098,3 +9098,21 @@ body.slim-view #gameGrid.games .game-info > .game-config-meta b {
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Stack catalog tabs vertically in the mobile menu: one full-width tab per row. */
+@media (max-width:700px) {
+  #games #filters #mobileGameMenuTools .mobile-menu-navigation {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+  #games #filters #mobileGameMenuTools .mobile-menu-navigation > .filter,
+  #games #filters #mobileGameMenuTools .mobile-menu-navigation > .favorites-open-all {
+    display: flex !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+    box-sizing: border-box !important;
+  }
+}
