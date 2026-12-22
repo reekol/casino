@@ -10258,3 +10258,28 @@ body.slim-view #gameGrid.games .game-info > .game-config-meta {
   #gameWorkspace .game-modal.launching-game .window-brand { font-size: 10px; }
   #gameWorkspace .game-modal.launching-game .game-modal-tab { padding: 0 8px; font-size: 10px; }
 }
+
+/* Refine titlebar tabs: remove the top accent and separate each tab clearly. */
+#gameWorkspace .game-modal.launching-game .game-modal-tab {
+  position: relative;
+  border: 0 !important;
+  border-right: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 16px !important;
+  background: transparent !important;
+}
+#gameWorkspace .game-modal.launching-game .game-modal-tab:last-child {
+  border-right: 0 !important;
+}
+#gameWorkspace .game-modal.launching-game .game-modal-tab.active {
+  color: var(--accent, #ffc45e) !important;
+  background: rgba(255,255,255,.055) !important;
+  box-shadow: inset 0 -2px 0 var(--accent, #ffc45e) !important;
+}
+#gameWorkspace .game-modal.launching-game .game-modal-tab:hover:not(.active) {
+  background: rgba(255,255,255,.045) !important;
+}
+@media (max-width: 700px) {
+  #gameWorkspace .game-modal.launching-game .game-modal-tab { padding: 0 10px !important; }
+}
