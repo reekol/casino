@@ -343,31 +343,31 @@ func (s *server) writeDiscoveredCatalog(discovered map[string]discoveredGame) er
 // The URL must remain on the same HTTPS host and game path as the catalog href.
 func fetchGameConfiguration(raw, gameHref, gameName string) (string, string, string, string) {
 	raw = strings.TrimSpace(raw)
-	if raw == "" { return "", "", "", "" }
+	if raw == "" { return "", "", "", "", "", "" }
 	cfgURL, err := url.Parse(raw)
 	if err != nil || cfgURL.Scheme != "https" || cfgURL.Host == "" || cfgURL.User != nil || cfgURL.Fragment != "" {
 		log.Printf("ignoring invalid configuration URL for %s", gameName)
-		return "", ""
+		return "", "", "", ""
 	}
 	hrefURL, err := url.Parse(gameHref)
 	if err != nil || !strings.EqualFold(cfgURL.Host, hrefURL.Host) || !strings.Contains(cfgURL.Path, "/fe/"+gameName+"/") {
 		log.Printf("ignoring configuration URL outside the game host/path for %s", gameName)
-		return "", ""
+		return "", "", "", ""
 	}
 	client := &http.Client{
 		Timeout: 5 * time.Second,
 		CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse },
 	}
 	resp, err := client.Get(cfgURL.String())
-	if err != nil { log.Printf("read configuration for %s: %v", gameName, err); return "", "" }
+	if err != nil { log.Printf("read configuration for %s: %v", gameName, err); return "", "", "", "" }
 	defer resp.Body.Close()
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 { return "", "" }
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 { return "", "", "", "" }
 	data, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20+1))
-	if err != nil || len(data) > 1<<20 { return "", "" }
+	if err != nil || len(data) > 1<<20 { return "", "", "", "" }
 	decoder := json.NewDecoder(strings.NewReader(string(data)))
 	decoder.UseNumber()
 	var payload any
-	if decoder.Decode(&payload) != nil { return "", "" }
+	if decoder.Decode(&payload) != nil { return "", "", "", "" }
 	return findConfigurationMetric(payload, "rtp"), findConfigurationMetric(payload, "macroundmultiplier"), findConfigurationMetric(payload, "configheight"), findConfigurationMetric(payload, "confignumberofreels")
 }
 
