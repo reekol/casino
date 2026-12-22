@@ -186,7 +186,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
     }
-    function showWinToast(message, prize) { clearTimeout(toastTimer); toastTimer = null; winToastActive = true; winMessageInlineText.textContent = message; winMessageInlinePrize.textContent = `GC ${prize}`; winMessageInline.hidden = false; }
+    function showWinToast(message, prize, color) { clearTimeout(toastTimer); toastTimer = null; winToastActive = true; winMessageInlineText.textContent = message; winMessageInlinePrize.textContent = `GC ${prize}`; winMessageInline.style.setProperty('--win-glow-color', color || '#ffc45e'); winMessageInline.hidden = false; }
     // A detected win temporarily locks the Random/Spin button and displays a visible 3-2-1 countdown.
     const randomSpinButton = document.getElementById('randomGames');
     // Keep the colored-prize information visible only while the Spin control is on screen.
@@ -339,7 +339,7 @@
             if (signature !== lastColorMatchSignature) {
                 const colorName = match[0].dataset.markerName || 'matching';
                 const lineLabel = (lineTypeById.get(lineType)?.label) || lineType.charAt(0).toUpperCase() + lineType.slice(1);
-                showWinToast(`Congratulations! ${lineLabel} line of three ${colorName} markers!`, prize);
+                showWinToast(`Congratulations! ${lineLabel} line of three ${colorName} markers!`, prize, prizeEntry?.color || match[0].dataset.markerColor || '#ffc45e');
                 startWinCooldown();
                 lastColorMatchSignature = signature;
             }
