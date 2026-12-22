@@ -160,7 +160,7 @@ func (s *server) reconcileDockerCatalog(ctx context.Context, client *http.Client
 		}
 		// Optional modal destinations must never make an otherwise valid game disappear.
 		// Their frontend template path may differ from the Docker container name.
-		if game.ConfigurationURL != "" && !validOptionalCatalogURL(game.ConfigurationURL, "/configuration") {
+		if game.ConfigurationURL != "" && !validOptionalCatalogURL(game.ConfigurationURL, "/static/games.html") {
 			log.Printf("ignoring invalid optional configuration URL for %s", name)
 			game.ConfigurationURL = ""
 		}
