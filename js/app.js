@@ -931,8 +931,9 @@
         currentPage = nextPage;
         renderPagination();
         const visible = [...grid.querySelectorAll('.game')].filter(card => card.style.display !== 'none');
+        const columnCount = 4;
         const columns = [];
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < columnCount; i++) {
             const col = document.createElement('div');
             col.className = 'game-column';
             col.style.setProperty('--column-index', i);
@@ -1454,7 +1455,7 @@
             else
                 renderPagination();
         });
-        card.querySelector('.play').addEventListener('click', () => openGame(card));
+        // The card itself opens the game; the dedicated Play button was removed.
         card.addEventListener('click', e => {
             if (!e.target.closest('button'))
                 openGame(card);
