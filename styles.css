@@ -9677,3 +9677,67 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     right: auto !important;
   }
 }
+
+/* Mobile drawer: compact horizontal switch pills, not circular icon buttons. */
+@media (max-width: 700px) {
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch {
+    display: inline-flex !important;
+    align-self: flex-start !important;
+    width: 70px !important;
+    min-width: 70px !important;
+    max-width: 70px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    flex: 0 0 40px !important;
+    aspect-ratio: auto !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+  }
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch .arrange-switch-label {
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 40px 0 9px !important;
+    box-sizing: border-box !important;
+  }
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch:not(.is-enabled) .arrange-switch-label {
+    padding: 0 9px 0 40px !important;
+  }
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch .control-label-icon {
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+    flex: 0 0 22px !important;
+  }
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch .paging-toggle-state,
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch .slim-view-toggle-state {
+    position: absolute !important;
+    top: 3px !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+  }
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch.is-enabled .paging-toggle-state,
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch.is-enabled .slim-view-toggle-state {
+    left: auto !important;
+    right: 2px !important;
+  }
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch:not(.is-enabled) .paging-toggle-state,
+  #games #filters #mobileGameMenuTools button.paging-toggle.arrange-switch:not(.is-enabled) .slim-view-toggle-state {
+    left: 2px !important;
+    right: auto !important;
+  }
+}
