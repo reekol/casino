@@ -578,7 +578,7 @@
         if (!pagingToggle) return;
         pagingToggle.setAttribute('aria-checked', String(pagingEnabled));
         pagingToggle.classList.toggle('is-enabled', pagingEnabled);
-        pagingToggle.querySelector('.paging-toggle-state').textContent = pagingEnabled ? 'ON' : 'OFF';
+        
         pagingToggle.title = `Paging ${pagingEnabled ? 'on' : 'off'}`;
     }
     async function setPagingEnabled(enabled) {
@@ -645,7 +645,7 @@
         slimViewToggle.setAttribute('aria-checked', String(slimViewEnabled));
         slimViewToggle.classList.toggle('is-enabled', slimViewEnabled);
         const state = slimViewToggle.querySelector('.slim-view-toggle-state');
-        if (state) state.textContent = slimViewEnabled ? 'ON' : 'OFF';
+
         slimViewToggle.title = `Slim view ${slimViewEnabled ? 'on' : 'off'}`;
     }
     slimViewToggle?.addEventListener('click', () => {
