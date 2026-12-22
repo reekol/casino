@@ -368,7 +368,53 @@ func fetchGameConfiguration(raw, gameHref, gameName string) (string, string, str
 	decoder.UseNumber()
 	var payload any
 	if decoder.Decode(&payload) != nil { return "", "", "", "" }
-	return findConfigurationMetric(payload, "rtp"), findConfigurationMetric(payload, "macroundmultiplier"), findConfigurationMetric(payload, "configheight"), findConfigurationMetric(payload, "confignumberofreels")
+	return findConfigurationMetric(payload, "rtp"), findConfigurationMetric(payload, "macroundmultiplier"), findEngineGridMetric(payload, "height"), findEngineGridMetric(payload, "reels")
+}
+
+
+func findEngineGridMetric(value any, wanted string) string {
+	switch item := value.(type) {
+	case map[string]any:
+		for key, child := range item {
+			if strings.EqualFold(key, "engine") {
+				if engine, ok := child.(map[string]any); ok {
+					switch wanted {
+					case "height":
+						for engineKey, engineValue := range engine {
+							if strings.EqualFold(engineKey, "height") {
+								switch v := engineValue.(type) {
+								case json.Number:
+									return v.String()
+								case string:
+									return strings.TrimSpace(v)
+								}
+							}
+						}
+					case "reels":
+						for engineKey, engineValue := range engine {
+							if strings.EqualFold(engineKey, "reels") {
+								if reels, ok := engineValue.([]any); ok {
+									return strconv.Itoa(len(reels))
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		for _, child := range item {
+			if found := findEngineGridMetric(child, wanted); found != "" {
+				return found
+			}
+		}
+	case []any:
+		for _, child := range item {
+			if found := findEngineGridMetric(child, wanted); found != "" {
+				return found
+			}
+		}
+	}
+	return ""
 }
 
 func findConfigurationMetric(value any, wanted string) string {
