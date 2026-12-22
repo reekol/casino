@@ -356,7 +356,6 @@ func fetchGameConfiguration(raw, href string, gameName string) (string, string, 
 	requestURL := resolveCatalogConfigurationURL(raw, href)
 	client := &http.Client{
 		Timeout: 5 * time.Second,
-		CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse },
 	}
 	resp, err := client.Get(requestURL)
 	if err != nil { log.Printf("read configuration for %s: %v", gameName, err); return "", "", "", "" }
