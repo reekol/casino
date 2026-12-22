@@ -9905,3 +9905,49 @@ body[data-theme="light"] #gameGrid .game-config-meta .rtp-value {
     animation: none !important;
   }
 }
+
+/* Icon-only catalog tabs: All games, New games, and Favourites. */
+#filters .mobile-menu-navigation > .filter {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-width: 46px !important;
+  width: 46px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+}
+#filters .mobile-menu-navigation > .filter .catalog-tab-icon {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  flex: 0 0 21px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#filters .mobile-menu-navigation > .filter .filter-count {
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  font-size: 9px;
+}
+#filters .mobile-menu-navigation > .filter .favorites-expand {
+  width: 18px;
+  height: 18px;
+  flex-basis: 18px;
+  margin-left: 0;
+}
+@media (max-width: 700px) {
+  #mobileGameMenuTools .mobile-menu-navigation > .filter {
+    width: 100% !important;
+    min-width: 100% !important;
+    min-height: 42px !important;
+    justify-content: flex-start !important;
+    padding: 9px 13px !important;
+  }
+}
