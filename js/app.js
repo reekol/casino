@@ -1206,7 +1206,7 @@
 
     function configureGameFrame(frame, title) {
         frame.title = title;
-        frame.allow = 'fullscreen; autoplay; gamepad; encrypted-media; picture-in-picture';
+        frame.allow = 'fullscreen *; autoplay; gamepad; encrypted-media; picture-in-picture';
         frame.setAttribute('allowfullscreen', '');
         frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-downloads allow-top-navigation-by-user-activation allow-same-origin');
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
