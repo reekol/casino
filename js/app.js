@@ -203,14 +203,9 @@
     function showWinToast(message, prize, color) { clearTimeout(toastTimer); toastTimer = null; winToastActive = true; winMessageInlineText.textContent = message; winMessageInlinePrize.textContent = `GC ${prize}`; winMessageInline.style.setProperty('--win-glow-color', color || '#ffc45e'); winMessageInline.hidden = false; }
     // A detected win temporarily locks the Random/Spin button and displays a visible 3-2-1 countdown.
     const randomSpinButton = document.getElementById('randomGames');
-    // Keep the colored-prize information visible only while the Spin control is on screen.
-    const linePrizesPanel = document.getElementById('linePrizes');
-    if (linePrizesPanel && randomSpinButton && 'IntersectionObserver' in window) {
-        const spinVisibilityObserver = new IntersectionObserver(([entry]) => {
-            linePrizesPanel.hidden = !(entry && entry.isIntersecting && entry.intersectionRatio > 0);
-        }, { threshold: [0, 0.01] });
-        spinVisibilityObserver.observe(randomSpinButton);
-    }
+    // Keep the prize table in normal document flow. Toggling its hidden state
+    // from an observer of the bottom-of-page Spin button changes scroll height
+    // and can cause scroll anchoring / intersection feedback at the page end.
     const randomSpinButtonMarkup = randomSpinButton.innerHTML;
     let winCooldownInterval = null, winCooldownTimeout = null;
     function startWinCooldown() {
