@@ -10133,13 +10133,30 @@ body.slim-view #gameGrid.games .game-actions-rail {
   padding: 0 !important;
 }
 body.slim-view #gameGrid.games .game-actions-rail .heart,
-body.slim-view #gameGrid.games .game-actions-rail .compare-pin,
-body.slim-view #gameGrid.games .game-actions-rail .open-game-new-window {
+body.slim-view #gameGrid.games .game-actions-rail .compare-pin {
   width: 30px !important;
   height: 30px !important;
   min-width: 30px !important;
   min-height: 30px !important;
   font-size: 15px !important;
+}
+
+/* Keep the new-window action out of the stacked favorite/compare rail.
+   Pin it to the card's bottom-right corner so it remains visible on short cards. */
+body.slim-view #gameGrid.games .game {
+  position: relative !important;
+}
+body.slim-view #gameGrid.games .game-actions-rail .open-game-new-window {
+  position: absolute !important;
+  right: 5px !important;
+  bottom: 5px !important;
+  z-index: 30 !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  font-size: 14px !important;
 }
 
 /* At the narrow breakpoint cards are only 70px tall, so compact all three
@@ -10149,13 +10166,21 @@ body.slim-view #gameGrid.games .game-actions-rail .open-game-new-window {
     gap: 1px !important;
   }
   body.slim-view #gameGrid.games .game-actions-rail .heart,
-  body.slim-view #gameGrid.games .game-actions-rail .compare-pin,
-  body.slim-view #gameGrid.games .game-actions-rail .open-game-new-window {
+  body.slim-view #gameGrid.games .game-actions-rail .compare-pin {
     width: 22px !important;
     height: 22px !important;
     min-width: 22px !important;
     min-height: 22px !important;
     font-size: 13px !important;
+  }
+  body.slim-view #gameGrid.games .game-actions-rail .open-game-new-window {
+    right: 4px !important;
+    bottom: 4px !important;
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px !important;
+    min-height: 21px !important;
+    font-size: 12px !important;
   }
 }
 body.slim-view #gameGrid.games .game-info {
