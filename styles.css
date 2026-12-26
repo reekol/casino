@@ -6812,7 +6812,8 @@ body[data-theme="default"] {
   gap: 7px;
 }
 .game-actions-rail .heart,
-.game-actions-rail .compare-pin {
+.game-actions-rail .compare-pin,
+.game-actions-rail .open-game-new-window {
   position: static !important;
   inset: auto !important;
   display: grid;
@@ -6830,6 +6831,31 @@ body[data-theme="default"] {
   border-color: #ff5d9d66;
   background: #40182d;
   box-shadow: 0 0 0 2px #ff5d9d44,0 0 14px #ff5d9d55;
+}
+.game-actions-rail .open-game-new-window {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  background: #080710b8;
+  color: #fff;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+.game-actions-rail .open-game-new-window:hover:not(:disabled) {
+  color: var(--theme-page,#100d18);
+  background: var(--theme-accent,#f7d27a);
+  border-color: var(--theme-accent,#f7d27a);
+}
+.game-actions-rail .open-game-new-window:disabled {
+  opacity: .35;
+  cursor: not-allowed;
 }
 .game-actions-rail .compare-pin.selected {
   color: var(--theme-page,#100d18);
@@ -6851,7 +6877,8 @@ body[data-theme="default"] {
   padding: 0;
 }
 .slim-view #gameGrid .game-actions-rail .heart,
-.slim-view #gameGrid .game-actions-rail .compare-pin {
+.slim-view #gameGrid .game-actions-rail .compare-pin,
+.slim-view #gameGrid .game-actions-rail .open-game-new-window {
   position: static !important;
   width: 34px;
   height: 34px;
@@ -6871,7 +6898,8 @@ body[data-theme="default"] {
     gap: 7px;
   }
   .slim-view #gameGrid .game-actions-rail .heart,
-  .slim-view #gameGrid .game-actions-rail .compare-pin {
+  .slim-view #gameGrid .game-actions-rail .compare-pin,
+  .slim-view #gameGrid .game-actions-rail .open-game-new-window {
     width: 30px;
     height: 30px;
     min-width: 30px;
