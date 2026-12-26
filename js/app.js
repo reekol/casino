@@ -603,11 +603,16 @@
     } catch (_error) {}
     const pagingToggle = document.getElementById('pagingToggle');
     function updatePagingToggle() {
-        if (!pagingToggle) return;
-        pagingToggle.setAttribute('aria-checked', String(pagingEnabled));
-        pagingToggle.classList.toggle('is-enabled', pagingEnabled);
-        
-        pagingToggle.title = `Paging ${pagingEnabled ? 'on' : 'off'}`;
+        if (pagingToggle) {
+            pagingToggle.setAttribute('aria-checked', String(pagingEnabled));
+            pagingToggle.classList.toggle('is-enabled', pagingEnabled);
+            pagingToggle.title = `Paging ${pagingEnabled ? 'on' : 'off'}`;
+        }
+
+        // The Color Line Prize List belongs to the paginated catalog layout.
+        // Hide it whenever all games are shown without pagination.
+        const linePrizes = document.getElementById('linePrizes');
+        if (linePrizes) linePrizes.style.display = pagingEnabled ? '' : 'none';
     }
     let pagingChangeInProgress = false;
     async function setPagingEnabled(enabled) {
