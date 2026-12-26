@@ -10133,12 +10133,30 @@ body.slim-view #gameGrid.games .game-actions-rail {
   padding: 0 !important;
 }
 body.slim-view #gameGrid.games .game-actions-rail .heart,
-body.slim-view #gameGrid.games .game-actions-rail .compare-pin {
+body.slim-view #gameGrid.games .game-actions-rail .compare-pin,
+body.slim-view #gameGrid.games .game-actions-rail .open-game-new-window {
   width: 30px !important;
   height: 30px !important;
   min-width: 30px !important;
   min-height: 30px !important;
   font-size: 15px !important;
+}
+
+/* At the narrow breakpoint cards are only 70px tall, so compact all three
+   vertically stacked actions to keep every control fully inside the card. */
+@media (max-width: 700px) {
+  body.slim-view #gameGrid.games .game-actions-rail {
+    gap: 1px !important;
+  }
+  body.slim-view #gameGrid.games .game-actions-rail .heart,
+  body.slim-view #gameGrid.games .game-actions-rail .compare-pin,
+  body.slim-view #gameGrid.games .game-actions-rail .open-game-new-window {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    font-size: 13px !important;
+  }
 }
 body.slim-view #gameGrid.games .game-info {
   grid-column: 3 !important;
